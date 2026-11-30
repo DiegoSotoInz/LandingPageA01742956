@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAIL MARY | Equipo 3 — Rocket Tec Sinaloa 2026</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tipografía oficial del equipo (Alegreya Sans) + Monoespaciada técnica de telemetría (IBM Plex Mono) -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,700;1,800;1,900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BARRA DE TELEMETRÍA SUPERIOR // IDENTIFICACIÓN OFICIAL DE MISIÓN -->
+    <div class="mission-topbar" role="region" aria-label="Identificación de misión y equipo">
+        <div class="container topbar-inner">
+            <!-- TODO: REEMPLAZAR CON DATOS REALES (Verificar Nombre, Número de Equipo y Grupo definitivos) -->
+            <div class="topbar-meta">
+                <span class="meta-chip">MISIÓN // ROCKET TEC SINALOA 2026</span>
+                <span class="meta-sep" aria-hidden="true">|</span>
+                <span class="meta-item">EQUIPO: <strong>HAIL MARY</strong></span>
+                <span class="meta-sep" aria-hidden="true">|</span>
+                <span class="meta-item">NO. EQUIPO: <strong>03</strong></span>
+                <span class="meta-sep" aria-hidden="true">|</span>
+                <span class="meta-item">GRUPO: <strong>102</strong></span>
+            </div>
+            <div class="topbar-status">
+                <span class="status-indicator" aria-hidden="true"></span>
+                <span>ESTADO: PRE-LANZAMIENTO</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABECERA PRINCIPAL CON LOGOTIPOS DUALES Y NAVEGACIÓN -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand-lockup">
+                <!-- Logotipo Oficial del Equipo HAIL MARY -->
+                <!-- TODO: Verificar ruta del logotipo (si el archivo se llama Logo.png, sustituir src="Logo.png") -->
+                <a href="#inicio" class="brand-unit" title="HAIL MARY — Equipo 03, Grupo 102">
+                    <div class="logo-frame">
+                        <img
+                            src="hail_mary_logo.png"
+                            alt="Logotipo oficial del equipo HAIL MARY"
+                            class="logo-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <span class="logo-fallback" style="display:none;" aria-hidden="true">HM</span>
+                    </div>
+                    <div class="brand-copy">
+                        <span class="brand-name">HAIL <em>MARY</em></span>
+                        <span class="brand-meta">EQUIPO 03 // GRUPO 102</span>
+                    </div>
+                </a>
+
+                <div class="lockup-divider" aria-hidden="true"></div>
+
+                <!-- Logotipo Institucional Rocket Tec Sinaloa -->
+                <!-- TODO: Verificar ruta del logotipo (si el archivo se llama Logo2.png, sustituir src="Logo2.png") -->
+                <div class="brand-unit partner-unit" title="Rocket Tec Sinaloa 2026">
+                    <div class="logo-frame logo-frame--partner">
+                        <img
+                            src="rocket_tec_logo.png"
+                            alt="Logotipo institucional de Rocket Tec Sinaloa 2026"
+                            class="logo-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <span class="logo-fallback" style="display:none;" aria-hidden="true">RT</span>
+                    </div>
+                    <div class="brand-copy">
+                        <span class="brand-name brand-name--partner">ROCKET <span>TEC</span></span>
+                        <span class="brand-meta">SINALOA // 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="#inicio">00 Misión</a>
+                <a href="#simulador">01 Simulador</a>
+                <a href="#arquitectura">02 Ingeniería</a>
+                <a href="#telemetria">03 Telemetría</a>
+                <a href="#ingenieros">04 Ingenieros</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================================================================
+             SECCIÓN 00: HERO // CONTROL DE MISIÓN Y CUENTA REGRESIVA
+             =================================================================== -->
+        <section id="inicio" class="hero">
+            <div class="container hero-grid">
+                <!-- Columna Izquierda: Identificación, Título y KPIs -->
+                <div class="hero-content">
+                    <div class="mission-id-block">
+                        <!-- TODO: REEMPLAZAR CON DATOS REALES (Confirmar identificación oficial del equipo) -->
+                        <div class="id-cell">
+                            <span class="mono-label">EQUIPO</span>
+                            <span class="id-value">HAIL MARY</span>
+                        </div>
+                        <div class="id-cell">
+                            <span class="mono-label">NÚMERO</span>
+                            <span class="id-value">EQUIPO 03</span>
+                        </div>
+                        <div class="id-cell">
+                            <span class="mono-label">GRUPO</span>
+                            <span class="id-value">102</span>
+                        </div>
+                    </div>
+
+                    <!-- TODO: REEMPLAZAR CON DATOS REALES (Título y resumen oficial del proyecto) -->
+                    <p class="section-code">DOSSIER DE VUELO // PROVISIONAL</p>
+                    <h1 class="hero-title">
+                        Predicción de Trayectoria y Telemetría de Vuelo
+                    </h1>
+                    <p class="hero-lead">
+                        Plataforma técnica de documentación, simulación balística y registro experimental del vehículo <strong>HAIL MARY</strong> para la competencia <strong>Rocket Tec Sinaloa 2026</strong>.
+                        <span class="provisional-note">[Texto descriptivo provisional — pendiente de datos definitivos]</span>
+                    </p>
+
+                    <!-- Indicadores Clave de Misión -->
+                    <!-- TODO: REEMPLAZAR CON DATOS REALES (Insertar métricas reales de apogeo, velocidad y precisión) -->
+                    <div class="kpi-grid" aria-label="Indicadores clave provisionales de la misión">
+                        <div class="kpi-cell">
+                            <span class="mono-label">APOGEO OBJETIVO</span>
+                            <strong class="kpi-value" data-provisional="true">--- m</strong>
+                            <span class="kpi-sub">DATO PROVISIONAL</span>
+                        </div>
+                        <div class="kpi-cell">
+                            <span class="mono-label">VELOCIDAD PICO</span>
+                            <strong class="kpi-value" data-provisional="true">Mach ---</strong>
+                            <span class="kpi-sub">DATO PROVISIONAL</span>
+                        </div>
+                        <div class="kpi-cell">
+                            <span class="mono-label">PRECISIÓN MODELO</span>
+                            <strong class="kpi-value" data-provisional="true">--.- %</strong>
+                            <span class="kpi-sub">DATO PROVISIONAL</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <a href="#simulador" class="btn btn-primary">Abrir Simulador Balístico</a>
+                        <a href="#ingenieros" class="btn btn-outline">Directorio de Ingenieros</a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Módulo de Telemetría (Cuenta Regresiva + Plano Técnico) -->
+                <aside class="telemetry-console" aria-label="Reloj de cuenta regresiva y esquema del vehículo">
+                    <div class="console-header">
+                        <span class="mono-label mono-label--sky">RELOJ DE MISIÓN // LANZAMIENTO FINAL</span>
+                        <span class="mono-coord">CULIACÁN, SIN. (UTC−7)</span>
+                    </div>
+
+                    <div class="target-datetime-bar">
+                        <span class="mono-label">VENTANA OBJETIVO</span>
+                        <time datetime="2026-12-02T07:00:00-07:00" class="mono-strong">MIÉ 02 DIC 2026 — 07:00:00 HRS</time>
+                    </div>
+
+                    <!-- Cuenta regresiva en tiempo real -->
+                    <div class="countdown-module" id="countdown" aria-live="off">
+                        <div class="countdown-prefix" id="countdown-prefix">T−</div>
+                        <div class="countdown-cells">
+                            <div class="time-cell">
+                                <span class="time-val" id="days">00</span>
+                                <span class="time-unit">DÍAS</span>
+                            </div>
+                            <div class="time-cell">
+                                <span class="time-val" id="hours">00</span>
+                                <span class="time-unit">HORAS</span>
+                            </div>
+                            <div class="time-cell">
+                                <span class="time-val" id="minutes">00</span>
+                                <span class="time-unit">MIN</span>
+                            </div>
+                            <div class="time-cell">
+                                <span class="time-val" id="seconds">00</span>
+                                <span class="time-unit">SEG</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="launch-status" class="console-status" aria-live="polite">
+                        SECUENCIA DE PRE-LANZAMIENTO ACTIVA // SISTEMAS EN ESPERA
+                    </div>
+
+                    <!-- Esquema Técnico Ortogonal (CAD) del Vehículo -->
+                    <!-- TODO: REEMPLAZAR CON DATOS REALES (Cotas, Cd, masa seca/húmeda y geometría oficial) -->
+                    <div class="blueprint-box">
+                        <div class="blueprint-header">
+                            <span class="mono-label">ESQUEMA VEHICULAR // REF. PROVISIONAL</span>
+                            <span class="mono-label">ESC. S/E</span>
+                        </div>
+                        <svg viewBox="0 0 380 130" class="rocket-cad" role="img" aria-label="Diagrama esquemático provisional del cohete HAIL MARY">
+                            <!-- Retícula técnica -->
+                            <line x1="16" y1="65" x2="364" y2="65" stroke="#1E2C42" stroke-dasharray="4 4" stroke-width="1"/>
+                            <line x1="190" y1="14" x2="190" y2="116" stroke="#1E2C42" stroke-dasharray="4 4" stroke-width="1"/>
+                            <!-- Cotas longitudinales -->
+                            <line x1="92" y1="106" x2="292" y2="106" stroke="#469AFF" stroke-width="0.9"/>
+                            <line x1="92" y1="101" x2="92" y2="111" stroke="#469AFF" stroke-width="0.9"/>
+                            <line x1="292" y1="101" x2="292" y2="111" stroke="#469AFF" stroke-width="0.9"/>
+                            <!-- Escape / Tobera -->
+                            <polygon points="92,58 78,53 78,77 92,72" fill="none" stroke="#469AFF" stroke-width="1.2"/>
+                            <!-- Aletas estabilizadoras -->
+                            <polygon points="104,54 88,36 126,54" fill="#072F70" stroke="#469AFF" stroke-width="1.2"/>
+                            <polygon points="104,76 88,94 126,76" fill="#072F70" stroke="#469AFF" stroke-width="1.2"/>
+                            <!-- Fuselaje principal -->
+                            <rect x="92" y="54" width="146" height="22" fill="#0D1420" stroke="#FFFFFF" stroke-width="1.4"/>
+                            <line x1="142" y1="54" x2="142" y2="76" stroke="#469AFF" stroke-width="1"/>
+                            <line x1="196" y1="54" x2="196" y2="76" stroke="#469AFF" stroke-width="1"/>
+                            <!-- Ojiva -->
+                            <path d="M238 54 Q270 56 292 65 Q270 74 238 76 Z
