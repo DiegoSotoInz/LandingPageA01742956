@@ -1,142 +1,84 @@
 # HAIL MARY — Landing Page de Misión
 
-Sitio web del proyecto **HAIL MARY — Equipo 03, Grupo 102**, desarrollado en el marco de **Rocket Tec Sinaloa 2026**. La landing page presenta la misión, el modelo teórico del cohete, el análisis de vuelo, la metodología y los integrantes del equipo.
+Sitio del proyecto **HAIL MARY — Equipo 03, Grupo 102**, en colaboración con **Rocket Tec Sinaloa 2026**.
 
----
+## Componentes
 
-## 1. Características principales
+- Cuenta regresiva T− al 2 de diciembre de 2026, 07:00 (hora de Culiacán).
+- Reloj de Culiacán con zona horaria `America/Mazatlan`.
+- Identidad visual de HAIL MARY y Rocket Tec.
+- Hero con fotografía del astronauta.
+- Plano del cohete, balance de masas y fichas de subsistemas cargados desde el modelo JSON.
+- Cuatro gráficas de vuelo con selector y ampliación.
+- Metodología, equipo y sección de colaboración.
+- Diseño adaptable a escritorio, tablet y móvil.
 
-- **Cuenta regresiva `T−`:** fecha objetivo configurada para el **2 de diciembre de 2026 a las 7:00 a. m., hora de Culiacán**, con el identificador horario `America/Mazatlan` y el desplazamiento UTC−7.
-- **Reloj local:** espacio de visualización para la hora de Culiacán.
-- **Identidad visual:** logotipos de HAIL MARY y Rocket Tec Sinaloa.
-- **Imagen principal:** astronauta como imagen de fondo del hero.
-- **Modelo teórico:** sección con representación geométrica e información del cohete.
-- **Análisis de vuelo:** gráficas originales de posición, velocidad, aceleración y fuerzas.
-- **Desarrollo y metodología:** etapas del proceso de diseño, pruebas y simulación.
-- **Equipo:** fotografía grupal y retratos individuales de los cinco integrantes.
+## Estructura real del repositorio
 
----
+Todos los recursos se encuentran en la raíz del repositorio; las rutas del HTML y del JavaScript están configuradas para esta estructura.
 
-## 2. Estructura real de archivos
-
-La siguiente estructura corresponde a las rutas y nombres referenciados actualmente por `index.html`. Respeta las mayúsculas, espacios, acentos, paréntesis y extensiones para evitar errores al publicar en GitHub Pages.
-
-~~~text
+```text
 /
 ├── index.html
 ├── styles.css
 ├── app.js
 ├── README.md
 ├── hail_mary_logo.png
-├── Logo2_2.png
+├── rocket_tec_logo.png
+├── astronauta.jpg
+├── equipo-grupal.jpg
+├── diego-soto.jpg
+├── diego-martinez.jpg
+├── camila-espinoza.jpg
+├── andrea-sotelo.jpg
+├── edgar-covarrubias.jpg
 ├── Posición-s-t (1).png
 ├── Velocidad-v-t (1).png
 ├── Aceleración-dv-dt (1).png
 ├── Fuerzas-y-suma-de-fuerzas-ΣF (1).png
-└── assets/
-    ├── astronauta.jpg
-    └── team/
-        ├── equipo-grupal.jpg
-        ├── diego-soto.jpg
-        ├── diego-martinez.jpg
-        ├── camila-espinoza.jpg
-        ├── andrea-sotelo.jpg
-        └── edgar-covarrubias.jpg
-~~~
+└── Simulación-Cohete-Equipo-03.rpl.json
+```
 
-### Correspondencia de imágenes
+## Archivos principales
 
-| Elemento en la página | Nombre exacto del archivo |
-|---|---|
-| Logotipo de HAIL MARY | `hail_mary_logo.png` |
-| Logotipo de Rocket Tec Sinaloa | `Logo2_2.png` |
-| Imagen principal del astronauta | `assets/astronauta.jpg` |
-| Gráfica de posición `s(t)` | `Posición-s-t (1).png` |
-| Gráfica de velocidad `v(t)` | `Velocidad-v-t (1).png` |
-| Gráfica de aceleración `dv/dt` | `Aceleración-dv-dt (1).png` |
-| Gráfica de fuerzas `ΣF` | `Fuerzas-y-suma-de-fuerzas-ΣF (1).png` |
-| Fotografía grupal | `assets/team/equipo-grupal.jpg` |
-| Retrato de Diego Soto | `assets/team/diego-soto.jpg` |
-| Retrato de Diego Martínez | `assets/team/diego-martinez.jpg` |
-| Retrato de Camila Espinoza | `assets/team/camila-espinoza.jpg` |
-| Retrato de Andrea Sotelo | `assets/team/andrea-sotelo.jpg` |
-| Retrato de Edgar Covarrubias | `assets/team/edgar-covarrubias.jpg` |
+- `index.html`: estructura y contenido de todas las secciones.
+- `styles.css`: sistema visual editorial, paleta azul/oscura, responsive y componentes.
+- `app.js`: reloj, countdown, navegación, plano técnico, balance de masas, selector de subsistemas y lightbox de gráficas.
+- `Simulación-Cohete-Equipo-03.rpl.json`: datos del diseño físico del cohete usados por el plano y el balance de masas.
 
-**Archivos de código:** `index.html` contiene la estructura de la página y enlaza `styles.css` y `app.js`. El archivo `app.js` debe estar en la raíz del proyecto, porque así está referenciado en el HTML.
+## Cuenta regresiva
 
-**Archivo de simulación:** el HTML identifica como fuente técnica `Simulación-Cohete-Equipo-03.rpl.json` (Rocket Physics Lab Sinaloa). Esa referencia aparece como información del proyecto; el HTML inspeccionado no establece por sí solo que el archivo JSON se cargue mediante `fetch()`. Si `app.js` lo utiliza, coloca el archivo JSON en la ruta que indique ese script.
+La fecha objetivo está definida como:
 
----
-
-## 3. Cuenta regresiva y hora local
-
-La fecha objetivo que muestra el HTML es:
-
-~~~javascript
+```text
 2026-12-02T07:00:00-07:00
-~~~
+```
 
-Corresponde al **2 de diciembre de 2026 a las 07:00, hora de Culiacán** (`America/Mazatlan`, UTC−7). La lógica de actualización del contador y del reloj se encuentra asociada al JavaScript de la página; revisa `app.js` si necesitas modificar su comportamiento.
+El reloj se presenta en la zona IANA `America/Mazatlan`, correspondiente a la hora local de Culiacán.
 
----
+## Ejecución local
 
-## 4. Guía de personalización
+Desde la carpeta del repositorio:
 
-### Estilos (`styles.css`)
-
-Modifica en `styles.css` la paleta, tipografía, espaciados, diseño adaptable y presentación de las secciones. El HTML carga esta hoja de estilos desde la raíz mediante `styles.css`.
-
-### Imágenes y logotipos
-
-Para sustituir una imagen sin modificar el HTML, conserva exactamente el nombre y la ruta indicados en la estructura de archivos. Si cambias un nombre o mueves un archivo a otra carpeta, actualiza también su atributo `src` correspondiente en `index.html`.
-
-### Gráficas
-
-Las cuatro gráficas se referencian desde la raíz del proyecto. Al reemplazarlas, conserva sus nombres exactos o actualiza las rutas en `index.html`.
-
-### Integrantes
-
-La sección del equipo muestra los siguientes nombres y archivos de retrato:
-
-1. Diego Soto — `assets/team/diego-soto.jpg`
-2. Diego Martínez — `assets/team/diego-martinez.jpg`
-3. Camila Espinoza — `assets/team/camila-espinoza.jpg`
-4. Andrea Sotelo — `assets/team/andrea-sotelo.jpg`
-5. Edgar Covarrubias — `assets/team/edgar-covarrubias.jpg`
-
----
-
-## 5. Pruebas locales
-
-Para revisar la página localmente, abre una terminal en la carpeta del proyecto y ejecuta:
-
-~~~bash
+```bash
 python -m http.server 8000
-~~~
+```
 
-Después visita `http://localhost:8000/` en el navegador. También puedes utilizar la extensión **Live Server** de Visual Studio Code.
+Abre `http://localhost:8000/`. Es necesario servir el sitio por HTTP para que el navegador permita cargar el archivo JSON con `fetch()`; no abras `index.html` directamente mediante `file://`.
 
----
+## GitHub Pages
 
-## 6. Lista de verificación antes de publicar
+En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main` y carpeta `/(root)`. Espera a que termine la publicación y abre la URL de Pages.
 
-- [ ] Confirmar que `index.html`, `styles.css` y `app.js` estén en la raíz.
-- [ ] Confirmar que ambos logotipos carguen: `hail_mary_logo.png` y `Logo2_2.png`.
-- [ ] Confirmar que cargue `assets/astronauta.jpg`.
-- [ ] Confirmar que carguen las cuatro gráficas con sus nombres exactos.
-- [ ] Confirmar que carguen la fotografía grupal y los cinco retratos dentro de `assets/team/`.
-- [ ] Probar la cuenta regresiva y el reloj local en el navegador.
-- [ ] Revisar la consola del navegador para detectar errores de rutas o JavaScript.
-- [ ] Si `app.js` lee el archivo de simulación JSON, verificar que su ruta coincida con la indicada en ese script.
+## Comprobación
 
----
+- [ ] Los dos logotipos y la fotografía del astronauta se muestran.
+- [ ] Las cuatro gráficas cargan y se pueden ampliar.
+- [ ] La fotografía grupal y los cinco retratos aparecen.
+- [ ] El reloj muestra hora de Culiacán.
+- [ ] La cuenta regresiva llega al objetivo configurado.
+- [ ] El plano y las masas se cargan desde el JSON.
+- [ ] El menú funciona en pantallas pequeñas.
+- [ ] La consola del navegador no muestra errores 404 ni errores JavaScript.
 
-## 7. Despliegue en GitHub Pages
-
-1. Sube `index.html`, `styles.css`, `app.js`, `README.md`, los dos logotipos, las cuatro gráficas y la carpeta `assets/` al repositorio.
-2. En GitHub, abre **Settings → Pages**.
-3. Selecciona **Deploy from a branch**, elige la rama `main` y la carpeta `/ (root)`.
-4. Guarda los cambios y abre la URL publicada.
-5. Comprueba que las imágenes, estilos y funciones JavaScript carguen correctamente.
-
-> **Importante:** GitHub Pages distingue entre mayúsculas y minúsculas en las rutas. Los nombres de este README reflejan las referencias encontradas en `index.html`; no los renombres sin actualizar también el HTML.
+**Importante:** GitHub Pages distingue mayúsculas, minúsculas, acentos, espacios y extensiones. Mantén los nombres exactos de los archivos o actualiza las rutas correspondientes.
