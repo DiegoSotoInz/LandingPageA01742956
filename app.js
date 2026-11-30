@@ -1,711 +1,266 @@
 /**
- * ============================================================================
- * HAIL MARY // ROCKET TEC SINALOA 2026
- * Archivo: script.js
- * Descripción: Lógica modular para control de misión, cuenta regresiva UTC-7,
- *              carga opcional de modelo teórico (.json), simulador balístico
- *              RK4 en Canvas HiDPI, pestañas accesibles y navegación ScrollSpy.
- * ============================================================================
+ * HAIL MARY × ROCKET TEC SINALOA 2026
+ * Interacciones de la landing: reloj, cuenta regresiva, modelo, gráficas y navegación.
  */
-
 (() => {
-    "use strict";
+  "use strict";
 
-    /* ========================================================================
-       CONFIGURACIÓN CENTRAL DE MISIÓN
-       TODO: REEMPLAZAR LOS VALORES PROVISIONALES CON LOS DATOS REALES DEL EQUIPO
-       ======================================================================== */
-    const MISSION_CONFIG = {
-        // Fecha exacta de lanzamiento: Miércoles 2 de diciembre de 2026, 07:00 a. m. (Culiacán, UTC-7)
-        launchIsoDate: "2026-12-02T07:00:00-07:00",
+  const CONFIG = {
+    launch: "2026-12-02T07:00:00-07:00",
+    model: "./Simulación-Cohete-Equipo-03.rpl.json",
+    zone: "America/Mazatlan"
+  };
 
-        // Ruta del archivo JSON con el modelo teórico (opcional; si no existe, usa valores provisionales)
-        modelJsonPath: "data/modelo-teorico.json",
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => Array.from(root.querySelectorAll(selector));
+  const pad = value => String(value).padStart(2, "0");
+  const fmt = value => Number(value || 0).toLocaleString("es-MX", {maximumFractionDigits:1});
 
-        // Parámetros físicos provisionales para el integrador RK4 del simulador
-        // TODO: REEMPLAZAR CON DATOS REALES (masa seca, propelente, diámetro, Cd, tiempo de quemado)
-        physics: {
-            dryMassKg: 4.8,          // Masa seca del cohete (kg)
-            propellantMassKg: 1.6,   // Masa del propelente (kg)
-            burnTimeSec: 3.4,        // Tiempo de combustión del motor (s)
-            diameterM: 0.102,        // Diámetro del fuselaje (m)
-            dragCoeff: 0.42,         // Coeficiente de arrastre (Cd)
-            airDensitySeaLevel: 1.18,// Densidad del aire aprox. en Culiacán (kg/m³)
-            gravity: 9.81,           // Gravedad estándar (m/s²)
-            speedOfSound: 343.0      // Velocidad del sonido aprox. (m/s)
-        }
+  function initClockAndCountdown() {
+    const clock = $("#culiacan-clock");
+    const target = new Date(CONFIG.launch).getTime();
+    const days = $("#cd-days"), hours = $("#cd-hours"), minutes = $("#cd-minutes"), seconds = $("#cd-seconds");
+    const prefix = $("#cd-prefix"), badge = $("#countdown-state-badge"), message = $("#countdown-status-msg");
+
+    const updateClock = () => {
+      if (clock) clock.textContent = new Intl.DateTimeFormat("es-MX", {
+        timeZone: CONFIG.zone, hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:false
+      }).format(new Date());
     };
-
-    /* ========================================================================
-       1. RELOJ DE MISIÓN // CUENTA REGRESIVA EN TIEMPO REAL (UTC-7)
-       ======================================================================== */
-    function initMissionCountdown() {
-        const daysEl = document.getElementById("days");
-        const hoursEl = document.getElementById("hours");
-        const minutesEl = document.getElementById("minutes");
-        const secondsEl = document.getElementById("seconds");
-
-        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-        const prefixEl = document.getElementById("countdown-prefix");
-        const statusEl = document.getElementById("launch-status");
-        const targetTimestamp = new Date(MISSION_CONFIG.launchIsoDate).getTime();
-
-        const pad2 = (n) => String(n).padStart(2, "0");
-
-        function tick() {
-            const now = Date.now();
-            const diff = targetTimestamp - now;
-
-            if (diff <= 0) {
-                daysEl.textContent = "00";
-                hoursEl.textContent = "00";
-                minutesEl.textContent = "00";
-                secondsEl.textContent = "00";
-
-                if (prefixEl) prefixEl.textContent = "T+";
-                if (statusEl) {
-                    statusEl.textContent = "T-0 ALCANZADO // VENTANA DE LANZAMIENTO ACTIVA";
-                    statusEl.classList.add("is-launched", "launched");
-                }
-                return false;
-            }
-
-            const days = Math.floor(diff / 86400000);
-            const hours = Math.floor((diff % 86400000) / 3600000);
-            const minutes = Math.floor((diff % 3600000) / 60000);
-            const seconds = Math.floor((diff % 60000) / 1000);
-
-            daysEl.textContent = pad2(days);
-            hoursEl.textContent = pad2(hours);
-            minutesEl.textContent = pad2(minutes);
-            secondsEl.textContent = pad2(seconds);
-
-            if (prefixEl) prefixEl.textContent = "T−";
-            return true;
-        }
-
-        if (tick()) {
-            const timerId = setInterval(() => {
-                if (!tick()) clearInterval(timerId);
-            }, 1000);
-        }
-    }
-
-    /* ========================================================================
-       2. CARGA DINÁMICA DEL MODELO TEÓRICO (.JSON)
-       Si existe data/modelo-teorico.json, actualiza los parámetros físicos y
-       los elementos del DOM que tengan el atributo data-json-bind="clave".
-       Ejemplo de JSON esperado:
-       {
-         "fisica": { "masaSecaKg": 4.8, "masaPropelenteKg": 1.6, "tiempoQuemadoS": 3.4, "diametroM": 0.102, "cd": 0.42 },
-         "kpis": { "apogeoObjetivo": "3,450 m", "velocidadPico": "Mach 0.85", "precisionModelo": "98.9%" }
-       }
-       ======================================================================== */
-    async function loadTheoreticalModel(onPhysicsUpdated) {
-        // Evita error CORS si el usuario abre index.html directamente desde file://
-        if (window.location.protocol === "file:") return;
-
-        try {
-            const response = await fetch(MISSION_CONFIG.modelJsonPath, { cache: "no-store" });
-            if (!response.ok) return;
-
-            const data = await response.json();
-
-            // Actualiza constantes físicas del simulador si vienen definidas en el JSON
-            if (data && data.fisica) {
-                const f = data.fisica;
-                if (typeof f.masaSecaKg === "number") MISSION_CONFIG.physics.dryMassKg = f.masaSecaKg;
-                if (typeof f.masaPropelenteKg === "number") MISSION_CONFIG.physics.propellantMassKg = f.masaPropelenteKg;
-                if (typeof f.tiempoQuemadoS === "number") MISSION_CONFIG.physics.burnTimeSec = f.tiempoQuemadoS;
-                if (typeof f.diametroM === "number") MISSION_CONFIG.physics.diameterM = f.diametroM;
-                if (typeof f.cd === "number") MISSION_CONFIG.physics.dragCoeff = f.cd;
-                if (typeof f.densidadAire === "number") MISSION_CONFIG.physics.airDensitySeaLevel = f.densidadAire;
-
-                if (typeof onPhysicsUpdated === "function") onPhysicsUpdated();
-            }
-
-            // Enlace automático opcional mediante data-json-bind="seccion.campo"
-            document.querySelectorAll("[data-json-bind]").forEach((el) => {
-                const path = el.getAttribute("data-json-bind").split(".");
-                let value = data;
-                for (const key of path) {
-                    if (value && Object.prototype.hasOwnProperty.call(value, key)) {
-                        value = value[key];
-                    } else {
-                        value = undefined;
-                        break;
-                    }
-                }
-                if (value !== undefined && value !== null) {
-                    el.textContent = String(value);
-                    el.removeAttribute("data-provisional");
-                }
-            });
-        } catch (_err) {
-            // Silencioso: si aún no se sube el archivo JSON, la página sigue operando con normalidad
-        }
-    }
-
-    /* ========================================================================
-       3. SIMULADOR BALÍSTICO 2D CON INTEGRADOR RUNGE-KUTTA (RK4) Y CANVAS HiDPI
-       ======================================================================== */
-    function initTrajectorySimulator() {
-        const canvas = document.getElementById("trajectory-canvas");
-        const inAngle = document.getElementById("input-angle");
-        const inImpulse = document.getElementById("input-impulse");
-        const inWind = document.getElementById("input-wind");
-
-        if (!canvas || !inAngle || !inImpulse || !inWind) {
-            return { recalculate: () => {} };
-        }
-
-        const ctx = canvas.getContext("2d");
-        const outAngle = document.getElementById("val-angle");
-        const outImpulse = document.getElementById("val-impulse");
-        const outWind = document.getElementById("val-wind");
-
-        const outApogee = document.getElementById("out-apogee");
-        const outRange = document.getElementById("out-range");
-        const outTime = document.getElementById("out-time");
-        const outMach = document.getElementById("out-mach");
-        const btnRun = document.getElementById("btn-run-sim");
-
-        let currentSim = null;
-        let animProgress = 1;
-        let animFrameId = null;
-        let hoverPoint = null;
-
-        /**
-         * Integra la trayectoria 2D (x, y, vx, vy) usando Runge-Kutta de 4to orden (RK4)
-         * considerando masa variable durante combustión, arrastre aerodinámico dependiente
-         * de la densidad atmosférica por altitud y viento cruzado.
-         */
-        function runRK4Simulation(angleDeg, totalImpulse, windKmh) {
-            const p = MISSION_CONFIG.physics;
-            const rad = (angleDeg * Math.PI) / 180;
-            const windMs = windKmh / 3.6;
-            const area = Math.PI * Math.pow(p.diameterM / 2, 2);
-            const thrustAvg = totalImpulse / p.burnTimeSec;
-
-            const dt = 0.05; // paso de integración (s)
-            const maxTime = 180;
-
-            let t = 0;
-            let state = { x: 0, y: 0, vx: 0, vy: 0 };
-
-            const points = [{ t: 0, x: 0, y: 0, v: 0 }];
-            let apogee = 0;
-            let apogeeTime = 0;
-            let apogeeX = 0;
-            let maxSpeed = 0;
-
-            function derivatives(time, s) {
-                const isBurning = time <= p.burnTimeSec;
-                const burnedFraction = Math.min(time / p.burnTimeSec, 1);
-                const mass = p.dryMassKg + p.propellantMassKg * (1 - burnedFraction);
-
-                // Densidad exponencial simplificada por altitud
-                const rho = p.airDensitySeaLevel * Math.exp(-Math.max(s.y, 0) / 8500);
-
-                // Velocidad relativa al aire (viento horizontal)
-                const vRelX = s.vx - windMs;
-                const vRelY = s.vy;
-                const vRel = Math.hypot(vRelX, vRelY);
-
-                // Fuerza de arrastre aerodinámico
-                const dragMag = 0.5 * rho * p.dragCoeff * area * vRel * vRel;
-                const dragX = vRel > 0.001 ? -dragMag * (vRelX / vRel) : 0;
-                const dragY = vRel > 0.001 ? -dragMag * (vRelY / vRel) : 0;
-
-                // Fuerza de empuje alineada con el ángulo inicial en rampa y luego con velocidad
-                let thrustX = 0;
-                let thrustY = 0;
-                if (isBurning) {
-                    const speed = Math.hypot(s.vx, s.vy);
-                    if (speed < 15) {
-                        thrustX = thrustAvg * Math.cos(rad);
-                        thrustY = thrustAvg * Math.sin(rad);
-                    } else {
-                        thrustX = thrustAvg * (s.vx / speed);
-                        thrustY = thrustAvg * (s.vy / speed);
-                    }
-                }
-
-                const ax = (thrustX + dragX) / mass;
-                const ay = (thrustY + dragY) / mass - p.gravity;
-
-                return { dx: s.vx, dy: s.vy, dvx: ax, dvy: ay };
-            }
-
-            while (t < maxTime) {
-                const k1 = derivatives(t, state);
-                const k2 = derivatives(t + dt / 2, {
-                    x: state.x + (k1.dx * dt) / 2,
-                    y: state.y + (k1.dy * dt) / 2,
-                    vx: state.vx + (k1.dvx * dt) / 2,
-                    vy: state.vy + (k1.dvy * dt) / 2
-                });
-                const k3 = derivatives(t + dt / 2, {
-                    x: state.x + (k2.dx * dt) / 2,
-                    y: state.y + (k2.dy * dt) / 2,
-                    vx: state.vx + (k2.dvx * dt) / 2,
-                    vy: state.vy + (k2.dvy * dt) / 2
-                });
-                const k4 = derivatives(t + dt, {
-                    x: state.x + k3.dx * dt,
-                    y: state.y + k3.dy * dt,
-                    vx: state.vx + k3.dvx * dt,
-                    vy: state.vy + k3.dvy * dt
-                });
-
-                const next = {
-                    x: state.x + (dt / 6) * (k1.dx + 2 * k2.dx + 2 * k3.dx + k4.dx),
-                    y: state.y + (dt / 6) * (k1.dy + 2 * k2.dy + 2 * k3.dy + k4.dy),
-                    vx: state.vx + (dt / 6) * (k1.dvx + 2 * k2.dvx + 2 * k3.dvx + k4.dvx),
-                    vy: state.vy + (dt / 6) * (k1.dvy + 2 * k2.dvy + 2 * k3.dvy + k4.dvy)
-                };
-
-                t += dt;
-
-                // Interpolación lineal exacta al tocar suelo (y = 0)
-                if (next.y < 0 && t > p.burnTimeSec * 0.2) {
-                    const ratio = state.y / (state.y - next.y);
-                    const groundX = state.x + (next.x - state.x) * ratio;
-                    points.push({ t: t - dt + dt * ratio, x: groundX, y: 0, v: Math.hypot(state.vx, state.vy) });
-                    break;
-                }
-
-                state = next;
-                const speed = Math.hypot(state.vx, state.vy);
-                if (speed > maxSpeed) maxSpeed = speed;
-
-                if (state.y > apogee) {
-                    apogee = state.y;
-                    apogeeTime = t;
-                    apogeeX = state.x;
-                }
-
-                // Almacenamos muestra cada ~0.15s para trazado ligero y preciso
-                if (points.length === 0 || t - points[points.length - 1].t >= 0.15) {
-                    points.push({ t, x: state.x, y: state.y, v: speed });
-                }
-            }
-
-            const finalPoint = points[points.length - 1];
-            return {
-                points,
-                apogee: Math.round(apogee),
-                apogeeX,
-                apogeeTime: apogeeTime.toFixed(1),
-                range: Math.round(Math.abs(finalPoint.x)),
-                maxMach: (maxSpeed / p.speedOfSound).toFixed(2),
-                minX: Math.min(0, ...points.map((pt) => pt.x)),
-                maxX: Math.max(100, ...points.map((pt) => pt.x))
-            };
-        }
-
-        function setupHiDPICanvas() {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const rect = canvas.getBoundingClientRect();
-            const cssW = rect.width || 760;
-            const cssH = Math.round(cssW * 0.51);
-
-            if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
-                canvas.width = Math.round(cssW * dpr);
-                canvas.height = Math.round(cssH * dpr);
-                canvas.style.height = cssH + "px";
-            }
-
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            return { w: cssW, h: cssH };
-        }
-
-        function updateInputsAndCompute() {
-            const angleDeg = parseFloat(inAngle.value);
-            const impulse = parseFloat(inImpulse.value);
-            const wind = parseFloat(inWind.value);
-
-            if (outAngle) outAngle.textContent = angleDeg + "°";
-            if (outImpulse) outImpulse.textContent = impulse.toLocaleString("es-MX") + " N·s";
-            if (outWind) outWind.textContent = wind + " km/h";
-
-            currentSim = runRK4Simulation(angleDeg, impulse, wind);
-
-            if (outApogee) outApogee.textContent = currentSim.apogee.toLocaleString("es-MX") + " m";
-            if (outRange) outRange.textContent = currentSim.range.toLocaleString("es-MX") + " m";
-            if (outTime) outTime.textContent = currentSim.apogeeTime + " s";
-            if (outMach) outMach.textContent = "Mach " + currentSim.maxMach;
-        }
-
-        function draw(progress = 1) {
-            if (!currentSim) updateInputsAndCompute();
-
-            const { w, h } = setupHiDPICanvas();
-            const padL = 68;
-            const padR = 28;
-            const padT = 28;
-            const padB = 44;
-            const plotW = w - padL - padR;
-            const plotH = h - padT - padB;
-
-            // Escalas dinámicas redondeadas para lectura técnica limpia
-            const yMax = Math.max(500, Math.ceil((currentSim.apogee * 1.18) / 500) * 500);
-            const xSpan = Math.max(300, Math.ceil(((currentSim.maxX - currentSim.minX) * 1.1) / 200) * 200);
-            const xMin = currentSim.minX < 0 ? Math.floor(currentSim.minX / 100) * 100 : 0;
-
-            const mapX = (valX) => padL + ((valX - xMin) / xSpan) * plotW;
-            const mapY = (valY) => (h - padB) - (valY / yMax) * plotH;
-
-            // Fondo mate estilo consola NASA
-            ctx.fillStyle = "#070B12";
-            ctx.fillRect(0, 0, w, h);
-
-            // Retícula 1px
-            ctx.strokeStyle = "#192436";
-            ctx.lineWidth = 1;
-            const yDivs = 5;
-            for (let i = 0; i <= yDivs; i++) {
-                const y = Math.round(padT + (plotH / yDivs) * i) + 0.5;
-                ctx.beginPath();
-                ctx.moveTo(padL, y);
-                ctx.lineTo(w - padR, y);
-                ctx.stroke();
-
-                const altVal = Math.round(yMax * (1 - i / yDivs));
-                ctx.fillStyle = "#A3B3C9";
-                ctx.font = "11px 'IBM Plex Mono', monospace";
-                ctx.textAlign = "right";
-                ctx.fillText(altVal.toLocaleString("es-MX") + " m", padL - 10, y + 4);
-            }
-
-            const xDivs = 6;
-            for (let j = 0; j <= xDivs; j++) {
-                const x = Math.round(padL + (plotW / xDivs) * j) + 0.5;
-                ctx.beginPath();
-                ctx.moveTo(x, padT);
-                ctx.lineTo(x, h - padB);
-                ctx.stroke();
-
-                const distVal = Math.round(xMin + (xSpan / xDivs) * j);
-                ctx.fillStyle = "#7D91AD";
-                ctx.font = "10px 'IBM Plex Mono', monospace";
-                ctx.textAlign = "center";
-                ctx.fillText(distVal + " m", x, h - padB + 16);
-            }
-
-            // Ejes principales
-            ctx.strokeStyle = "#469AFF";
-            ctx.lineWidth = 1.25;
-            ctx.beginPath();
-            ctx.moveTo(padL, padT);
-            ctx.lineTo(padL, h - padB);
-            ctx.lineTo(w - padR, h - padB);
-            ctx.stroke();
-
-            // Título eje X
-            ctx.fillStyle = "#A3B3C9";
-            ctx.font = "10px 'IBM Plex Mono', monospace";
-            ctx.textAlign = "center";
-            ctx.fillText("DESPLAZAMIENTO HORIZONTAL (M) // INTEGRADOR RK4", padL + plotW / 2, h - 8);
-
-            // Puntos visibles según progreso de animación
-            const pts = currentSim.points;
-            const lastIdx = Math.max(1, Math.floor((pts.length - 1) * progress));
-
-            // Área bajo la curva
-            ctx.beginPath();
-            ctx.moveTo(mapX(pts[0].x), h - padB);
-            for (let i = 0; i <= lastIdx; i++) {
-                ctx.lineTo(mapX(pts[i].x), mapY(pts[i].y));
-            }
-            ctx.lineTo(mapX(pts[lastIdx].x), h - padB);
-            ctx.closePath();
-            ctx.fillStyle = "rgba(7, 81, 181, 0.18)";
-            ctx.fill();
-
-            // Línea de trayectoria
-            ctx.beginPath();
-            for (let i = 0; i <= lastIdx; i++) {
-                const px = mapX(pts[i].x);
-                const py = mapY(pts[i].y);
-                if (i === 0) ctx.moveTo(px, py);
-                else ctx.lineTo(px, py);
-            }
-            ctx.strokeStyle = "#469AFF";
-            ctx.lineWidth = 2;
-            ctx.stroke();
-
-            // Marcador de apogeo si ya fue superado en la animación
-            const currentT = pts[lastIdx].t;
-            if (currentT >= parseFloat(currentSim.apogeeTime)) {
-                const ax = mapX(currentSim.apogeeX);
-                const ay = mapY(currentSim.apogee);
-
-                ctx.strokeStyle = "rgba(255, 255, 255, 0.3)";
-                ctx.setLineDash([3, 3]);
-                ctx.beginPath();
-                ctx.moveTo(ax, ay);
-                ctx.lineTo(ax, h - padB);
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                ctx.fillStyle = "#FFFFFF";
-                ctx.fillRect(ax - 3.5, ay - 3.5, 7, 7);
-
-                ctx.fillStyle = "#FFFFFF";
-                ctx.font = "600 11px 'IBM Plex Mono', monospace";
-                ctx.textAlign = ax > w - 210 ? "right" : "left";
-                const textOffset = ax > w - 210 ? -10 : 10;
-                ctx.fillText(
-                    `APOGEO: ${currentSim.apogee.toLocaleString("es-MX")} m (t=${currentSim.apogeeTime}s)`,
-                    ax + textOffset,
-                    Math.max(ay - 8, padT + 12)
-                );
-            }
-
-            // Marcador de posición actual / impacto
-            const curX = mapX(pts[lastIdx].x);
-            const curY = mapY(pts[lastIdx].y);
-            ctx.fillStyle = "#469AFF";
-            ctx.fillRect(curX - 3, curY - 3, 6, 6);
-
-            // Mira interactiva al pasar el mouse (telemetría puntual)
-            if (hoverPoint && progress >= 1) {
-                const hx = mapX(hoverPoint.x);
-                const hy = mapY(hoverPoint.y);
-
-                ctx.strokeStyle = "rgba(70, 154, 255, 0.45)";
-                ctx.lineWidth = 1;
-                ctx.beginPath();
-                ctx.moveTo(hx, padT);
-                ctx.lineTo(hx, h - padB);
-                ctx.stroke();
-
-                ctx.fillStyle = "#FFFFFF";
-                ctx.beginPath();
-                ctx.arc(hx, hy, 4, 0, Math.PI * 2);
-                ctx.fill();
-
-                const info = `t=${hoverPoint.t.toFixed(1)}s | ALT=${Math.round(hoverPoint.y)}m | X=${Math.round(hoverPoint.x)}m | V=${Math.round(hoverPoint.v)}m/s`;
-                ctx.font = "500 10.5px 'IBM Plex Mono', monospace";
-                const boxW = ctx.measureText(info).width + 16;
-                const boxX = Math.min(Math.max(hx - boxW / 2, padL + 4), w - padR - boxW - 4);
-                const boxY = Math.max(hy - 32, padT + 4);
-
-                ctx.fillStyle = "#0D1420";
-                ctx.fillRect(boxX, boxY, boxW, 22);
-                ctx.strokeStyle = "#469AFF";
-                ctx.strokeRect(boxX, boxY, boxW, 22);
-
-                ctx.fillStyle = "#FFFFFF";
-                ctx.textAlign = "left";
-                ctx.fillText(info, boxX + 8, boxY + 14.5);
-            }
-        }
-
-        function animateLaunch() {
-            if (animFrameId) cancelAnimationFrame(animFrameId);
-            hoverPoint = null;
-            animProgress = 0;
-
-            function frame() {
-                animProgress += 0.022;
-                if (animProgress >= 1) {
-                    animProgress = 1;
-                    draw(1);
-                    return;
-                }
-                draw(animProgress);
-                animFrameId = requestAnimationFrame(frame);
-            }
-            frame();
-        }
-
-        // Eventos de controles deslizantes
-        [inAngle, inImpulse, inWind].forEach((input) => {
-            input.addEventListener("input", () => {
-                hoverPoint = null;
-                updateInputsAndCompute();
-                draw(1);
-            });
-        });
-
-        if (btnRun) {
-            btnRun.addEventListener("click", () => {
-                updateInputsAndCompute();
-                animateLaunch();
-            });
-        }
-
-        // Inspección de telemetría con el puntero sobre el Canvas
-        canvas.addEventListener("mousemove", (evt) => {
-            if (!currentSim || animProgress < 1) return;
-            const rect = canvas.getBoundingClientRect();
-            const mouseX = evt.clientX - rect.left;
-            const padL = 68;
-            const padR = 28;
-            const plotW = rect.width - padL - padR;
-
-            if (mouseX < padL || mouseX > rect.width - padR) {
-                hoverPoint = null;
-                draw(1);
-                return;
-            }
-
-            const ratio = (mouseX - padL) / plotW;
-            const idx = Math.min(
-                currentSim.points.length - 1,
-                Math.max(0, Math.round(ratio * (currentSim.points.length - 1)))
-            );
-            hoverPoint = currentSim.points[idx];
-            draw(1);
-        });
-
-        canvas.addEventListener("mouseleave", () => {
-            if (hoverPoint) {
-                hoverPoint = null;
-                draw(1);
-            }
-        });
-
-        // Redibujado responsivo ante cambio de tamaño de pantalla
-        let resizeTimer = null;
-        window.addEventListener("resize", () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => draw(animProgress), 100);
-        });
-
-        updateInputsAndCompute();
-        draw(1);
-
-        return {
-            recalculate: () => {
-                updateInputsAndCompute();
-                draw(1);
-            }
-        };
-    }
-
-    /* ========================================================================
-       4. PESTAÑAS ACCESIBLES (CLIC + TECLADO FLECHAS / INICIO / FIN)
-       ======================================================================== */
-    function initAccessibleTabs() {
-        const tabs = Array.from(document.querySelectorAll(".tab-btn"));
-        const panels = Array.from(document.querySelectorAll(".tab-content"));
-        if (!tabs.length || !panels.length) return;
-
-        function activateTab(selectedTab) {
-            tabs.forEach((tab) => {
-                const isSelected = tab === selectedTab;
-                tab.classList.toggle("active", isSelected);
-                tab.setAttribute("aria-selected", String(isSelected));
-                tab.setAttribute("tabindex", isSelected ? "0" : "-1");
-            });
-
-            panels.forEach((panel) => {
-                const isTarget = panel.id === selectedTab.dataset.tab;
-                panel.classList.toggle("active", isTarget);
-            });
-        }
-
-        tabs.forEach((tab, index) => {
-            tab.addEventListener("click", () => activateTab(tab));
-
-            tab.addEventListener("keydown", (evt) => {
-                let nextIndex = null;
-                if (evt.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-                else if (evt.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-                else if (evt.key === "Home") nextIndex = 0;
-                else if (evt.key === "End") nextIndex = tabs.length - 1;
-
-                if (nextIndex !== null) {
-                    evt.preventDefault();
-                    tabs[nextIndex].focus();
-                    activateTab(tabs[nextIndex]);
-                }
-            });
-        });
-    }
-
-    /* ========================================================================
-       5. SCROLLSPY EN NAVEGACIÓN (INDICADOR DE SECCIÓN ACTIVA)
-       ======================================================================== */
-    function initNavScrollSpy() {
-        const navLinks = Array.from(document.querySelectorAll(".main-nav a, .nav-links a"));
-        if (!navLinks.length || !("IntersectionObserver" in window)) return;
-
-        const sections = navLinks
-            .map((link) => {
-                const hash = link.getAttribute("href");
-                return hash && hash.startsWith("#") ? document.querySelector(hash) : null;
-            })
-            .filter(Boolean);
-
-        if (!sections.length) return;
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    const id = "#" + entry.target.id;
-                    navLinks.forEach((link) => {
-                        const isActive = link.getAttribute("href") === id;
-                        link.classList.toggle("is-active", isActive);
-                        if (isActive) {
-                            link.style.color = "#FFFFFF";
-                            link.style.borderBottomColor = "#469AFF";
-                        } else {
-                            link.style.color = "";
-                            link.style.borderBottomColor = "";
-                        }
-                    });
-                });
-            },
-            { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-        );
-
-        sections.forEach((sec) => observer.observe(sec));
-    }
-
-    /* ========================================================================
-       6. TRANSICIÓN LIMPIA DE BARRAS DE TELEMETRÍA AL ENTRAR EN PANTALLA
-       ======================================================================== */
-    function initTelemetryBars() {
-        const fills = Array.from(document.querySelectorAll(".tbar-fill, .progress-fill"));
-        if (!fills.length || !("IntersectionObserver" in window)) return;
-
-        fills.forEach((bar) => {
-            const targetWidth = bar.style.width || "0%";
-            bar.dataset.targetWidth = targetWidth;
-            bar.style.width = "0%";
-            bar.style.transition = "width 0.8s cubic-bezier(0.22, 1, 0.36, 1)";
-        });
-
-        const observer = new IntersectionObserver(
-            (entries, obs) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    const bar = entry.target;
-                    bar.style.width = bar.dataset.targetWidth || "0%";
-                    obs.unobserve(bar);
-                });
-            },
-            { threshold: 0.25 }
-        );
-
-        fills.forEach((bar) => observer.observe(bar));
-    }
-
-    /* ========================================================================
-       INICIALIZACIÓN GLOBAL
-       ======================================================================== */
-    document.addEventListener("DOMContentLoaded", () => {
-        initMissionCountdown();
-        const simulator = initTrajectorySimulator();
-        initAccessibleTabs();
-        initNavScrollSpy();
-        initTelemetryBars();
-        loadTheoreticalModel(() => simulator.recalculate());
+    const updateCountdown = () => {
+      const diff = target - Date.now();
+      if (!days || !hours || !minutes || !seconds) return;
+      if (diff <= 0) {
+        days.textContent = hours.textContent = minutes.textContent = seconds.textContent = "00";
+        if (prefix) prefix.textContent = "T+";
+        if (badge) badge.textContent = "VENTANA ALCANZADA";
+        if (message) message.textContent = "La fecha objetivo del lanzamiento ha llegado (hora de Culiacán).";
+        return;
+      }
+      const total = Math.floor(diff / 1000);
+      days.textContent = pad(Math.floor(total / 86400));
+      hours.textContent = pad(Math.floor((total % 86400) / 3600));
+      minutes.textContent = pad(Math.floor((total % 3600) / 60));
+      seconds.textContent = pad(total % 60);
+      if (prefix) prefix.textContent = "T−";
+      if (badge) badge.textContent = "PRE-LANZAMIENTO";
+    };
+    updateClock(); updateCountdown();
+    window.setInterval(updateClock, 1000);
+    window.setInterval(updateCountdown, 1000);
+  }
+
+  const subsystemDescriptions = {
+    nose: ["Ojiva", "Geometría ogival de PLA Aero; longitud de 60 mm y diámetro nominal de 28 mm."],
+    body: ["Fuselaje", "Cuerpo principal de 215.9 mm de longitud y 28 mm de diámetro, fabricado con recubrimiento de papel de 120 gsm."],
+    fins: ["Aletas", "Cuatro aletas de PLA con cuerda raíz de 60 mm, cuerda de punta de 20 mm y envergadura de 20 mm."],
+    motor: ["Motor y soporte", "Motor Estes A10-3T de 8.0 g, con 3.0 g de propelente; soporte de motor de PLA Aero."],
+    recovery: ["Recuperación", "Paracaídas octagonal de 282 mm, Cd 0.75, cuerdas de 380 mm y despliegue por eyección."],
+    altimeter: ["Altímetro", "Altímetro Estes de 12 g ubicado en la estación longitudinal de 62.5 mm."],
+    extras: ["Protección", "Papel retardante de 1.0 g, ubicado en la estación longitudinal de 187.9 mm."]
+  };
+
+  function renderBlueprint(model) {
+    const host = $("#rocket-blueprint-host");
+    if (!host) return;
+    const d = model?.design || {};
+    const nose = d.nose || {length:60,diameter:28,mass:3.9};
+    const body = d.body || {length:215.9,diameter:28,mass:7.6};
+    const totalLength = Number(nose.length || 60) + Number(body.length || 215.9);
+    const scale = 2.35;
+    const x0 = 82, yMid = 178, nosePx = nose.length*scale, bodyPx = body.length*scale;
+    const bodyH = 28*scale, xShoulder=x0+nosePx, xEnd=xShoulder+bodyPx;
+    const dimY=285;
+    const cutaway = true;
+
+    host.innerHTML = `
+      <svg class="rocket-blueprint" viewBox="0 0 940 370" role="img" aria-label="Plano lateral del cohete HAIL MARY con cotas y componentes internos">
+        <defs>
+          <pattern id="blue-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#24446b" stroke-opacity=".42" stroke-width=".7"/></pattern>
+          <linearGradient id="rocket-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fc8ff" stop-opacity=".22"/><stop offset="1" stop-color="#469aff" stop-opacity=".05"/></linearGradient>
+        </defs>
+        <rect width="940" height="370" fill="url(#blue-grid)"/>
+        <text x="28" y="28" class="bp-kicker">HAIL MARY / VISTA LATERAL</text>
+        <text x="910" y="28" text-anchor="end" class="bp-kicker">MODELO TEÓRICO · mm</text>
+        <line x1="50" y1="${yMid}" x2="890" y2="${yMid}" class="bp-centerline"/>
+        <g class="rocket-outline">
+          <path d="M${x0} ${yMid-bodyH/2} Q${x0+nosePx*.45} ${yMid-bodyH/2-2} ${xShoulder} ${yMid-bodyH/2} L${xEnd} ${yMid-bodyH/2} L${xEnd} ${yMid+bodyH/2} L${xShoulder} ${yMid+bodyH/2} Q${x0+nosePx*.45} ${yMid+bodyH/2+2} ${x0} ${yMid+bodyH/2} Z" fill="url(#rocket-fill)" stroke="#8fc8ff" stroke-width="2"/>
+          <path d="M${xEnd-46} ${yMid+bodyH/2-2} L${xEnd-72} ${yMid+bodyH/2+48} L${xEnd-20} ${yMid+bodyH/2+48} L${xEnd-7} ${yMid+bodyH/2-2}" fill="#469aff" fill-opacity=".12" stroke="#8fc8ff" stroke-width="1.5"/>
+          <path d="M${xEnd-46} ${yMid-bodyH/2+2} L${xEnd-72} ${yMid-bodyH/2-48} L${xEnd-20} ${yMid-bodyH/2-48} L${xEnd-7} ${yMid-bodyH/2+2}" fill="#469aff" fill-opacity=".12" stroke="#8fc8ff" stroke-width="1.5"/>
+          <line x1="${xShoulder}" y1="${yMid-bodyH/2}" x2="${xShoulder}" y2="${yMid+bodyH/2}" class="bp-joint"/>
+        </g>
+        <g class="bp-internals">
+          <rect x="${xShoulder+12}" y="${yMid-17}" width="38" height="34" rx="2" class="bp-part bp-part--nose"/>
+          <rect x="${xShoulder+63}" y="${yMid-22}" width="23" height="44" rx="2" class="bp-part bp-part--altimeter"/>
+          <rect x="${xShoulder+112}" y="${yMid-17}" width="90" height="34" rx="2" class="bp-part bp-part--recovery"/>
+          <rect x="${xEnd-58}" y="${yMid-15}" width="52" height="30" rx="2" class="bp-part bp-part--motor"/>
+          <text x="${xShoulder+31}" y="${yMid+4}" text-anchor="middle" class="bp-label">CARGA</text>
+          <text x="${xShoulder+74}" y="${yMid+4}" text-anchor="middle" class="bp-label">ALT.</text>
+          <text x="${xShoulder+157}" y="${yMid+4}" text-anchor="middle" class="bp-label">RECUP.</text>
+          <text x="${xEnd-32}" y="${yMid+4}" text-anchor="middle" class="bp-label">MOTOR</text>
+        </g>
+        <g class="bp-dimensions">
+          <line x1="${x0}" y1="${dimY}" x2="${xEnd}" y2="${dimY}" class="bp-dim"/>
+          <line x1="${x0}" y1="${dimY-7}" x2="${x0}" y2="${dimY+7}" class="bp-dim"/>
+          <line x1="${xEnd}" y1="${dimY-7}" x2="${xEnd}" y2="${dimY+7}" class="bp-dim"/>
+          <text x="${(x0+xEnd)/2}" y="${dimY-10}" text-anchor="middle" class="bp-dim-label">LONGITUD TOTAL ${fmt(totalLength)} mm</text>
+          <line x1="${x0}" y1="115" x2="${xShoulder}" y2="115" class="bp-dim"/>
+          <text x="${(x0+xShoulder)/2}" y="105" text-anchor="middle" class="bp-small">${fmt(nose.length)} mm · OJIVA</text>
+          <line x1="${xShoulder}" y1="115" x2="${xEnd}" y2="115" class="bp-dim"/>
+          <text x="${(xShoulder+xEnd)/2}" y="105" text-anchor="middle" class="bp-small">${fmt(body.length)} mm · FUSELAJE</text>
+        </g>
+        <text x="28" y="340" class="bp-small">Ø ${fmt(body.diameter || 28)} mm · ${Number(d.fins?.count || 4)} ALETAS · MOTOR ${d.motor?.id || "A10-3T"}</text>
+        <text x="910" y="340" text-anchor="end" class="bp-small">ESCALA VISUAL PROPORCIONAL</text>
+      </svg>`;
+    host.dataset.view = "cutaway";
+
+    const layerButtons = $$("[data-layer]");
+    layerButtons.forEach(button => button.addEventListener("click", () => {
+      const mode = button.dataset.layer;
+      layerButtons.forEach(b => { b.classList.toggle("is-active", b===button); b.setAttribute("aria-pressed",String(b===button)); });
+      const internals = $(".bp-internals", host);
+      if (internals) internals.style.display = mode === "cutaway" ? "" : "none";
+      host.dataset.view = mode;
+    }));
+    const dimensions = $('[data-toggle="dimensions"]');
+    dimensions?.addEventListener("click", () => {
+      const visible = dimensions.getAttribute("aria-pressed") !== "true";
+      dimensions.setAttribute("aria-pressed", String(visible));
+      dimensions.classList.toggle("is-active", visible);
+      const group = $(".bp-dimensions", host);
+      if (group) group.style.display = visible ? "" : "none";
     });
+  }
+
+  function renderMasses(model) {
+    const host = $("#mass-bars");
+    if (!host) return;
+    const d = model?.design || {};
+    const parts = [
+      ["Ojiva", d.nose?.mass ?? 3.9],
+      ["Fuselaje", d.body?.mass ?? 7.6],
+      ["Aletas", d.fins?.mass ?? 2.6],
+      ["Soporte de motor", d.motorMount?.mass ?? 3.1],
+      ["Recuperación", d.recovery?.mass ?? 1.9],
+      ["Altímetro", d.altimeter?.mass ?? 12],
+      ["Papel retardante", d.extras?.reduce((s,x)=>s+Number(x.mass||0),0) ?? 1],
+      ["Motor", d.motor?.mass ?? 8]
+    ];
+    const total = parts.reduce((sum,item)=>sum+Number(item[1]),0);
+    host.innerHTML = parts.map(([name,mass]) => `
+      <div class="mass-row">
+        <div class="mass-row-meta"><span>${name}</span><strong>${fmt(mass)} g</strong></div>
+        <div class="mass-track"><span class="mass-fill" style="width:${total ? (mass/total*100).toFixed(1) : 0}%"></span></div>
+      </div>`).join("");
+  }
+
+  function renderSubsystems() {
+    const selector = $("#subsystem-selector"), detail = $("#subsystem-detail");
+    if (!selector || !detail) return;
+    const keys = Object.keys(subsystemDescriptions);
+    selector.innerHTML = keys.map((key,i)=>`<button type="button" class="subsystem-btn${i===0?" is-active":""}" role="tab" aria-selected="${i===0}" data-subsystem="${key}">${subsystemDescriptions[key][0]}</button>`).join("");
+    const show = key => {
+      const [title,description] = subsystemDescriptions[key];
+      detail.innerHTML = `<span class="mono-kicker">SUBSISTEMA / ${title.toUpperCase()}</span><p>${description}</p>`;
+      $$(".subsystem-btn",selector).forEach(b=>{const active=b.dataset.subsystem===key;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active));});
+    };
+    selector.addEventListener("click",event=>{const button=event.target.closest("[data-subsystem]");if(button)show(button.dataset.subsystem);});
+    show(keys[0]);
+  }
+
+  function initCharts() {
+    const charts = {
+      posicion:{src:"Posición-s-t (1).png",title:"Posición s(t)",tag:"SIMULACIÓN TEÓRICA // CINEMÁTICA",caption:"Evolución de la posición vertical durante el ascenso, apogeo y descenso."},
+      velocidad:{src:"Velocidad-v-t (1).png",title:"Velocidad v(t)",tag:"SIMULACIÓN TEÓRICA // CINEMÁTICA",caption:"Velocidad vertical durante las fases propulsada, inercial y de recuperación."},
+      aceleracion:{src:"Aceleración-dv-dt (1).png",title:"Aceleración dv/dt",tag:"SIMULACIÓN TEÓRICA // DINÁMICA",caption:"Aceleración resultante del vehículo durante el perfil simulado."},
+      fuerzas:{src:"Fuerzas-y-suma-de-fuerzas-ΣF (1).png",title:"Fuerzas y ΣF",tag:"SIMULACIÓN TEÓRICA // DINÁMICA",caption:"Descomposición de fuerzas y suma resultante del modelo."}
+    };
+    const img=$("#active-chart-img"), title=$("#active-chart-title"), tag=$("#active-chart-tag"), caption=$("#active-chart-caption");
+    const openLightbox=(key)=>{
+      const item=charts[key]; if(!item)return;
+      const box=$("#chart-lightbox"), lightImg=$("#lightbox-img");
+      if(!box||!lightImg)return;
+      lightImg.src=encodeURI(item.src); lightImg.alt=item.title;
+      $("#lightbox-title").textContent=item.title;
+      $("#lightbox-caption").textContent=item.caption;
+      box.hidden=false; document.body.classList.add("lightbox-open");
+      $("[data-close-lightbox]",box)?.focus();
+    };
+    const selectChart=key=>{
+      const item=charts[key];if(!item)return;
+      if(img){img.src=encodeURI(item.src);img.alt=item.title;}
+      if(title)title.textContent=item.title;
+      if(tag)tag.textContent=item.tag;
+      if(caption)caption.textContent=item.caption;
+      $$(".chart-tab").forEach(b=>{const active=b.dataset.chartId===key;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active));});
+      $("#open-lightbox-btn")?.setAttribute("data-current-chart",key);
+    };
+    $$(".chart-tab").forEach(button=>button.addEventListener("click",()=>selectChart(button.dataset.chartId)));
+    $$("[data-chart-view]").forEach(button=>button.addEventListener("click",()=>{
+      const grid=button.dataset.chartView==="grid";
+      $("#charts-focused")?.toggleAttribute("hidden",grid);
+      $("#charts-grid")?.toggleAttribute("hidden",!grid);
+      $$("[data-chart-view]").forEach(b=>{const active=b===button;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});
+    }));
+    $("#open-lightbox-btn")?.addEventListener("click",()=>openLightbox($("#open-lightbox-btn").dataset.currentChart||"posicion"));
+    $$("[data-zoom-chart]").forEach(b=>b.addEventListener("click",()=>openLightbox(b.dataset.zoomChart)));
+    const close=()=>{const box=$("#chart-lightbox");if(box)box.hidden=true;document.body.classList.remove("lightbox-open");};
+    $$("[data-close-lightbox]").forEach(el=>el.addEventListener("click",close));
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("#chart-lightbox")?.hidden)close();});
+    selectChart("posicion");
+  }
+
+  function initNavigation() {
+    const toggle=$("#nav-toggle"), nav=$("#main-nav");
+    if(toggle&&nav){
+      toggle.addEventListener("click",()=>{
+        const open=toggle.getAttribute("aria-expanded")!=="true";
+        toggle.setAttribute("aria-expanded",String(open));
+        nav.classList.toggle("is-open",open);
+      });
+      $$("a",nav).forEach(link=>link.addEventListener("click",()=>{
+        nav.classList.remove("is-open");toggle.setAttribute("aria-expanded","false");
+      }));
+    }
+    const links=$$(".main-nav a");
+    if("IntersectionObserver" in window){
+      const observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          links.forEach(link=>link.classList.toggle("is-active",link.hash==="#"+entry.target.id));
+        });
+      },{rootMargin:"-35% 0px -55% 0px"});
+      links.forEach(link=>{const section=$(link.hash);if(section)observer.observe(section);});
+    }
+  }
+
+  function initReveal() {
+    const items=$$(".reveal");
+    if(!("IntersectionObserver" in window)){items.forEach(el=>el.classList.add("is-visible"));return;}
+    const observer=new IntersectionObserver((entries,obs)=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}});
+    },{threshold:.08});
+    items.forEach(el=>observer.observe(el));
+  }
+
+  async function loadModel() {
+    try{
+      const response=await fetch(encodeURI(CONFIG.model),{cache:"no-cache"});
+      if(!response.ok)throw new Error("No se pudo cargar el modelo");
+      const model=await response.json();
+      renderBlueprint(model);renderMasses(model);
+    }catch(error){
+      console.warn("HAIL MARY: se utiliza el plano y balance de masas de respaldo.",error);
+      renderBlueprint({design:{}});renderMasses({design:{}});
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded",()=>{
+    initClockAndCountdown();
+    initNavigation();
+    initReveal();
+    initCharts();
+    renderSubsystems();
+    loadModel();
+  });
 })();
