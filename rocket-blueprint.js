@@ -32,30 +32,35 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    // Distribuye uniformemente las cuatro pestañas a todo lo ancho del módulo de gráfica.
+    // Mantiene las pestañas compactas y distribuye su altura sin estirarlas horizontalmente.
     const chartTabsStyle = document.createElement("style");
     chartTabsStyle.textContent = `
       #charts-focused .chart-tabs {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
         width: 100%;
       }
       #charts-focused .chart-tab {
         width: 100%;
+        min-height: 0;
+        height: auto;
         min-width: 0;
+        align-self: stretch;
+        padding-block: clamp(.75rem, 1.5vw, 1.15rem);
       }
       @media (max-width: 700px) {
         #charts-focused .chart-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (max-width: 420px) {
         #charts-focused .chart-tabs { grid-template-columns: 1fr; }
+        #charts-focused .chart-tab { min-height: 3.75rem; }
       }
     `;
     document.head.appendChild(chartTabsStyle);
 
     const host = document.querySelector("#rocket-blueprint-host");
     if (!host) return;
-    // La carga del modelo original puede volver a dibujar el plano; mantener esta vista de referencia.
     const observer = new MutationObserver(() => {
       if (!host.querySelector("[data-custom-blueprint]")) renderRocketReference();
     });
