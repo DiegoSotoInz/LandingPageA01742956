@@ -1,0 +1,102 @@
+{
+  "identificacion": {
+    "vehiculo": "Simulación Cohete Equipo 03",
+    "estadoEstabilidad": "Estable (2 calibres)",
+    "masaAlDespegueG": 40.1
+  },
+  "geometria": {
+    "largoTotalCm": 31.2,
+    "ojiva": {
+      "material": "PLA AERO",
+      "forma": "Ojival",
+      "largoConMangaCm": 9,
+      "diametroCm": 2.8,
+      "masaG": 3.9
+    },
+    "cuerpo": {
+      "material": "Opalina 120 g",
+      "largoCm": 21.6,
+      "diametroExteriorCm": 2.8,
+      "hojaCartaCm": {
+        "ancho": 21.6,
+        "largo": 27.9,
+        "ladoEnrollado": 27.9
+      },
+      "vueltas": 3.2,
+      "masaTuboG": 7.6
+    },
+    "portaMotor": {
+      "material": "PLA AERO",
+      "masaG": 3.1
+    }
+  },
+  "estabilidad": {
+    "cmConMotorCm": 17.1,
+    "cmMotorQuemadoCm": 16,
+    "cpDesdePuntaCm": 22.7,
+    "calibres": 2
+  },
+  "aletas": {
+    "material": "PLA",
+    "cantidad": 4,
+    "masaTotalG": 2.6,
+    "dimensionesCm": {
+      "A": 6,
+      "B": 2,
+      "C": 2,
+      "D": 4
+    }
+  },
+  "motor": {
+    "fabricante": "Estes",
+    "modelo": "A10-3T",
+    "masaG": 8,
+    "impulsoNs": 2,
+    "masaQuemadaG": 5
+  },
+  "sensores": {
+    "altimetro": {
+      "incluido": true,
+      "marca": "Estes",
+      "masaG": 12,
+      "distanciaDesdeTaponCm": 0
+    }
+  },
+  "masasAdicionales": {
+    "totalG": 1,
+    "M1": {
+      "nombre": "Papel retardante",
+      "masaG": 1,
+      "distanciaDesdeBaseCm": 12.4
+    }
+  },
+  "vueloEstimado": {
+    "apogeoM": 86.3,
+    "tiempoApogeoS": 4.2,
+    "velocidadMaximaMps": 38.2,
+    "velocidadMaximaKmh": 138,
+    "aceleracionMaximaG": 32.2,
+    "velocidadDescensoMps": 3.8,
+    "tiempoAterrizajeS": 27
+  },
+  "lanzamiento": {
+    "sitio": "Starbase Sinaloa",
+    "altitudMsnm": 31,
+    "temperaturaC": 31,
+    "largoGuiaM": 0.9,
+    "cdFijo": 0,
+    "coordenadas": {
+      "latitud": 24.803482,
+      "longitud": -107.421864
+    },
+    "fechaHoraLocal": "2026-12-02T07:00:00-07:00",
+    "zonaHoraria": "America/Mazatlan"
+  },
+  "graficas": {
+    "posicion": "TODO: COMPLETAR — gráfica completa de posición",
+    "velocidad": "TODO: COMPLETAR — gráfica completa de velocidad",
+    "aceleracion": "TODO: COMPLETAR — gráfica completa de aceleración",
+    "fuerzas": "TODO: COMPLETAR — gráfica completa de fuerzas"
+  },
+  "mision": "TODO: COMPLETAR — incorporar el texto definitivo de la misión"
+}

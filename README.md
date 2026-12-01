@@ -4,25 +4,51 @@ Sitio del proyecto **HAIL MARY — Equipo 03, Grupo 102**, en colaboración con 
 
 ## Componentes
 
-- Cuenta regresiva T− al 2 de diciembre de 2026, 07:00 (hora de Culiacán).
+- Cuenta regresiva T− al 2 de diciembre de 2026, 07:00 (hora local de Culiacán, UTC−7).
 - Reloj de Culiacán con zona horaria `America/Mazatlan`.
 - Identidad visual de HAIL MARY y Rocket Tec.
 - Hero con fotografía del astronauta.
-- Plano del cohete, balance de masas y fichas de subsistemas cargados desde el modelo JSON.
-- Cuatro gráficas de vuelo con selector y ampliación.
+- Plano del cohete, balance de masas y fichas de subsistemas.
+- Cuatro gráficas de vuelo con selector y ampliación; las gráficas completas del modelo seleccionado están pendientes.
 - Metodología, equipo y sección de colaboración.
 - Diseño adaptable a escritorio, tablet y móvil.
 
+## Configuración activa: Simulación Cohete Equipo 03
+
+Solo se integra la configuración seleccionada proporcionada para el cohete:
+
+- **Estabilidad:** Estable (2 calibres); masa al despegue 40.1 g; largo total 31.2 cm; CM 17.1 cm con motor y 16 cm con motor quemado; CP 22.7 cm desde la punta.
+- **Ojiva:** PLA AERO, forma ojival, 9 cm con manga, diámetro 2.8 cm y masa 3.9 g.
+- **Cuerpo:** Opalina 120 g, 21.6 cm de largo, diámetro exterior 2.8 cm, hoja carta 21.6 × 27.9 cm con el lado de 27.9 cm enrollado, 3.2 vueltas y masa del tubo 7.6 g.
+- **Porta motor:** PLA AERO, 3.1 g.
+- **Motor:** Estes A10-3T, 8 g, impulso de prueba estática 2 N·s y masa quemada 5 g.
+- **Aletas:** cuatro de PLA, masa total 2.6 g; A 6 cm, B 2 cm, C 2 cm y D 4 cm.
+- **Altímetro:** Estes, 12 g, a 0 cm desde el tapón.
+- **Masa adicional:** M1, papel retardante de 1 g, a 12.4 cm desde la base.
+- **Vuelo estimado:** apogeo 86.3 m a 4.2 s; velocidad máxima 38.2 m/s (138 km/h); aceleración máxima 32.2 g; descenso 3.8 m/s y aterrizaje a los 27 s.
+- **Lanzamiento:** Starbase Sinaloa, 31 m s.n.m., 31 °C, guía de 0.9 m, Cd fijo 0 y coordenadas 24.803482, −107.421864.
+
+La fuente estructurada de estos datos es [`data/modelo-teorico.json`](data/modelo-teorico.json). No se conservan aquí valores de opciones alternativas ni se completan campos sin datos aportados.
+
+## Pendientes
+
+- `TODO: COMPLETAR` — subir las gráficas completas de posición, velocidad, aceleración y fuerzas para la configuración seleccionada.
+- `TODO: COMPLETAR` — incorporar el texto definitivo de la misión.
+- `TODO: COMPLETAR` — conciliar el desglose de componentes con los 40.1 g de masa total al despegue si se requiere mostrar un balance por componente. No se asigna masa al paracaídas porque no se proporcionó.
+
 ## Estructura real del repositorio
 
-Todos los recursos se encuentran en la raíz del repositorio; las rutas del HTML y del JavaScript están configuradas para esta estructura.
+Los recursos de la página están en la raíz y el modelo activo también está disponible en `data/modelo-teorico.json`.
 
 ```text
 /
 ├── index.html
 ├── styles.css
 ├── app.js
+├── rocket-blueprint.js
 ├── README.md
+├── data/
+│   └── modelo-teorico.json
 ├── hail_mary_logo.png
 ├── rocket_tec_logo.png
 ├── astronauta.jpg
@@ -36,25 +62,20 @@ Todos los recursos se encuentran en la raíz del repositorio; las rutas del HTML
 ├── Velocidad-v-t (1).png
 ├── Aceleración-dv-dt (1).png
 ├── Fuerzas-y-suma-de-fuerzas-ΣF (1).png
-└── Simulación-Cohete-Equipo-03.rpl.json
+└── Simulación-Cohete-Equipo-03.rpl.json (archivo legado; no es fuente de la configuración activa)
 ```
 
 ## Archivos principales
 
-- `index.html`: estructura y contenido de todas las secciones.
-- `styles.css`: sistema visual editorial, paleta azul/oscura, responsive y componentes.
-- `app.js`: reloj, countdown, navegación, plano técnico, balance de masas, selector de subsistemas y lightbox de gráficas.
-- `Simulación-Cohete-Equipo-03.rpl.json`: datos del diseño físico del cohete usados por el plano y el balance de masas.
+- `index.html`: estructura de las secciones.
+- `styles.css`: diseño editorial y adaptable.
+- `app.js`: reloj, cuenta regresiva, navegación, gráficas e interacciones existentes.
+- `rocket-blueprint.js`: lee el modelo activo, actualiza datos visibles y genera el plano interno.
+- `data/modelo-teorico.json`: configuración seleccionada del Cohete Equipo 03 y pendientes explícitos.
 
 ## Cuenta regresiva
 
-La fecha objetivo está definida como:
-
-```text
-2026-12-02T07:00:00-07:00
-```
-
-El reloj se presenta en la zona IANA `America/Mazatlan`, correspondiente a la hora local de Culiacán.
+La fecha objetivo sigue configurada como `2026-12-02T07:00:00-07:00`; el reloj usa la zona IANA `America/Mazatlan`, hora local de Culiacán.
 
 ## Ejecución local
 
@@ -64,21 +85,19 @@ Desde la carpeta del repositorio:
 python -m http.server 8000
 ```
 
-Abre `http://localhost:8000/`. Es necesario servir el sitio por HTTP para que el navegador permita cargar el archivo JSON con `fetch()`; no abras `index.html` directamente mediante `file://`.
+Abre `http://localhost:8000/`. Es necesario servir el sitio por HTTP para permitir la lectura del JSON con `fetch()`.
 
 ## GitHub Pages
 
-En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main` y carpeta `/(root)`. Espera a que termine la publicación y abre la URL de Pages.
+En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main` y carpeta `/(root)`.
 
 ## Comprobación
 
-- [ ] Los dos logotipos y la fotografía del astronauta se muestran.
-- [ ] Las cuatro gráficas cargan y se pueden ampliar.
-- [ ] La fotografía grupal y los cinco retratos aparecen.
-- [ ] El reloj muestra hora de Culiacán.
-- [ ] La cuenta regresiva llega al objetivo configurado.
-- [ ] El plano y las masas se cargan desde el JSON.
-- [ ] El menú funciona en pantallas pequeñas.
-- [ ] La consola del navegador no muestra errores 404 ni errores JavaScript.
+- [ ] El reloj y la cuenta regresiva conservan la fecha objetivo configurada.
+- [ ] El plano muestra la arquitectura y estabilidad con los datos activos.
+- [ ] Las cifras de telemetría y especificaciones corresponden al modelo activo.
+- [ ] El selector y ampliación de gráficas mantienen sus interacciones; falta cargar las gráficas completas.
+- [ ] Las imágenes, logotipos, menú móvil y secciones restantes se muestran correctamente.
+- [ ] La consola del navegador no muestra errores de carga del JSON ni errores JavaScript.
 
-**Importante:** GitHub Pages distingue mayúsculas, minúsculas, acentos, espacios y extensiones. Mantén los nombres exactos de los archivos o actualiza las rutas correspondientes.
+**Importante:** GitHub Pages distingue mayúsculas, minúsculas, acentos, espacios y extensiones.

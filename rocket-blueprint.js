@@ -1,70 +1,142 @@
 (() => {
   "use strict";
 
-  function renderRocketReference() {
-    const host = document.querySelector("#rocket-blueprint-host");
-    if (!host || host.querySelector("[data-custom-blueprint]")) return;
+  const MODEL_URL = "./data/modelo-teorico.json";
 
+  function renderRocket(model) {
+    const host = document.querySelector("#rocket-blueprint-host");
+    if (!host) return;
+    const stability = model.estabilidad;
     host.innerHTML = `
-      <svg class="rocket-blueprint" data-custom-blueprint viewBox="0 0 940 240" role="img" aria-labelledby="rocket-title rocket-description" xmlns="http://www.w3.org/2000/svg">
-        <title id="rocket-title">Arquitectura interna del cohete HAIL MARY</title>
-        <desc id="rocket-description">Vista lateral con ojiva y altímetro Estes, papel ignífugo, paracaídas, centro de masa, centro de presión, motor y aletas.</desc>
+      <svg class="rocket-blueprint" data-custom-blueprint viewBox="0 0 940 270" role="img" aria-labelledby="rocket-title rocket-description" xmlns="http://www.w3.org/2000/svg">
+        <title id="rocket-title">${model.identificacion.vehiculo}: arquitectura interna</title>
+        <desc id="rocket-description">Cohete de ${model.geometria.largoTotalCm} centímetros, estable a ${stability.calibres} calibres. Ojiva, sensor, paracaídas plegado, masa adicional M1, centro de masa, centro de presión, porta motor y aletas.</desc>
         <defs>
           <pattern id="rocket-paper" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#f2a76e"/><path d="M0 0V8" stroke="#fff0cf" stroke-width="3"/></pattern>
           <linearGradient id="rocket-motor" x2="0" y2="1"><stop stop-color="#d7c7a6"/><stop offset=".5" stop-color="#9e8a68"/><stop offset="1" stop-color="#e1d1b3"/></linearGradient>
         </defs>
-        <line x1="70" y1="112" x2="890" y2="112" stroke="#8fc8ff" stroke-opacity=".35" stroke-dasharray="5 5"/>
-        <path d="M730 91 L816 40 L866 40 L866 91 Z M730 133 L816 184 L866 184 L866 133 Z" fill="#469aff" fill-opacity=".27" stroke="#8fc8ff" stroke-width="1.5"/>
-        <path d="M106 112 Q132 91 188 91 L744 91 L744 133 L188 133 Q132 133 106 112 Z" fill="#f4f1e9" stroke="#8993a1" stroke-width="1.6"/>
-        <path d="M106 112 Q132 91 188 91 L188 133 Q132 133 106 112 Z" fill="#e6e2d9" stroke="#8993a1" stroke-width="1"/>
-        <line x1="188" y1="92" x2="188" y2="132" stroke="#a5a9ae"/><line x1="744" y1="92" x2="744" y2="132" stroke="#a5a9ae"/>
-        <rect x="127" y="99" width="95" height="26" rx="5" fill="#20252c" stroke="#080a0d" stroke-width="2"/><rect x="172" y="105" width="37" height="14" rx="2" fill="#d5d8c6"/><text x="190" y="115" text-anchor="middle" font-family="monospace" font-size="8" fill="#172018">0000</text><circle cx="158" cy="112" r="5" fill="#d8d9d4" stroke="#555"/>
-        <text x="153" y="74" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="12">Ojiva + altímetro Estes</text><line x1="153" y1="78" x2="153" y2="96" stroke="#aab7ca"/>
-        <path d="M430 96 Q438 90 446 96 L451 128 Q441 134 432 128 Z" fill="url(#rocket-paper)" stroke="#c77b49"/>
-        <path d="M480 99 Q490 91 501 98 L513 94 L521 101 L532 97 L540 105 L535 119 L541 127 L529 132 L518 126 L507 132 L497 125 L486 130 L478 121 L483 111 Z" fill="#e8b8c2" fill-opacity=".83" stroke="#cf9ca8" stroke-width="1.2"/><path d="M484 103l12 22m0-25 12 27m0-28 11 25m0-23 10 18" stroke="#f8e4e7"/>
-        <text x="440" y="68" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="11">Papel ignífugo</text><line x1="440" y1="72" x2="440" y2="93" stroke="#aab7ca"/><text x="509" y="68" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="11">Paracaídas</text><line x1="509" y1="72" x2="509" y2="94" stroke="#aab7ca"/>
-        <circle cx="390" cy="112" r="9" fill="#fff" stroke="#111827" stroke-width="2"/><text x="390" y="115" text-anchor="middle" fill="#111827" font-family="Arial,sans-serif" font-size="8" font-weight="700">CM</text><text x="390" y="84" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="10">Centro de masa</text>
-        <circle cx="610" cy="112" r="9" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle cx="610" cy="112" r="2.5" fill="#dc2626"/><text x="610" y="84" text-anchor="middle" fill="#f87171" font-family="Arial,sans-serif" font-size="10" font-weight="700">CP · Centro de presión</text>
-        <rect x="744" y="99" width="100" height="26" rx="2" fill="url(#rocket-motor)" stroke="#6e6049" stroke-width="1.4"/><rect x="753" y="104" width="77" height="16" rx="1" fill="#6c7d68" fill-opacity=".72"/><path d="M755 108h72m-72 4h72m-72 4h72" stroke="#c3d0a6" stroke-opacity=".7"/><rect x="844" y="105" width="29" height="14" rx="2" fill="#b79b70" stroke="#756448"/>
-        <text x="794" y="78" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="11">Motor Estes A10-3T</text><line x1="794" y1="82" x2="794" y2="97" stroke="#aab7ca"/><text x="841" y="28" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="11">Aletas</text><line x1="841" y1="32" x2="841" y2="39" stroke="#aab7ca"/><text x="465" y="158" text-anchor="middle" fill="#a9b8cb" font-family="monospace" font-size="10" letter-spacing="1">HAIL MARY · VISTA LATERAL · ARQUITECTURA INTERNA</text>
+        <text x="28" y="24" class="bp-kicker">${model.identificacion.vehiculo.toUpperCase()} · CORTE INTERNO</text>
+        <text x="912" y="24" text-anchor="end" class="bp-kicker">ESTABILIDAD · ${stability.calibres} CALIBRES</text>
+        <line x1="72" y1="127" x2="890" y2="127" stroke="#8fc8ff" stroke-opacity=".35" stroke-dasharray="5 5"/>
+        <!-- Aletas, fuselaje y ojiva -->
+        <path d="M730 106 L816 55 L866 55 L866 106 Z M730 148 L816 199 L866 199 L866 148 Z" fill="#469aff" fill-opacity=".27" stroke="#8fc8ff" stroke-width="1.5"/>
+        <path d="M106 127 Q132 106 188 106 L744 106 L744 148 L188 148 Q132 148 106 127 Z" fill="#f4f1e9" stroke="#8993a1" stroke-width="1.6"/>
+        <path d="M106 127 Q132 106 188 106 L188 148 Q132 148 106 127 Z" fill="#e6e2d9" stroke="#8993a1" stroke-width="1"/>
+        <line x1="188" y1="107" x2="188" y2="147" stroke="#a5a9ae"/><line x1="744" y1="107" x2="744" y2="147" stroke="#a5a9ae"/>
+        <!-- Sensor representado en la ojiva -->
+        <rect x="127" y="114" width="80" height="26" rx="5" fill="#20252c" stroke="#080a0d" stroke-width="2"/><rect x="164" y="120" width="33" height="14" rx="2" fill="#d5d8c6"/><text x="180" y="130" text-anchor="middle" font-family="monospace" font-size="8" fill="#172018">ESTES</text>
+        <text x="153" y="82" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="11">Ojiva · PLA AERO</text><line x1="153" y1="86" x2="153" y2="111" stroke="#aab7ca"/>
+        <!-- M1: papel retardante y paracaídas doblado -->
+        <path d="M430 111 Q438 105 446 111 L451 143 Q441 149 432 143 Z" fill="url(#rocket-paper)" stroke="#c77b49"/>
+        <path d="M480 114 Q490 106 501 113 L513 109 L521 116 L532 112 L540 120 L535 134 L541 142 L529 147 L518 141 L507 147 L497 140 L486 145 L478 136 L483 126 Z" fill="#e8b8c2" fill-opacity=".83" stroke="#cf9ca8" stroke-width="1.2"/><path d="M484 118l12 22m0-25 12 27m0-28 11 25m0-23 10 18" stroke="#f8e4e7"/>
+        <text x="440" y="80" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="10">M1 · papel ignífugo</text><line x1="440" y1="84" x2="440" y2="108" stroke="#aab7ca"/><text x="509" y="80" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="11">Paracaídas plegado</text><line x1="509" y1="84" x2="509" y2="108" stroke="#aab7ca"/>
+        <!-- CM y CP en estaciones longitudinales suministradas -->
+        <circle cx="550" cy="127" r="9" fill="#fff" stroke="#111827" stroke-width="2"/><text x="550" y="130" text-anchor="middle" fill="#111827" font-family="Arial,sans-serif" font-size="8" font-weight="700">CM</text>
+        <text x="550" y="96" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="10">CM ${stability.cmConMotorCm} cm · ${stability.cmMotorQuemadoCm} cm quemado</text>
+        <circle cx="698" cy="127" r="9" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle cx="698" cy="127" r="2.5" fill="#dc2626"/><text x="698" y="96" text-anchor="middle" fill="#f87171" font-family="Arial,sans-serif" font-size="10" font-weight="700">CP ${stability.cpDesdePuntaCm} cm</text>
+        <!-- Porta motor y motor -->
+        <rect x="720" y="102" width="130" height="50" rx="3" fill="#469aff" fill-opacity=".18" stroke="#8fc8ff" stroke-dasharray="4 3"/><rect x="744" y="114" width="100" height="26" rx="2" fill="url(#rocket-motor)" stroke="#6e6049" stroke-width="1.4"/><rect x="844" y="120" width="29" height="14" rx="2" fill="#b79b70" stroke="#756448"/>
+        <text x="780" y="176" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="10">Porta motor · PLA AERO</text><text x="794" y="91" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="10">Estes ${model.motor.modelo} · ${model.motor.masaG} g</text>
+        <text x="841" y="43" text-anchor="middle" fill="#eaf2ff" font-family="Arial,sans-serif" font-size="11">4 aletas · PLA</text><line x1="841" y1="47" x2="841" y2="54" stroke="#aab7ca"/>
+        <text x="470" y="230" text-anchor="middle" fill="#a9b8cb" font-family="monospace" font-size="10">LARGO ${model.geometria.largoTotalCm} cm · MASA AL DESPEGUE ${model.identificacion.masaAlDespegueG} g · ${model.geometria.cuerpo.diametroExteriorCm} cm Ø</text>
       </svg>`;
     host.dataset.view = "cutaway";
+
+    const layerButtons = document.querySelectorAll('[data-layer]');
+    layerButtons.forEach(button => {
+      button.onclick = () => {
+        layerButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        const svg = host.querySelector('svg');
+        if (svg) svg.classList.toggle('blueprint-exterior', button.dataset.layer === 'exterior');
+        host.dataset.view = button.dataset.layer;
+      };
+    });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    // Las cuatro opciones van apiladas: cada botón ocupa todo el ancho y una fila de altura similar.
-    const chartTabsStyle = document.createElement("style");
-    chartTabsStyle.textContent = `
-      #charts-focused .chart-tabs {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: repeat(4, minmax(4.5rem, auto));
-        width: 100%;
-        gap: .55rem;
+  function updatePage(model) {
+    const stripItems = document.querySelectorAll('.telemetry-strip .strip-item');
+    const stripValues = [
+      ["LARGO TOTAL", `${model.geometria.largoTotalCm} <small>cm</small>`, "Ojiva, cuerpo y componentes seleccionados"],
+      ["MASA AL DESPEGUE", `${model.identificacion.masaAlDespegueG} <small>g</small>`, `Estabilidad: ${model.identificacion.estadoEstabilidad}`],
+      ["PROPULSIÓN", `Estes ${model.motor.modelo}`, `${model.motor.impulsoNs} N·s · masa quemada ${model.motor.masaQuemadaG} g`],
+      ["SITIO DE LANZAMIENTO", model.lanzamiento.sitio, `${model.lanzamiento.altitudMsnm} m s.n.m. · ${model.lanzamiento.temperaturaC} °C`]
+    ];
+    stripItems.forEach((item, index) => {
+      const value = stripValues[index];
+      if (!value) return;
+      const kicker = item.querySelector('.mono-kicker');
+      const strong = item.querySelector('strong');
+      const note = item.querySelector('.strip-note');
+      if (kicker) kicker.textContent = value[0];
+      if (strong) strong.innerHTML = value[1];
+      if (note) note.textContent = value[2];
+    });
+
+    const rocketSection = document.querySelector('#cohete');
+    const intro = rocketSection?.querySelector('.section-intro');
+    if (intro) intro.textContent = `Configuración activa: ${model.identificacion.vehiculo}. Vehículo ${model.identificacion.estadoEstabilidad.toLowerCase()} (${model.estabilidad.calibres} calibres), CM ${model.estabilidad.cmConMotorCm} cm con motor / ${model.estabilidad.cmMotorQuemadoCm} cm quemado y CP ${model.estabilidad.cpDesdePuntaCm} cm desde la punta.`;
+
+    const specs = rocketSection?.querySelectorAll('.spec-panel');
+    if (specs?.length) {
+      const massTitle = specs[0].querySelector('.spec-panel-head .mono-value');
+      if (massTitle) massTitle.textContent = `${model.identificacion.masaAlDespegueG} g TOTAL`;
+      const bars = specs[0].querySelector('#mass-bars');
+      if (bars) {
+        const components = [
+          ['Ojiva · PLA AERO', model.geometria.ojiva.masaG], ['Cuerpo · Opalina 120 g', model.geometria.cuerpo.masaTuboG],
+          ['Aletas · PLA (4)', model.aletas.masaTotalG], ['Porta motor · PLA AERO', model.geometria.portaMotor.masaG],
+          ['Altímetro Estes', model.sensores.altimetro.masaG], ['M1 · Papel retardante', model.masasAdicionales.M1.masaG],
+          [`Motor Estes ${model.motor.modelo}`, model.motor.masaG]
+        ];
+        bars.innerHTML = components.map(([name, mass]) => `<div class="mass-row"><div class="mass-row-meta"><span>${name}</span><strong>${mass} g</strong></div></div>`).join('');
       }
-      #charts-focused .chart-tab {
-        width: 100%;
-        min-width: 0;
-        min-height: 4.5rem;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-        gap: .85rem;
-        padding: .8rem 1.1rem;
-        text-align: left;
+      const footnote = specs[0].querySelector('.spec-footnote');
+      if (footnote) footnote.textContent = `Datos de configuración seleccionada. TODO: COMPLETAR — verificar desglose de masas y cargas para conciliar componentes con la masa total al despegue.`;
+
+      const dl = specs[1].querySelector('.spec-dl');
+      if (dl) {
+        const rows = [
+          ['Identificación', model.identificacion.vehiculo],
+          ['Ojiva', `PLA AERO · ${model.geometria.ojiva.forma} · ${model.geometria.ojiva.largoConMangaCm} cm con manga · Ø ${model.geometria.ojiva.diametroCm} cm · ${model.geometria.ojiva.masaG} g`],
+          ['Cuerpo', `Opalina 120 g · ${model.geometria.cuerpo.largoCm} cm · Ø ${model.geometria.cuerpo.diametroExteriorCm} cm · ${model.geometria.cuerpo.vueltas} vueltas · tubo ${model.geometria.cuerpo.masaTuboG} g`],
+          ['Aletas', `PLA · ${model.aletas.cantidad} · A ${model.aletas.dimensionesCm.A} cm · B ${model.aletas.dimensionesCm.B} cm · C ${model.aletas.dimensionesCm.C} cm · D ${model.aletas.dimensionesCm.D} cm · ${model.aletas.masaTotalG} g`],
+          ['Motor y porta motor', `Estes ${model.motor.modelo} · ${model.motor.masaG} g · ${model.motor.impulsoNs} N·s (prueba estática) · porta motor PLA AERO ${model.geometria.portaMotor.masaG} g`],
+          ['Altímetro y M1', `Estes ${model.sensores.altimetro.masaG} g a ${model.sensores.altimetro.distanciaDesdeTaponCm} cm del tapón · M1 papel retardante ${model.masasAdicionales.M1.masaG} g a ${model.masasAdicionales.M1.distanciaDesdeBaseCm} cm de la base`],
+          ['Lanzamiento', `${model.lanzamiento.sitio} · ${model.lanzamiento.altitudMsnm} m · ${model.lanzamiento.temperaturaC} °C · guía ${model.lanzamiento.largoGuiaM} m · Cd fijo ${model.lanzamiento.cdFijo}`]
+        ];
+        dl.innerHTML = rows.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join('');
       }
-      #charts-focused .chart-tab strong,
-      #charts-focused .chart-tab small { margin: 0; }
-    `;
+    }
+
+    const chartCaptions = document.querySelectorAll('#charts-grid .chart-card p');
+    chartCaptions.forEach(caption => { caption.textContent = 'TODO: COMPLETAR — subir gráfica completa y validada de la configuración seleccionada.'; });
+    const activeCaption = document.querySelector('#active-chart-caption');
+    if (activeCaption) activeCaption.textContent = 'TODO: COMPLETAR — subir las gráficas completas de posición, velocidad, aceleración y fuerzas para esta configuración.';
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const chartTabsStyle = document.createElement('style');
+    chartTabsStyle.textContent = `#charts-focused .chart-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}#charts-focused .chart-tab{width:100%;min-width:0}@media(max-width:820px){#charts-focused .chart-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#charts-focused .chart-tabs{grid-template-columns:1fr}}`;
     document.head.appendChild(chartTabsStyle);
 
-    const host = document.querySelector("#rocket-blueprint-host");
-    if (!host) return;
-    const observer = new MutationObserver(() => {
-      if (!host.querySelector("[data-custom-blueprint]")) renderRocketReference();
-    });
-    observer.observe(host, { childList: true });
-    renderRocketReference();
+    const host = document.querySelector('#rocket-blueprint-host');
+    try {
+      const response = await fetch(MODEL_URL, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`No se pudo cargar ${MODEL_URL}`);
+      const model = await response.json();
+      renderRocket(model);
+      updatePage(model);
+      const observer = new MutationObserver(() => {
+        if (!host?.querySelector('[data-custom-blueprint]')) renderRocket(model);
+      });
+      if (host) observer.observe(host, { childList: true });
+    } catch (error) {
+      console.error('No fue posible cargar el modelo teórico seleccionado.', error);
+      if (host) host.setAttribute('aria-label', 'No se pudo cargar el plano del cohete.');
+    }
   });
 })();
