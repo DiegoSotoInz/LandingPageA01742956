@@ -32,30 +32,30 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    // Mantiene las pestañas compactas y distribuye su altura sin estirarlas horizontalmente.
+    // Las cuatro opciones van apiladas: cada botón ocupa todo el ancho y una fila de altura similar.
     const chartTabsStyle = document.createElement("style");
     chartTabsStyle.textContent = `
       #charts-focused .chart-tabs {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        align-items: stretch;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(4, minmax(4.5rem, auto));
         width: 100%;
+        gap: .55rem;
       }
       #charts-focused .chart-tab {
         width: 100%;
-        min-height: 0;
-        height: auto;
         min-width: 0;
-        align-self: stretch;
-        padding-block: clamp(.75rem, 1.5vw, 1.15rem);
+        min-height: 4.5rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: .85rem;
+        padding: .8rem 1.1rem;
+        text-align: left;
       }
-      @media (max-width: 700px) {
-        #charts-focused .chart-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      }
-      @media (max-width: 420px) {
-        #charts-focused .chart-tabs { grid-template-columns: 1fr; }
-        #charts-focused .chart-tab { min-height: 3.75rem; }
-      }
+      #charts-focused .chart-tab strong,
+      #charts-focused .chart-tab small { margin: 0; }
     `;
     document.head.appendChild(chartTabsStyle);
 
