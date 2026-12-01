@@ -118,6 +118,43 @@
     headerLogoStyle.textContent = '.site-header .brand-partner{display:none!important}.site-header .brand-divider{display:none!important}';
     document.head.appendChild(headerLogoStyle);
 
+    // Botones en columna para compartir el alto de la gráfica. El ancho fijo de la columna
+    // conserva el ancho horizontal; la altura se reparte entre las cuatro opciones.
+    const graphTabsStyle = document.createElement('style');
+    graphTabsStyle.textContent = `
+      #charts-focused {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        align-items: stretch;
+        gap: 1rem;
+      }
+      #charts-focused .chart-tabs {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: .65rem;
+        width: 220px;
+        min-width: 220px;
+        height: 100%;
+      }
+      #charts-focused .chart-tab {
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+      }
+      #charts-focused .chart-stage { min-width: 0; }
+      @media (max-width: 760px) {
+        #charts-focused { grid-template-columns: 1fr; }
+        #charts-focused .chart-tabs {
+          width: 100%;
+          min-width: 0;
+          height: auto;
+        }
+        #charts-focused .chart-tab { min-height: 4.5rem; }
+      }
+    `;
+    document.head.appendChild(graphTabsStyle);
+
     const host = document.querySelector('#rocket-blueprint-host');
     try {
       const response = await fetch(MODEL_URL, { cache: 'no-cache' });
