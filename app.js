@@ -7,7 +7,7 @@
 
   const CONFIG = {
     launch: "2026-12-02T07:00:00-07:00",
-    model: "./Simulación-Cohete-Equipo-03.rpl.json",
+    model: "./data/modelo-teorico.json",
     zone: "America/Mazatlan"
   };
 
@@ -52,106 +52,14 @@
   }
 
   const subsystemDescriptions = {
-    nose: ["Ojiva", "Geometría ogival de PLA Aero; longitud de 60 mm y diámetro nominal de 28 mm."],
-    body: ["Fuselaje", "Cuerpo principal de 215.9 mm de longitud y 28 mm de diámetro, fabricado con recubrimiento de papel de 120 gsm."],
-    fins: ["Aletas", "Cuatro aletas de PLA con cuerda raíz de 60 mm, cuerda de punta de 20 mm y envergadura de 20 mm."],
-    motor: ["Motor y soporte", "Motor Estes A10-3T de 8.0 g, con 3.0 g de propelente; soporte de motor de PLA Aero."],
-    recovery: ["Recuperación", "Paracaídas octagonal de 282 mm, Cd 0.75, cuerdas de 380 mm y despliegue por eyección."],
-    altimeter: ["Altímetro", "Altímetro Estes de 12 g ubicado en la estación longitudinal de 62.5 mm."],
-    extras: ["Protección", "Papel retardante de 1.0 g, ubicado en la estación longitudinal de 187.9 mm."]
+    nose: ["Ojiva", "Ojiva ojival de PLA AERO; 9 cm de longitud con manga, 2.8 cm de diámetro y masa de 3.9 g."],
+    body: ["Fuselaje", "Cuerpo de Opalina de 120 g; 21.6 cm de largo, 2.8 cm de diámetro exterior, 3.2 vueltas y masa de tubo de 13.7 g."],
+    fins: ["Aletas", "Cuatro aletas de PLA, masa total de 2.6 g. Dimensiones registradas: A 6 cm, B 2 cm, C 2 cm y D 4 cm."],
+    motor: ["Motor y soporte", "Motor Estes A10-3T de 8 g; impulso reportado de 2 N·s y masa consumida de 5 g. Porta motor de PLA AERO de 3.1 g."],
+    recovery: ["Recuperación", "Paracaídas octagonal de 282 mm; masa de 2.3 g, Cd 0.75, líneas de 380 mm y despliegue por eyección."],
+    altimeter: ["Altímetro", "Altímetro Estes de 9.2 g, ubicado a 6.25 cm del tapón."],
+    extras: ["Masas adicionales", "Masa adicional total de 2.4 g: papel retardante 1 g a 19.89 cm de la base, cinta 0.5 g a 15.59 cm y Masa X 0.9 g a 16.19 cm."]
   };
-
-  function renderBlueprint(model) {
-    const host = $("#rocket-blueprint-host");
-    if (!host) return;
-    const d = model?.design || {};
-    const nose = d.nose || { length: 60, diameter: 28, mass: 3.9 };
-    const body = d.body || { length: 215.9, diameter: 28, mass: 7.6 };
-    const totalLength = Number(nose.length || 60) + Number(body.length || 215.9);
-    const scale = 2.35;
-    const x0 = 82, yMid = 178, nosePx = nose.length * scale, bodyPx = body.length * scale;
-    const bodyH = 28 * scale, xShoulder = x0 + nosePx, xEnd = xShoulder + bodyPx;
-    const dimY = 285;
-
-    host.innerHTML = `
-      <svg class="rocket-blueprint" viewBox="0 0 940 370" role="img" aria-label="Plano lateral del cohete HAIL MARY con cotas y componentes internos">
-        <defs>
-          <pattern id="blue-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#24446b" stroke-opacity=".42" stroke-width=".7"/></pattern>
-          <linearGradient id="rocket-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fc8ff" stop-opacity=".22"/><stop offset="1" stop-color="#469aff" stop-opacity=".05"/></linearGradient>
-        </defs>
-        <rect width="940" height="370" fill="url(#blue-grid)"/>
-        <text x="28" y="28" class="bp-kicker">HAIL MARY / VISTA LATERAL</text>
-        <text x="910" y="28" text-anchor="end" class="bp-kicker">MODELO TEÓRICO · mm</text>
-        <line x1="50" y1="${yMid}" x2="890" y2="${yMid}" class="bp-centerline"/>
-        <g class="rocket-outline">
-          <path d="M${x0} ${yMid - bodyH / 2} Q${x0 + nosePx * .45} ${yMid - bodyH / 2 - 2} ${xShoulder} ${yMid - bodyH / 2} L${xEnd} ${yMid - bodyH / 2} L${xEnd} ${yMid + bodyH / 2} L${xShoulder} ${yMid + bodyH / 2} Q${x0 + nosePx * .45} ${yMid + bodyH / 2 + 2} ${x0} ${yMid + bodyH / 2} Z" fill="url(#rocket-fill)" stroke="#8fc8ff" stroke-width="2"/>
-          <path d="M${xEnd - 46} ${yMid + bodyH / 2 - 2} L${xEnd - 72} ${yMid + bodyH / 2 + 48} L${xEnd - 20} ${yMid + bodyH / 2 + 48} L${xEnd - 7} ${yMid + bodyH / 2 - 2}" fill="#469aff" fill-opacity=".12" stroke="#8fc8ff" stroke-width="1.5"/>
-          <path d="M${xEnd - 46} ${yMid - bodyH / 2 + 2} L${xEnd - 72} ${yMid - bodyH / 2 - 48} L${xEnd - 20} ${yMid - bodyH / 2 - 48} L${xEnd - 7} ${yMid - bodyH / 2 + 2}" fill="#469aff" fill-opacity=".12" stroke="#8fc8ff" stroke-width="1.5"/>
-          <line x1="${xShoulder}" y1="${yMid - bodyH / 2}" x2="${xShoulder}" y2="${yMid + bodyH / 2}" class="bp-joint"/>
-        </g>
-        <g class="bp-internals">
-          <rect x="${xShoulder + 12}" y="${yMid - 17}" width="38" height="34" rx="2" class="bp-part bp-part--nose"/>
-          <rect x="${xShoulder + 63}" y="${yMid - 22}" width="23" height="44" rx="2" class="bp-part bp-part--altimeter"/>
-          <rect x="${xShoulder + 112}" y="${yMid - 17}" width="90" height="34" rx="2" class="bp-part bp-part--recovery"/>
-          <rect x="${xEnd - 58}" y="${yMid - 15}" width="52" height="30" rx="2" class="bp-part bp-part--motor"/>
-          <text x="${xShoulder + 31}" y="${yMid + 4}" text-anchor="middle" class="bp-label">CARGA</text>
-          <text x="${xShoulder + 74}" y="${yMid + 4}" text-anchor="middle" class="bp-label">ALT.</text>
-          <text x="${xShoulder + 157}" y="${yMid + 4}" text-anchor="middle" class="bp-label">RECUP.</text>
-          <text x="${xEnd - 32}" y="${yMid + 4}" text-anchor="middle" class="bp-label">MOTOR</text>
-        </g>
-        <g class="bp-dimensions">
-          <line x1="${x0}" y1="${dimY}" x2="${xEnd}" y2="${dimY}" class="bp-dim"/>
-          <line x1="${x0}" y1="${dimY - 7}" x2="${x0}" y2="${dimY + 7}" class="bp-dim"/>
-          <line x1="${xEnd}" y1="${dimY - 7}" x2="${xEnd}" y2="${dimY + 7}" class="bp-dim"/>
-          <text x="${(x0 + xEnd) / 2}" y="${dimY - 10}" text-anchor="middle" class="bp-dim-label">LONGITUD TOTAL ${fmt(totalLength)} mm</text>
-          <line x1="${x0}" y1="115" x2="${xShoulder}" y2="115" class="bp-dim"/>
-          <text x="${(x0 + xShoulder) / 2}" y="105" text-anchor="middle" class="bp-small">${fmt(nose.length)} mm · OJIVA</text>
-          <line x1="${xShoulder}" y1="115" x2="${xEnd}" y2="115" class="bp-dim"/>
-          <text x="${(xShoulder + xEnd) / 2}" y="105" text-anchor="middle" class="bp-small">${fmt(body.length)} mm · FUSELAJE</text>
-        </g>
-        <text x="28" y="340" class="bp-small">Ø ${fmt(body.diameter || 28)} mm · ${Number(d.fins?.count || 4)} ALETAS · MOTOR ${d.motor?.id || "A10-3T"}</text>
-        <text x="910" y="340" text-anchor="end" class="bp-small">ESCALA VISUAL PROPORCIONAL</text>
-      </svg>`;
-    host.dataset.view = "cutaway";
-
-    const layerButtons = $$('[data-layer]');
-    layerButtons.forEach(button => button.addEventListener('click', () => {
-      const mode = button.dataset.layer;
-      layerButtons.forEach(item => {
-        item.classList.toggle('is-active', item === button);
-        item.setAttribute('aria-pressed', String(item === button));
-      });
-      const internals = $('.bp-internals', host);
-      if (internals) internals.style.display = mode === 'cutaway' ? '' : 'none';
-      host.dataset.view = mode;
-    }));
-    const dimensions = $('[data-toggle="dimensions"]');
-    dimensions?.addEventListener('click', () => {
-      const visible = dimensions.getAttribute('aria-pressed') !== 'true';
-      dimensions.setAttribute('aria-pressed', String(visible));
-      dimensions.classList.toggle('is-active', visible);
-      const group = $('.bp-dimensions', host);
-      if (group) group.style.display = visible ? '' : 'none';
-    });
-  }
-
-  function renderMasses(model) {
-    const host = $('#mass-bars');
-    if (!host) return;
-    const d = model?.design || {};
-    const parts = [
-      ['Ojiva', d.nose?.mass ?? 3.9], ['Fuselaje', d.body?.mass ?? 7.6], ['Aletas', d.fins?.mass ?? 2.6],
-      ['Soporte de motor', d.motorMount?.mass ?? 3.1], ['Recuperación', d.recovery?.mass ?? 1.9],
-      ['Altímetro', d.altimeter?.mass ?? 12], ['Papel retardante', d.extras?.reduce((sum, item) => sum + Number(item.mass || 0), 0) ?? 1],
-      ['Motor', d.motor?.mass ?? 8]
-    ];
-    const total = parts.reduce((sum, item) => sum + Number(item[1]), 0);
-    host.innerHTML = parts.map(([name, mass]) => `
-      <div class="mass-row">
-        <div class="mass-row-meta"><span>${name}</span><strong>${fmt(mass)} g</strong></div>
-        <div class="mass-track"><span class="mass-fill" style="width:${total ? (mass / total * 100).toFixed(1) : 0}%"></span></div>
-      </div>`).join('');
-  }
 
   function renderSubsystems() {
     const selector = $('#subsystem-selector'), detail = $('#subsystem-detail');
@@ -305,20 +213,6 @@
     items.forEach(element => observer.observe(element));
   }
 
-  async function loadModel() {
-    try {
-      const response = await fetch(encodeURI(CONFIG.model), { cache: 'no-cache' });
-      if (!response.ok) throw new Error('No se pudo cargar el modelo');
-      const model = await response.json();
-      renderBlueprint(model);
-      renderMasses(model);
-    } catch (error) {
-      console.warn('HAIL MARY: se utiliza el plano y balance de masas de respaldo.', error);
-      renderBlueprint({ design: {} });
-      renderMasses({ design: {} });
-    }
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     initClockAndCountdown();
     initNavigation();
@@ -326,6 +220,5 @@
     initTeamGallery();
     initCharts();
     renderSubsystems();
-    loadModel();
   });
 })();
