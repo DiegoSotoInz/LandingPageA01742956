@@ -17,7 +17,7 @@ Sitio del proyecto **HAIL MARY — Equipo 03, Grupo 502**, en colaboración con 
 
 Solo se integra la configuración seleccionada proporcionada para el cohete:
 
-- **Estabilidad:** Estable (2 calibres); masa al despegue 40.1 g; largo total 31.2 cm; CM 17.1 cm con motor y 16 cm con motor quemado; CP 22.7 cm desde la punta.
+- **Estabilidad:** Estable (2 calibres); masa al despegue 45.2 g; largo total 31.2 cm; CM 17.1 cm con motor y 16 cm con motor quemado; CP 22.7 cm desde la punta.
 - **Ojiva:** PLA AERO, forma ojival, 9 cm con manga, diámetro 2.8 cm y masa 3.9 g.
 - **Cuerpo:** Opalina 120 g, 21.6 cm de largo, diámetro exterior 2.8 cm, hoja carta 21.6 × 27.9 cm con el lado de 27.9 cm enrollado, 3.2 vueltas y masa del tubo 13.7 g.
 - **Porta motor:** PLA AERO, 3.1 g.
@@ -34,7 +34,7 @@ La simulación reporta una longitud total de 31.2 cm, aunque los campos de ojiva
 
 - `TODO: COMPLETAR` — subir las gráficas completas de posición, velocidad, aceleración y fuerzas para la configuración seleccionada.
 - `TODO: COMPLETAR` — incorporar el texto definitivo de la misión.
-- `TODO: COMPLETAR` — conciliar el desglose de componentes con los 40.1 g de masa total al despegue si se requiere mostrar un balance por componente. El desglose de masas incorpora también el paracaídas (2.3 g), cinta (0.5 g) y Masa X (0.9 g).
+- `TODO: COMPLETAR` — revisar la diferencia de 0.6 cm entre la longitud total reportada (31.2 cm) y la suma de ojiva (9 cm) + cuerpo (21.6 cm). El balance de masas sí coincide al incluir todos los componentes: 45.2 g.
 
 ## Estructura real del repositorio
 
