@@ -68,6 +68,16 @@
       "nombre": "Papel retardante",
       "masaG": 1,
       "distanciaDesdeBaseCm": 19.89
+    },
+    "cinta": {
+      "nombre": "Cinta",
+      "masaG": 0.5,
+      "distanciaDesdeBaseCm": 15.59
+    },
+    "masaX": {
+      "nombre": "Masa X",
+      "masaG": 0.9,
+      "distanciaDesdeBaseCm": 16.19
     }
   },
   "recuperacion": {
@@ -78,18 +88,6 @@
     "forma": "Octagonal",
     "despliegue": "Eyección"
   },
-  "extras": [
-    {
-      "nombre": "Cinta",
-      "masaG": 0.5,
-      "distanciaDesdeBaseCm": 15.59
-    },
-    {
-      "nombre": "Masa X",
-      "masaG": 0.9,
-      "distanciaDesdeBaseCm": 16.19
-    }
-  ],
   "vueloEstimado": {
     "apogeoM": 86.3,
     "tiempoApogeoS": 4.2,
