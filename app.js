@@ -234,6 +234,32 @@
     selectChart('posicion');
   }
 
+
+  function initTeamGallery() {
+    const gallery = $('#team-group-carousel');
+    const image = $('#team-group-image', gallery);
+    const label = $('#team-group-label', gallery);
+    if (!gallery || !image || !label) return;
+
+    const photos = [
+      { src: 'equipo-grupal.jpg', alt: 'Equipo HAIL MARY antes del lanzamiento', label: 'Antes del lanzamiento' },
+      { src: 'equipo-grupal2.png', alt: 'Equipo HAIL MARY después del lanzamiento', label: 'Después del lanzamiento' }
+    ];
+    let activeIndex = 0;
+
+    const showPhoto = nextIndex => {
+      activeIndex = (nextIndex + photos.length) % photos.length;
+      const photo = photos[activeIndex];
+      image.src = photo.src;
+      image.alt = photo.alt;
+      label.textContent = photo.label;
+    };
+
+    $('[data-team-prev]', gallery)?.addEventListener('click', () => showPhoto(activeIndex - 1));
+    $('[data-team-next]', gallery)?.addEventListener('click', () => showPhoto(activeIndex + 1));
+    showPhoto(0);
+  }
+
   function initNavigation() {
     const toggle = $('#nav-toggle'), nav = $('#main-nav');
     if (toggle && nav) {
@@ -297,6 +323,7 @@
     initClockAndCountdown();
     initNavigation();
     initReveal();
+    initTeamGallery();
     initCharts();
     renderSubsystems();
     loadModel();
