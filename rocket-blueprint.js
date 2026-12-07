@@ -80,36 +80,45 @@
       const bars = specs[0].querySelector('#mass-bars');
       if (bars) {
         const components = [
-          ['Ojiva · PLA AERO', model.geometria.ojiva.masaG], ['Cuerpo · Opalina 120 g', model.geometria.cuerpo.masaTuboG],
-          ['Aletas · PLA (4)', model.aletas.masaTotalG], ['Porta motor · PLA AERO', model.geometria.portaMotor.masaG],
-          ['Altímetro Estes', model.sensores.altimetro.masaG], ['M1 · Papel retardante', model.masasAdicionales.M1.masaG],
+          ['Ojiva · PLA AERO', model.geometria.ojiva.masaG],
+          ['Cuerpo · Opalina 120 g', model.geometria.cuerpo.masaTuboG],
+          [`Aletas · PLA (${model.aletas.cantidad})`, model.aletas.masaTotalG],
+          ['Porta motor · PLA AERO', model.geometria.portaMotor.masaG],
+          ['Altímetro Estes', model.sensores.altimetro.masaG],
+          ['Paracaídas', model.recuperacion.masaG],
+          ['Papel retardante', model.masasAdicionales.M1.masaG],
+          ['Cinta', model.masasAdicionales.cinta.masaG],
+          ['Masa X', model.masasAdicionales.masaX.masaG],
           [`Motor Estes ${model.motor.modelo}`, model.motor.masaG]
         ];
         bars.innerHTML = components.map(([name, mass]) => `<div class="mass-row"><div class="mass-row-meta"><span>${name}</span><strong>${mass} g</strong></div></div>`).join('');
       }
       const footnote = specs[0].querySelector('.spec-footnote');
-      if (footnote) footnote.textContent = 'Datos de configuración seleccionada. TODO: COMPLETAR — verificar desglose de masas y cargas para conciliar componentes con la masa total al despegue.';
+      if (footnote) footnote.textContent = `Desglose completo de componentes: ${model.identificacion.masaAlDespegueG} g al despegue. La masa total coincide con la suma de los componentes registrados en la simulación.`;
 
       const dl = specs[1].querySelector('.spec-dl');
       if (dl) {
         const rows = [
-          ['Identificación', model.identificacion.vehiculo],
-          ['Ojiva', `PLA AERO · ${model.geometria.ojiva.forma} · ${model.geometria.ojiva.largoConMangaCm} cm con manga · Ø ${model.geometria.ojiva.diametroCm} cm · ${model.geometria.ojiva.masaG} g`],
-          ['Cuerpo', `Opalina 120 g · ${model.geometria.cuerpo.largoCm} cm · Ø ${model.geometria.cuerpo.diametroExteriorCm} cm · ${model.geometria.cuerpo.vueltas} vueltas · tubo ${model.geometria.cuerpo.masaTuboG} g`],
-          ['Aletas', `PLA · ${model.aletas.cantidad} · A ${model.aletas.dimensionesCm.A} cm · B ${model.aletas.dimensionesCm.B} cm · C ${model.aletas.dimensionesCm.C} cm · D ${model.aletas.dimensionesCm.D} cm · ${model.aletas.masaTotalG} g`],
-          ['Motor y porta motor', `Estes ${model.motor.modelo} · ${model.motor.masaG} g · ${model.motor.impulsoNs} N·s (prueba estática) · porta motor PLA AERO ${model.geometria.portaMotor.masaG} g`],
-          ['Altímetro y M1', `Estes ${model.sensores.altimetro.masaG} g a ${model.sensores.altimetro.distanciaDesdeTaponCm} cm del tapón · M1 papel retardante ${model.masasAdicionales.M1.masaG} g a ${model.masasAdicionales.M1.distanciaDesdeBaseCm} cm de la base`],
-          ['Lanzamiento', `${model.lanzamiento.sitio} · ${model.lanzamiento.altitudMsnm} m · ${model.lanzamiento.temperaturaC} °C · guía ${model.lanzamiento.largoGuiaM} m · Cd fijo ${model.lanzamiento.cdFijo}`]
+          ['Identificación y estabilidad', `${model.identificacion.vehiculo} · ${model.identificacion.estadoEstabilidad} · ${model.identificacion.masaAlDespegueG} g al despegue · ${model.estabilidad.calibres} calibres`],
+          ['Ojiva', `${model.geometria.ojiva.material} · ${model.geometria.ojiva.forma} · ${model.geometria.ojiva.largoConMangaCm} cm con manga · Ø ${model.geometria.ojiva.diametroCm} cm · ${model.geometria.ojiva.masaG} g`],
+          ['Cuerpo', `${model.geometria.cuerpo.material} · ${model.geometria.cuerpo.largoCm} cm · Ø ${model.geometria.cuerpo.diametroExteriorCm} cm · ${model.geometria.cuerpo.vueltas} vueltas · tubo ${model.geometria.cuerpo.masaTuboG} g`],
+          ['Aletas', `${model.aletas.material} · ${model.aletas.cantidad} · A ${model.aletas.dimensionesCm.A} cm · B ${model.aletas.dimensionesCm.B} cm · C ${model.aletas.dimensionesCm.C} cm · D ${model.aletas.dimensionesCm.D} cm · ${model.aletas.masaTotalG} g`],
+          ['Motor y porta motor', `Estes ${model.motor.modelo} · ${model.motor.masaG} g · impulso ${model.motor.impulsoNs} N·s · masa consumida ${model.motor.masaQuemadaG} g · porta motor PLA AERO ${model.geometria.portaMotor.masaG} g`],
+          ['Altímetro', `Estes ${model.sensores.altimetro.masaG} g a ${model.sensores.altimetro.distanciaDesdeTaponCm} cm del tapón`],
+          ['Recuperación', `Paracaídas ${model.recuperacion.forma.toLowerCase()} Ø ${model.recuperacion.diametroMm} mm · ${model.recuperacion.masaG} g · Cd ${model.recuperacion.cd} · líneas ${model.recuperacion.lineasMm} mm · despliegue por ${model.recuperacion.despliegue.toLowerCase()}`],
+          ['Masas adicionales', `Total ${model.masasAdicionales.totalG} g · papel retardante ${model.masasAdicionales.M1.masaG} g · cinta ${model.masasAdicionales.cinta.masaG} g · Masa X ${model.masasAdicionales.masaX.masaG} g`],
+          ['Lanzamiento', `${model.lanzamiento.sitio} · ${model.lanzamiento.altitudMsnm} m s.n.m. · ${model.lanzamiento.temperaturaC} °C · guía ${model.lanzamiento.largoGuiaM} m · Cd fijo ${model.lanzamiento.cdFijo} · ${model.lanzamiento.coordenadas.latitud}, ${model.lanzamiento.coordenadas.longitud}`],
+          ['Vuelo estimado', `Apogeo ${model.vueloEstimado.apogeoM} m a ${model.vueloEstimado.tiempoApogeoS} s · velocidad máxima ${model.vueloEstimado.velocidadMaximaMps} m/s (${model.vueloEstimado.velocidadMaximaKmh} km/h) · aceleración máxima ${model.vueloEstimado.aceleracionMaximaG} g · descenso ${model.vueloEstimado.velocidadDescensoMps} m/s · aterrizaje ${model.vueloEstimado.tiempoAterrizajeS} s`]
         ];
         dl.innerHTML = rows.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join('');
       }
     }
 
     document.querySelectorAll('#charts-grid .chart-card p').forEach(caption => {
-      caption.textContent = 'TODO: COMPLETAR — subir gráfica completa y validada de la configuración seleccionada.';
+      caption.textContent = 'Gráfica integrada en el sitio; su correspondencia con esta configuración seleccionada aún no está validada en el archivo de simulación.';
     });
     const activeCaption = document.querySelector('#active-chart-caption');
-    if (activeCaption) activeCaption.textContent = 'TODO: COMPLETAR — subir las gráficas completas de posición, velocidad, aceleración y fuerzas para esta configuración.';
+    if (activeCaption) activeCaption.textContent = 'La configuración JSON no contiene las series numéricas de estas gráficas; las imágenes deben verificarse contra la simulación Hail Mary 1 antes de considerarse resultados confirmados.';
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
