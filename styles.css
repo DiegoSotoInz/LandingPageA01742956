@@ -1,9 +1,13 @@
 @import url("https://cdn.jsdelivr.net/gh/DiegoSotoInz/LandingPageA01742956@a5c2fc1f50bcb8e88d76a1c24d1d6339c08c7114/styles.css");
 
-/* Ajuste exclusivo de IdentidadVisual.png en escritorio: imagen completa y centrada. */
-@media (min-width: 821px) {
-  #desarrollo .section-header--split::after {
-    height: clamp(260px, 30vw, 380px);
-    background: url("IdentidadVisual.png") center / contain no-repeat;
-  }
+/* Lema visible debajo del nombre en el hero. */
+.hero-title::after {
+  content: "Un cohete que no reza para volar";
+  display: block;
+  margin-top: .75rem;
+  color: #d4deeb;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
 }

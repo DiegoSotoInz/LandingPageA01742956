@@ -3,7 +3,7 @@
   "version": 1,
   "design": {
     "type": "estes",
-    "name": "Simulación Cohete Equipo 03",
+    "name": "Hail Mary 1",
     "nose": {
       "shape": "ogive",
       "material": "pla-aero",
