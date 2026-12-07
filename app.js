@@ -88,10 +88,10 @@
 
   function initCharts() {
     const charts = {
-      posicion: { src: 'Posición-s-t (1).png', title: 'Posición s(t)', tag: 'MATLAB // SIMULACIÓN DE TRAYECTORIA', caption: 'Posición vertical calculada en MATLAB durante el ascenso, apogeo y descenso. Resultado de simulación, no medición experimental.' },
-      velocidad: { src: 'Velocidad-v-t (1).png', title: 'Velocidad v(t)', tag: 'MATLAB // SIMULACIÓN DE TRAYECTORIA', caption: 'Velocidad vertical calculada en MATLAB a lo largo del perfil simulado. Resultado de simulación, no medición experimental.' },
-      aceleracion: { src: 'Aceleración-dv-dt (1).png', title: 'Aceleración dv/dt', tag: 'SIMULACIÓN TEÓRICA // DINÁMICA', caption: 'Aceleración resultante del vehículo durante el perfil simulado.' },
-      fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF (1).png', title: 'Fuerzas y ΣF', tag: 'SIMULACIÓN TEÓRICA // DINÁMICA', caption: 'Descomposición de fuerzas y suma resultante del modelo.' }
+      posicion: { src: 'Posición-s-t (1).png', title: 'Posición s(t)', tag: 'PREDICCIÓN · MATLAB / SIMULACIÓN', caption: 'Posición vertical calculada en MATLAB durante el ascenso, apogeo y descenso. Resultado de simulación, no medición experimental.' },
+      velocidad: { src: 'Velocidad-v-t (1).png', title: 'Velocidad v(t)', tag: 'PREDICCIÓN · MATLAB / SIMULACIÓN', caption: 'Velocidad vertical calculada en MATLAB a lo largo del perfil simulado. Resultado de simulación, no medición experimental.' },
+      aceleracion: { src: 'Aceleración-dv-dt (1).png', title: 'Aceleración dv/dt', tag: 'PREDICCIÓN · MODELO TEÓRICO', caption: 'Aceleración calculada por el modelo teórico. Es una predicción, no una medición experimental del vuelo.' },
+      fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF (1).png', title: 'Fuerzas y ΣF', tag: 'PREDICCIÓN · MODELO TEÓRICO', caption: 'Descomposición de fuerzas calculada por el modelo teórico. Es una predicción, no una medición experimental del vuelo.' }
     };
     const img = $('#active-chart-img'), title = $('#active-chart-title'), tag = $('#active-chart-tag'), caption = $('#active-chart-caption');
     const openLightbox = key => {
