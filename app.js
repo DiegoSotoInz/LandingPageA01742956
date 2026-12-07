@@ -84,8 +84,8 @@
 
   function initCharts() {
     const charts = {
-      posicion: { src: 'Posición-s-t (1).png', title: 'Posición s(t)', tag: 'SIMULACIÓN TEÓRICA // CINEMÁTICA', caption: 'Evolución de la posición vertical durante el ascenso, apogeo y descenso.' },
-      velocidad: { src: 'Velocidad-v-t (1).png', title: 'Velocidad v(t)', tag: 'SIMULACIÓN TEÓRICA // CINEMÁTICA', caption: 'Velocidad vertical durante las fases propulsada, inercial y de recuperación.' },
+      posicion: { src: 'Posición-s-t (1).png', title: 'Posición s(t)', tag: 'MATLAB // SIMULACIÓN DE TRAYECTORIA', caption: 'Posición vertical calculada en MATLAB durante el ascenso, apogeo y descenso. Resultado de simulación, no medición experimental.' },
+      velocidad: { src: 'Velocidad-v-t (1).png', title: 'Velocidad v(t)', tag: 'MATLAB // SIMULACIÓN DE TRAYECTORIA', caption: 'Velocidad vertical calculada en MATLAB a lo largo del perfil simulado. Resultado de simulación, no medición experimental.' },
       aceleracion: { src: 'Aceleración-dv-dt (1).png', title: 'Aceleración dv/dt', tag: 'SIMULACIÓN TEÓRICA // DINÁMICA', caption: 'Aceleración resultante del vehículo durante el perfil simulado.' },
       fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF (1).png', title: 'Fuerzas y ΣF', tag: 'SIMULACIÓN TEÓRICA // DINÁMICA', caption: 'Descomposición de fuerzas y suma resultante del modelo.' }
     };
