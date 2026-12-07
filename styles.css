@@ -23,14 +23,14 @@
   background: url("tecnologico-monterrey.png") center / 130px 130px no-repeat;
 }
 
-/* Imágenes de identidad visual completas, alineadas a la misma altura. */
-#desarrollo .process-list {
+/* Las identidades visuales pertenecen al apartado del equipo, no al flujo de desarrollo. */
+#equipo .team-portraits {
   position: relative;
   padding-bottom: clamp(190px, 32vw, 370px);
 }
 
-#desarrollo .process-list::before,
-#desarrollo .process-list::after {
+#equipo .team-portraits::before,
+#equipo .team-portraits::after {
   position: absolute;
   bottom: 0;
   width: calc(50% - 12px);
@@ -41,12 +41,12 @@
   background-size: contain;
 }
 
-#desarrollo .process-list::before {
+#equipo .team-portraits::before {
   left: 0;
   background-image: url("IdentidadVisual.png");
 }
 
-#desarrollo .process-list::after {
+#equipo .team-portraits::after {
   right: 0;
   background-image: url("IdentidadVisual2.png");
 }
