@@ -23,7 +23,7 @@
         "ladoEnrollado": 27.9
       },
       "vueltas": 3.2,
-      "masaTuboG": 7.6
+      "masaTuboG": 13.7
     },
     "portaMotor": {
       "material": "PLA AERO",
@@ -58,18 +58,38 @@
     "altimetro": {
       "incluido": true,
       "marca": "Estes",
-      "masaG": 12,
-      "distanciaDesdeTaponCm": 0
+      "masaG": 9.2,
+      "distanciaDesdeTaponCm": 6.25
     }
   },
   "masasAdicionales": {
-    "totalG": 1,
+    "totalG": 2.4,
     "M1": {
       "nombre": "Papel retardante",
       "masaG": 1,
-      "distanciaDesdeBaseCm": 12.4
+      "distanciaDesdeBaseCm": 19.89
     }
   },
+  "recuperacion": {
+    "masaG": 2.3,
+    "diametroMm": 282,
+    "cd": 0.75,
+    "lineasMm": 380,
+    "forma": "Octagonal",
+    "despliegue": "Eyección"
+  },
+  "extras": [
+    {
+      "nombre": "Cinta",
+      "masaG": 0.5,
+      "distanciaDesdeBaseCm": 15.59
+    },
+    {
+      "nombre": "Masa X",
+      "masaG": 0.9,
+      "distanciaDesdeBaseCm": 16.19
+    }
+  ],
   "vueloEstimado": {
     "apogeoM": 86.3,
     "tiempoApogeoS": 4.2,
