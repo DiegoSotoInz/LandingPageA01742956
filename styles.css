@@ -23,11 +23,27 @@
   background: url("tecnologico-monterrey.png") center / 130px 130px no-repeat;
 }
 
-/* El apartado de desarrollo no debe mostrar las imágenes de identidad visual. */
-#desarrollo .process-list {
-  padding-bottom: 0;
+/* Quitar por completo la imagen/ilustración del apartado Flujo técnico documentado. */
+#desarrollo img,
+#desarrollo picture,
+#desarrollo figure {
+  display: none !important;
 }
 
+#desarrollo,
+#desarrollo .section-header,
+#desarrollo .process-list {
+  background-image: none !important;
+}
+
+#desarrollo .process-list {
+  padding-bottom: 0 !important;
+}
+
+#desarrollo::before,
+#desarrollo::after,
+#desarrollo .section-header::before,
+#desarrollo .section-header::after,
 #desarrollo .process-list::before,
 #desarrollo .process-list::after {
   content: none !important;
