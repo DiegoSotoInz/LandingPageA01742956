@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">BUX Aerospace — Clúster Aeroespacial del Bajío, A.C.</title>
+<desc id="desc">Emblema aeronáutico con alas estilizadas en gris y azul, y el nombre BUX Aerospace.</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M600 18 L600 92 C528 101 473 135 448 181 L270 194 L270 211 L465 204 C493 147 541 123 600 119" stroke="#08a9e8" stroke-width="17"/>
+  <path d="M600 18 L600 92 C672 101 727 135 752 181 L930 194 L930 211 L735 204 C707 147 659 123 600 119" stroke="#536a9b" stroke-width="17"/>
+  <path d="M505 198 C527 155 557 137 600 137 C643 137 673 155 695 198" stroke="#3b3b3d" stroke-width="18"/>
+  <path d="M525 213 C548 177 573 165 600 165 C627 165 652 177 675 213" stroke="#3b3b3d" stroke-width="12"/>
+  <path d="M60 222 C180 260 318 286 448 281 C505 278 546 267 600 267 C654 267 695 278 752 281 C882 286 1020 260 1140 222 C1038 306 904 343 758 340 C696 338 649 323 600 323 C551 323 504 338 442 340 C296 343 162 306 60 222Z" stroke="#3b3b3d" stroke-width="14"/>
+  <path d="M135 239 C259 286 357 306 454 301 C516 297 552 286 600 286 C648 286 684 297 746 301 C843 306 941 286 1065 239" stroke="#3b3b3d" stroke-width="9"/>
+</g>
+<text x="52" y="424" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="900" letter-spacing="-4" fill="#3b3b3d"><tspan fill="#08a9e8">BUX</tspan><tspan>AEROSPACE</tspan></text>
+<text x="58" y="478" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" letter-spacing="1.8" fill="#3b3b3d">CLÚSTER AEROESPACIAL DEL BAJÍO, A.C.</text>
+</svg>
