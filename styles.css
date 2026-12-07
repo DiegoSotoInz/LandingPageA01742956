@@ -162,3 +162,68 @@
     height: clamp(160px, 44vw, 250px);
   }
 }
+
+
+/* Galería de fotografía grupal: antes y después del lanzamiento. */
+#equipo .team-group-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+#equipo .team-group-carousel > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#equipo .team-group-label {
+  position: absolute;
+  z-index: 2;
+  top: clamp(12px, 2vw, 22px);
+  left: clamp(12px, 2vw, 22px);
+  max-width: calc(100% - 88px);
+  padding: .55rem .8rem;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 3px;
+  background: rgba(7, 11, 18, .78);
+  color: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: clamp(.68rem, 1.2vw, .82rem);
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+#equipo .team-group-arrow {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  display: grid;
+  width: clamp(38px, 4vw, 50px);
+  height: clamp(38px, 4vw, 50px);
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  background: rgba(7, 11, 18, .72);
+  color: #fff;
+  font: 400 2rem/1 sans-serif;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+#equipo .team-group-arrow:hover,
+#equipo .team-group-arrow:focus-visible {
+  border-color: #fff;
+  background: rgba(30, 91, 150, .92);
+}
+
+#equipo .team-group-arrow--prev {
+  left: clamp(10px, 1.5vw, 18px);
+}
+
+#equipo .team-group-arrow--next {
+  right: clamp(10px, 1.5vw, 18px);
+}
