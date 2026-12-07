@@ -1,11 +1,9 @@
 @import url("https://cdn.jsdelivr.net/gh/DiegoSotoInz/LandingPageA01742956@a5c2fc1f50bcb8e88d76a1c24d1d6339c08c7114/styles.css");
 
-/* En escritorio, muestra completa la imagen IdentidadVisual.png sin modificar el resto del diseño. */
+/* Ajuste exclusivo de IdentidadVisual.png en escritorio: imagen completa y centrada. */
 @media (min-width: 821px) {
   #desarrollo .section-header--split::after {
-    height: clamp(280px, 34vw, 440px);
-    background-size: auto, contain;
-    background-position: center, center;
-    background-repeat: no-repeat, no-repeat;
+    height: clamp(260px, 30vw, 380px);
+    background: url("IdentidadVisual.png") center / contain no-repeat;
   }
 }
