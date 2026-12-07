@@ -16,18 +16,19 @@
 .brand-primary::after {
   content: "";
   display: block;
-  flex: 0 0 190px;
-  width: 190px;
+  flex: 0 0 120px;
+  width: 120px;
   height: 54px;
   margin-left: 18px;
-  background: url("tecnologico-monterrey.png") center / contain no-repeat;
+  background: url("tecnologico-monterrey.png") center / 130px 130px no-repeat;
 }
 
 @media (max-width: 760px) {
   .brand-primary::after {
-    flex-basis: 118px;
-    width: 118px;
-    height: 36px;
+    flex-basis: 90px;
+    width: 90px;
+    height: 44px;
     margin-left: 10px;
+    background-size: 110px 110px;
   }
 }
