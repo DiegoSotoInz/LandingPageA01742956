@@ -6,7 +6,7 @@
   "use strict";
 
   const CONFIG = {
-    launch: "2026-12-02T07:00:00-07:00",
+    launch: "2026-12-04T11:32:00-07:00",
     model: "./data/modelo-teorico.json",
     zone: "America/Mazatlan"
   };
@@ -31,10 +31,14 @@
       const diff = target - Date.now();
       if (!days || !hours || !minutes || !seconds) return;
       if (diff <= 0) {
-        days.textContent = hours.textContent = minutes.textContent = seconds.textContent = "00";
+        const elapsed = Math.floor(Math.abs(diff) / 1000);
+        days.textContent = pad(Math.floor(elapsed / 86400));
+        hours.textContent = pad(Math.floor((elapsed % 86400) / 3600));
+        minutes.textContent = pad(Math.floor((elapsed % 3600) / 60));
+        seconds.textContent = pad(elapsed % 60);
         if (prefix) prefix.textContent = "T+";
-        if (badge) badge.textContent = "VENTANA ALCANZADA";
-        if (message) message.textContent = "La fecha objetivo del lanzamiento ha llegado (hora de Culiacán).";
+        if (badge) badge.textContent = "MISIÓN COMPLETADA";
+        if (message) message.textContent = "Lanzamiento realizado el 4 de diciembre de 2026 a las 11:32 (Sinaloa). El cohete fue recuperado completo.";
         return;
       }
       const total = Math.floor(diff / 1000);
