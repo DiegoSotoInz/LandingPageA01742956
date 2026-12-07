@@ -23,6 +23,33 @@
   background: url("tecnologico-monterrey.png") center / 130px 130px no-repeat;
 }
 
+/* Imágenes de identidad visual completas, alineadas a la misma altura. */
+#desarrollo .process-list {
+  position: relative;
+  padding-bottom: clamp(190px, 32vw, 370px);
+}
+
+#desarrollo .process-list::before,
+#desarrollo .process-list::after {
+  position: absolute;
+  bottom: 0;
+  width: calc(50% - 12px);
+  height: clamp(180px, 30vw, 350px);
+  object-fit: contain;
+  object-position: center;
+  content: "";
+}
+
+#desarrollo .process-list::before {
+  left: 0;
+  content: url("IdentidadVisual.png");
+}
+
+#desarrollo .process-list::after {
+  right: 0;
+  content: url("IdentidadVisual2.png");
+}
+
 @media (max-width: 760px) {
   .brand-primary::after {
     flex-basis: 90px;
