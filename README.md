@@ -1,6 +1,6 @@
 # HAIL MARY — Landing Page de Misión
 
-Sitio del proyecto **HAIL MARY — Equipo 03, Grupo 102**, en colaboración con **Rocket Tec Sinaloa 2026**.
+Sitio del proyecto **HAIL MARY — Equipo 03, Grupo 502**, en colaboración con **Rocket Tec Sinaloa 2026**.
 
 ## Componentes
 
@@ -19,22 +19,22 @@ Solo se integra la configuración seleccionada proporcionada para el cohete:
 
 - **Estabilidad:** Estable (2 calibres); masa al despegue 40.1 g; largo total 31.2 cm; CM 17.1 cm con motor y 16 cm con motor quemado; CP 22.7 cm desde la punta.
 - **Ojiva:** PLA AERO, forma ojival, 9 cm con manga, diámetro 2.8 cm y masa 3.9 g.
-- **Cuerpo:** Opalina 120 g, 21.6 cm de largo, diámetro exterior 2.8 cm, hoja carta 21.6 × 27.9 cm con el lado de 27.9 cm enrollado, 3.2 vueltas y masa del tubo 7.6 g.
+- **Cuerpo:** Opalina 120 g, 21.6 cm de largo, diámetro exterior 2.8 cm, hoja carta 21.6 × 27.9 cm con el lado de 27.9 cm enrollado, 3.2 vueltas y masa del tubo 13.7 g.
 - **Porta motor:** PLA AERO, 3.1 g.
-- **Motor:** Estes A10-3T, 8 g, impulso de prueba estática 2 N·s y masa quemada 5 g.
+- **Motor:** Estes A10-3T, 8 g, impulso reportado de 2 N·s y masa consumida de 5 g.
 - **Aletas:** cuatro de PLA, masa total 2.6 g; A 6 cm, B 2 cm, C 2 cm y D 4 cm.
-- **Altímetro:** Estes, 12 g, a 0 cm desde el tapón.
-- **Masa adicional:** M1, papel retardante de 1 g, a 12.4 cm desde la base.
+- **Altímetro:** Estes, 9.2 g, a 6.25 cm desde el tapón.
+- **Masas adicionales:** 2.4 g en total: papel retardante (M1) 1 g a 19.89 cm desde la base, cinta 0.5 g a 15.59 cm y Masa X 0.9 g a 16.19 cm.
 - **Vuelo estimado:** apogeo 86.3 m a 4.2 s; velocidad máxima 38.2 m/s (138 km/h); aceleración máxima 32.2 g; descenso 3.8 m/s y aterrizaje a los 27 s.
 - **Lanzamiento:** Starbase Sinaloa, 31 m s.n.m., 31 °C, guía de 0.9 m, Cd fijo 0 y coordenadas 24.803482, −107.421864.
 
-La fuente estructurada de estos datos es [`data/modelo-teorico.json`](data/modelo-teorico.json). No se conservan aquí valores de opciones alternativas ni se completan campos sin datos aportados.
+La simulación reporta una longitud total de 31.2 cm, aunque los campos de ojiva (9 cm) y cuerpo (21.6 cm) suman 30.6 cm; se conserva el total informado y se deja esta diferencia de 0.6 cm señalada para revisión. La fuente estructurada de estos datos es [`data/modelo-teorico.json`](data/modelo-teorico.json). No se conservan aquí valores de opciones alternativas ni se completan campos sin datos aportados.
 
 ## Pendientes
 
 - `TODO: COMPLETAR` — subir las gráficas completas de posición, velocidad, aceleración y fuerzas para la configuración seleccionada.
 - `TODO: COMPLETAR` — incorporar el texto definitivo de la misión.
-- `TODO: COMPLETAR` — conciliar el desglose de componentes con los 40.1 g de masa total al despegue si se requiere mostrar un balance por componente. No se asigna masa al paracaídas porque no se proporcionó.
+- `TODO: COMPLETAR` — conciliar el desglose de componentes con los 40.1 g de masa total al despegue si se requiere mostrar un balance por componente. El desglose de masas incorpora también el paracaídas (2.3 g), cinta (0.5 g) y Masa X (0.9 g).
 
 ## Estructura real del repositorio
 
