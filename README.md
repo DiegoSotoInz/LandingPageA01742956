@@ -17,7 +17,7 @@ Sitio del proyecto **HAIL MARY — Equipo 03, Grupo 502**, en colaboración con 
 
 Solo se integra la configuración seleccionada proporcionada para el cohete:
 
-- **Estabilidad:** Estable (2 calibres); masa al despegue 45.2 g; largo total 31.2 cm; CM 17.1 cm con motor y 16 cm con motor quemado; CP 22.7 cm desde la punta.
+- **Estabilidad:** Estable (2 calibres); masa al despegue 45.2 g; largo total 31.2 cm; CM 17.1 cm con motor y 16 cm con motor consumido; CP 22.7 cm desde la punta.
 - **Ojiva:** PLA AERO, forma ojival, 9 cm con manga, diámetro 2.8 cm y masa 3.9 g.
 - **Cuerpo:** Opalina 120 g, 21.6 cm de largo, diámetro exterior 2.8 cm, hoja carta 21.6 × 27.9 cm con el lado de 27.9 cm enrollado, 3.2 vueltas y masa del tubo 13.7 g.
 - **Porta motor:** PLA AERO, 3.1 g.
@@ -96,7 +96,7 @@ En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main` y ca
 
 - [ ] El reloj y la cuenta regresiva conservan la fecha objetivo configurada.
 - [ ] El plano muestra la arquitectura y estabilidad con los datos activos.
-- [ ] Las cifras de telemetría y especificaciones corresponden al modelo activo.
+- [ ] Las cifras de vuelo y especificaciones corresponden al modelo activo.
 - [ ] El selector y ampliación de gráficas mantienen sus interacciones; falta cargar las gráficas completas.
 - [ ] Las imágenes, logotipos, menú móvil y secciones restantes se muestran correctamente.
 - [ ] La consola del navegador no muestra errores de carga del JSON ni errores JavaScript.
