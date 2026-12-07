@@ -227,3 +227,19 @@
 #equipo .team-group-arrow--next {
   right: clamp(10px, 1.5vw, 18px);
 }
+
+
+/* Ajustes para los cinco pilares de misión y el agradecimiento al socio formador. */
+@media (min-width: 821px) {
+  #mision .mission-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #colaboracion .partners-split { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #colaboracion .partner-block + .partner-block { border-left: 1px solid var(--line-light); }
+}
+#colaboracion .partner-logo-stage--cluster { background: #080e19; padding: 1rem; }
+#colaboracion .partner-logo-stage--cluster img { max-width: 94%; max-height: 125px; }
+#colaboracion .partner-block--thanks { background: #f5f8fc; }
+#colaboracion .partner-block--thanks p strong { color: var(--ink-dark); }
+@media (max-width: 820px) {
+  #colaboracion .partners-split { grid-template-columns: 1fr; }
+  #colaboracion .partner-block + .partner-block { border-left: 0; border-top: 1px solid var(--line-light); }
+}
