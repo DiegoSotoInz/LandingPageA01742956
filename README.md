@@ -24,6 +24,7 @@ Solo se integra la configuración seleccionada proporcionada para el cohete:
 - **Motor:** Estes A10-3T, 8 g, impulso reportado de 2 N·s y masa consumida de 5 g.
 - **Aletas:** cuatro de PLA, masa total 2.6 g; A 6 cm, B 2 cm, C 2 cm y D 4 cm.
 - **Altímetro:** Estes, 9.2 g, a 6.25 cm desde el tapón.
+- **Recuperación:** paracaídas octagonal de 282 mm, masa 2.3 g, Cd 0.75, líneas de 380 mm y despliegue por eyección.
 - **Masas adicionales:** 2.4 g en total: papel retardante (M1) 1 g a 19.89 cm desde la base, cinta 0.5 g a 15.59 cm y Masa X 0.9 g a 16.19 cm.
 - **Vuelo estimado:** apogeo 86.3 m a 4.2 s; velocidad máxima 38.2 m/s (138 km/h); aceleración máxima 32.2 g; descenso 3.8 m/s y aterrizaje a los 27 s.
 - **Lanzamiento:** Starbase Sinaloa, 31 m s.n.m., 31 °C, guía de 0.9 m, Cd fijo 0 y coordenadas 24.803482, −107.421864.
@@ -34,7 +35,7 @@ La simulación reporta una longitud total de 31.2 cm, aunque los campos de ojiva
 
 - `TODO: COMPLETAR` — subir las gráficas completas de posición, velocidad, aceleración y fuerzas para la configuración seleccionada.
 - `TODO: COMPLETAR` — incorporar el texto definitivo de la misión.
-- `TODO: COMPLETAR` — revisar la diferencia de 0.6 cm entre la longitud total reportada (31.2 cm) y la suma de ojiva (9 cm) + cuerpo (21.6 cm). El balance de masas sí coincide al incluir todos los componentes: 45.2 g.
+- **Nota de consistencia geométrica:** la longitud total reportada (31.2 cm) difiere 0.6 cm de la suma de ojiva (9 cm) + cuerpo (21.6 cm). El balance de masas sí coincide al incluir todos los componentes: 45.2 g.
 
 ## Estructura real del repositorio
 
