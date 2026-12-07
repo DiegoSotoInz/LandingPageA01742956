@@ -23,7 +23,7 @@
   background: url("tecnologico-monterrey.png") center / 130px 130px no-repeat;
 }
 
-/* Quitar por completo la imagen/ilustración del apartado Flujo técnico documentado. */
+/* Desarrollo: ocultar contenido visual anterior sin alterar la estructura técnica. */
 #desarrollo img,
 #desarrollo picture,
 #desarrollo figure {
@@ -51,7 +51,7 @@
   background: none !important;
 }
 
-/* Las dos identidades visuales aparecen únicamente en el apartado del equipo. */
+/* Integrantes: panel desplegable al pulsar el nombre. */
 #equipo .team-portraits {
   position: relative;
   padding-bottom: clamp(190px, 32vw, 370px);
@@ -67,6 +67,7 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+  pointer-events: none;
 }
 
 #equipo .team-portraits::before {
@@ -79,6 +80,64 @@
   background-image: url("IdentidadVisual2.png");
 }
 
+#equipo .portrait-details {
+  display: block;
+  width: 100%;
+}
+
+#equipo .portrait-details summary {
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#equipo .portrait-details summary::-webkit-details-marker {
+  display: none;
+}
+
+#equipo .portrait-details summary::after {
+  content: "+";
+  margin-left: auto;
+  font-weight: 700;
+}
+
+#equipo .portrait-details[open] summary::after {
+  content: "−";
+}
+
+#equipo .portrait-details summary.portrait-meta {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+#equipo .portrait-details-content {
+  display: none;
+  width: 100%;
+  margin-top: .75rem;
+  padding: 1rem;
+  border: 1px solid rgba(143, 200, 255, .35);
+  border-radius: 8px;
+  background: rgba(7, 11, 18, .92);
+}
+
+#equipo .portrait-details[open] .portrait-details-content {
+  display: block;
+}
+
+#equipo .portrait-details-content strong {
+  display: block;
+  font-weight: 800;
+}
+
+#equipo .portrait-details-content strong + p {
+  margin: .25rem 0 1rem;
+}
+
+#equipo .portrait-details-content strong:last-of-type + p {
+  margin-bottom: 0;
+}
+
 @media (max-width: 760px) {
   .brand-primary::after {
     flex-basis: 90px;
@@ -86,5 +145,14 @@
     height: 44px;
     margin-left: 10px;
     background-size: 110px 110px;
+  }
+
+  #equipo .team-portraits {
+    padding-bottom: clamp(170px, 48vw, 260px);
+  }
+
+  #equipo .team-portraits::before,
+  #equipo .team-portraits::after {
+    height: clamp(160px, 44vw, 250px);
   }
 }
