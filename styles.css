@@ -23,7 +23,19 @@
   background: url("tecnologico-monterrey.png") center / 130px 130px no-repeat;
 }
 
-/* Las identidades visuales pertenecen al apartado del equipo, no al flujo de desarrollo. */
+/* El apartado de desarrollo no debe mostrar las imágenes de identidad visual. */
+#desarrollo .process-list {
+  padding-bottom: 0;
+}
+
+#desarrollo .process-list::before,
+#desarrollo .process-list::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+/* Las dos identidades visuales aparecen únicamente en el apartado del equipo. */
 #equipo .team-portraits {
   position: relative;
   padding-bottom: clamp(190px, 32vw, 370px);
