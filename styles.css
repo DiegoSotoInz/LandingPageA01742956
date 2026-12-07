@@ -35,19 +35,20 @@
   bottom: 0;
   width: calc(50% - 12px);
   height: clamp(180px, 30vw, 350px);
-  object-fit: contain;
-  object-position: center;
   content: "";
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 #desarrollo .process-list::before {
   left: 0;
-  content: url("IdentidadVisual.png");
+  background-image: url("IdentidadVisual.png");
 }
 
 #desarrollo .process-list::after {
   right: 0;
-  content: url("IdentidadVisual2.png");
+  background-image: url("IdentidadVisual2.png");
 }
 
 @media (max-width: 760px) {
