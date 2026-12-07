@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 104" role="img" aria-label="Tecnológico de Monterrey">
+  <g transform="translate(2 2)">
+    <circle cx="50" cy="50" r="48" fill="#fff"/>
+    <g fill="none" stroke="#080b10" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="6" d="M50 83V67M50 67C31 62 22 49 25 31c9 4 16 11 20 20-2-14 3-27 13-38 9 16 11 30 5 43 7-8 15-13 23-15-1 17-11 27-29 31"/>
+      <path stroke-width="5" d="M36 58c8-9 13-18 15-29M45 63c11-10 18-21 22-34M54 66c11-7 19-15 25-24"/>
+    </g>
+  </g>
+  <g fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="42" letter-spacing="-1.6">
+    <text x="112" y="46">Tecnológico</text>
+    <text x="112" y="91">de Monterrey</text>
+  </g>
+</svg>
