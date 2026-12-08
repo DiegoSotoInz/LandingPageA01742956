@@ -47,8 +47,8 @@ La masa configurada en RPL fue de 45.2 g (valor reportado en la simulación); la
 ├── README.md
 ├── css/site.css
 ├── js/
-│   ├── js/js/app.js
-│   └── js/js/rocket-blueprint.js
+│   ├── js/app.js
+│   └── js/rocket-blueprint.js
 ├── assets/
 │   ├── graphs/
 │   ├── images/
@@ -69,8 +69,8 @@ La masa configurada en RPL fue de 45.2 g (valor reportado en la simulación); la
 
 - `index.html`: entrada de GitHub Pages.
 - `css/site.css`: hoja de estilos local.
-- `js/js/js/app.js`: reloj, contador T+, navegación, galerías y controles de gráficas.
-- `js/js/js/rocket-blueprint.js`: plano técnico interactivo del vehículo.
+- `js/js/app.js`: reloj, contador T+, navegación, galerías y controles de gráficas.
+- `js/js/rocket-blueprint.js`: plano técnico interactivo del vehículo.
 - `data/rocket-model.json`: modelo teórico del cohete.
 - `data/rocket-physics-lab-run-09.json`: configuración RPL con datos de prueba estática.
 - `data/rocket-physics-lab-config.json`: segunda configuración RPL conservada como referencia.
