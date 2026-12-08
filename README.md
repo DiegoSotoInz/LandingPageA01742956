@@ -38,20 +38,24 @@ La masa configurada en RPL fue de 45 g; la masa real registrada fue de 47.1 g. L
 - `data/modelo-teorico.json`: configuración teórica disponible.
 - `data/bitacora-lanzamiento-gamma-502-03.json`: bitácora de la misión GAMMA-502-03.
 - `Prueba-estatica-motor-run9.svg`: curva del ensayo estático PASCO Run 9.
+- `PrimerParacaidas.SLDPRT`: modelo CAD nativo de SolidWorks del primer paracaídas; requiere SolidWorks para inspección y no se incrusta directamente en navegador.
+- `Simulación-Cohete-Equipo-03.rpl.json`: configuración de simulación para cargar en Rocket Physics Lab.
+- `coehtefinal.jpeg`, `cohetefinal2.jpeg`, `cohetefinal3.jpeg`, `coehetefinal4.jpeg`: fotografías del cohete final.
 - `despegue-camara-lenta-web.mp4`: video optimizado del despegue.
 - `vuelo-completo-web.mp4`: video optimizado del vuelo completo.
 - `pruebaparacaidas2(1).mp4`: video disponible de prueba del paracaídas.
-- `imrad.pdf`: reporte original; no se enlaza públicamente hasta revisar y retirar datos personales y confirmar que la copia esté autorizada para publicación.
+- `imrad.pdf`: informe IMRaD completo; el equipo confirmó que todos sus integrantes autorizan su publicación, incluidos los datos personales que contiene.
 
 ## Evidencias visuales disponibles
 
 La página utiliza las fotografías grupales, retratos autorizados, imagen del cohete y altímetro que están en la raíz del repositorio. La galería del equipo permite alternar entre las fotografías antes y después del lanzamiento.
 
-No se agregan imágenes de ejemplo para sustituir evidencias ausentes. En particular, el repositorio aún requiere evidencias visuales específicas del proceso CAD en SolidWorks/RPL, impresión 3D y ensamble si se desea cubrir esos apartados con imágenes.
+La página incluye una sección de modelo CAD con descarga de `PrimerParacaidas.SLDPRT`, además de acceso a Rocket Physics Lab y a su configuración JSON. El archivo SLDPRT es una pieza CAD, no un resultado de Flow Simulation ni una animación web. No se agregan imágenes de ejemplo para sustituir evidencias ausentes; aún serían útiles capturas verificables de resultados de Flow Simulation y una secuencia fotográfica de impresión 3D y ensamble.
 
 ## Recursos institucionales
 
 - [Rocket Physics Lab Sinaloa](https://echucuan.github.io/rpl/)
+- [Sitio oficial de Rocket Tec Sinaloa 2026](https://echucuan.github.io/rocketTecSinaloa2026/)
 - [Sitio oficial de Rocket Tec Sinaloa 2026](https://echucuan.github.io/rocketTecSinaloa2026/)
 
 ## Ejecución local
@@ -72,7 +76,7 @@ En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main` y ca
 
 - [ ] Revisar el sitio en escritorio y móvil.
 - [ ] Confirmar que todos los recursos multimedia carguen desde GitHub Pages.
-- [ ] Revisar el informe IMRaD y generar una copia pública sin matrículas ni datos personales antes de enlazarlo.
+- [x] Confirmar autorización del equipo para publicar el informe IMRaD íntegro.
 - [ ] Incorporar, si están disponibles y autorizadas, evidencias de SolidWorks/RPL, impresión 3D y ensamble.
 - [ ] Confirmar que las fotografías oficiales de antes y después cumplen los requisitos de vestimenta y equipo de seguridad del entregable.
 - [ ] Verificar los créditos y permisos de publicación de las fotografías y videos.
