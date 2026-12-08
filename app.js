@@ -176,7 +176,7 @@
   function initProcessExplorers() {
     const sections = ['#desarrollo', '#fabricacion', '#campana', '#resultados', '#aprendizajes', '#documentacion'];
     sections.forEach(sectionSelector => {
-      $(`${sectionSelector} .process-list`).forEach((list, listIndex) => {
+      $$(`${sectionSelector} .process-list`).forEach((list, listIndex) => {
         const items = Array.from(list.children).filter(item => item.matches('.process-item'));
         if (items.length < 2 || list.dataset.explorerReady === 'true') return;
 
@@ -219,7 +219,7 @@
           const record = records[index];
           $('.process-explorer-kicker', detail).textContent = `${record.step} / ${record.tag}`;
           content.innerHTML = record.html;
-          $('.process-explorer-option', menu).forEach((button, buttonIndex) => {
+          $$('.process-explorer-option', menu).forEach((button, buttonIndex) => {
             const active = buttonIndex === index;
             button.classList.toggle('is-active', active);
             button.setAttribute('aria-pressed', String(active));
