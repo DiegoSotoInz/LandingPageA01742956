@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const MODEL_URL = "../data/rocket-model.json";
+  const MODEL_URL = "data/rocket-model.json";
 
   function renderRocket(model) {
     const host = document.querySelector("#rocket-blueprint-host");
