@@ -47,8 +47,8 @@ La masa configurada en RPL fue de 45.2 g (valor reportado en la simulación); la
 ├── README.md
 ├── css/site.css
 ├── js/
-│   ├── js/app.js
-│   └── js/rocket-blueprint.js
+│   ├── app.js
+│   └── rocket-blueprint.js
 ├── assets/
 │   ├── graphs/
 │   ├── images/
@@ -69,17 +69,18 @@ La masa configurada en RPL fue de 45.2 g (valor reportado en la simulación); la
 
 - `index.html`: entrada de GitHub Pages.
 - `css/site.css`: hoja de estilos local.
-- `js/js/app.js`: reloj, contador T+, navegación, galerías y controles de gráficas.
-- `js/js/rocket-blueprint.js`: plano técnico interactivo del vehículo.
+- `js/app.js`: reloj, contador T+, navegación, galerías y controles de gráficas.
+- `js/rocket-blueprint.js`: plano técnico interactivo del vehículo.
 - `data/rocket-model.json`: modelo teórico del cohete.
-- `data/rocket-physics-lab-run-09.json`: configuración RPL con datos de prueba estática.
-- `data/rocket-physics-lab-config.json`: segunda configuración RPL conservada como referencia.
+- `data/rocket-physics-lab-run-09.json`: configuración RPL y 1,480 muestras de la prueba estática PASCO Run 9.
+- `data/rocket-physics-lab-config.json`: configuración RPL de referencia; su tabla de prueba estática está vacía.
 - `data/launch-log.json`: bitácora de la misión.
 - `assets/graphs/`: gráficas de posición, velocidad, aceleración, fuerzas y prueba estática.
 - `assets/images/`: fotografías, identidad visual, capturas de simulación, CAD y material institucional.
 - `assets/videos/`: videos de lanzamiento, vuelo, prueba de paracaídas y registros del proyecto.
 - `assets/models/first-parachute.SLDPRT`: pieza CAD nativa de SolidWorks.
 - `documents/imrad-report.pdf`: informe IMRaD autorizado para consulta pública.
+- `documents/technical-traceability.md`: expediente de fuentes, parámetros, resultados y pendientes de verificación técnica.
 
 Los nombres de archivos usan minúsculas y guiones. `index.html` y `README.md` permanecen en la raíz por convención de GitHub Pages y documentación.
 
@@ -88,6 +89,10 @@ Los nombres de archivos usan minúsculas y guiones. `index.html` y `README.md` p
 La página utiliza las fotografías grupales, retratos autorizados, imagen del cohete y altímetro que están en la raíz del repositorio. La galería del equipo permite alternar entre las fotografías antes y después del lanzamiento.
 
 La página incluye una sección de modelo CAD con descarga de `assets/models/first-parachute.SLDPRT`, además de acceso a Rocket Physics Lab y a su configuración JSON. El archivo SLDPRT es una pieza CAD, no un resultado de Flow Simulation ni una animación web. No se agregan imágenes de ejemplo para sustituir evidencias ausentes; aún serían útiles capturas verificables de resultados de Flow Simulation y una secuencia fotográfica de impresión 3D y ensamble.
+
+## Documentación técnica y trazabilidad
+
+Consulta el [expediente de trazabilidad técnica](documents/technical-traceability.md) para distinguir datos de simulación y mediciones reales, revisar la caracterización PASCO Run 9 y conocer las discrepancias y evidencias que siguen pendientes. El expediente no sustituye el informe IMRaD.
 
 ## Recursos institucionales
 
