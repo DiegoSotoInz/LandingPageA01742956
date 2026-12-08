@@ -29,6 +29,16 @@ Errores relativos respecto a los 59 m medidos:
 
 La masa configurada en RPL fue de 45 g; la masa real registrada fue de 47.1 g. La gráfica de posición de MATLAB se interpreta como una predicción; no se dispone de la serie numérica original para reconstruirla.
 
+## Resumen del informe IMRaD
+
+**Objetivo.** Comparar la predicción del apogeo de un cohete experimental mediante un modelo analítico en MATLAB y el simulador Rocket Physics Lab (RPL), y contrastar ambas estimaciones con un lanzamiento real.
+
+**Métodos.** Se construyó Hail Mary 1, un prototipo de 31.2 cm de longitud y 2.8 cm de diámetro con motor Estes A10-3T. El motor se caracterizó mediante una prueba estática PASCO Run 9 (1,480 muestras, fuerza máxima de 13.17 N e impulso aproximado de 2.04 N·s). Se modeló la trayectoria con MATLAB y RPL y se documentaron alrededor de 20 pruebas de caída de una ojiva de 18.2 g. Al no registrarse la altura exacta de esas pruebas, no fue posible validar la velocidad terminal ni el coeficiente de arrastre.
+
+**Resultados.** El lanzamiento del 4 de diciembre de 2026 alcanzó 59 m según el altímetro. MATLAB predijo 60.12 m (error relativo de 1.9 %) y RPL 73.4 m (error de 24.4 %). La masa real registrada en la bitácora fue de 47.1 g. El cohete tuvo un ascenso principalmente vertical, el paracaídas se desplegó y el vehículo fue recuperado completo.
+
+**Discusión y conclusión.** La hipótesis de que ambas herramientas diferirían menos de 10 % no se cumplió: la diferencia entre sus predicciones fue de 18.1 % tomando RPL como referencia. El informe relaciona la discrepancia con la masa utilizada en la configuración de RPL y con diferencias en los supuestos de integración y atmósfera. Aunque MATLAB presentó mayor concordancia, la conclusión debe tomarse con cautela porque se realizó un solo lanzamiento y la única medición directa de vuelo disponible para comparar fue el apogeo. El sistema de recuperación funcionó, aunque se observaron oscilaciones del paracaídas y un ligero enredo de líneas. Se recomienda corregir las masas de entrada, integrar la curva completa de empuje, mejorar las mediciones de las pruebas de paracaídas, registrar el viento y repetir lanzamientos.
+
 ## Estructura y recursos
 
 - `index.html`: contenido y estructura de las secciones.
