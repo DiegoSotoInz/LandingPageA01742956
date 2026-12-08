@@ -1,7 +1,7 @@
 {
   "identificacion": {
     "vehiculo": "Hail Mary 1",
-    "estadoEstabilidad": "Estable (2 calibres)",
+    "estadoEstabilidad": "Estable (1.78 calibres, según RPL)",
     "masaAlDespegueG": 45.2
   },
   "geometria": {
@@ -9,7 +9,7 @@
     "ojiva": {
       "material": "PLA AERO",
       "forma": "Ojival",
-      "largoConMangaCm": 9,
+      "largoConMangaCm": 6,
       "diametroCm": 2.8,
       "masaG": 3.9
     },
@@ -34,7 +34,7 @@
     "cmConMotorCm": 17.1,
     "cmMotorQuemadoCm": 16,
     "cpDesdePuntaCm": 22.7,
-    "calibres": 2
+    "calibres": 1.78
   },
   "aletas": {
     "material": "PLA",
@@ -91,6 +91,14 @@
   "lanzamiento": {
     "sitio": "Campus Sinaloa",
     "fechaHoraLocal": "2026-12-04T11:32:00-07:00",
-    "zonaHoraria": "America/Mazatlan"
+    "zonaHoraria": "America/Mazatlan",
+    "temperaturaC": 31
+  },
+  "fuentesRPL": {
+    "archivoConfiguracion": "data/rocket-physics-lab-config.json",
+    "archivoCorrida": "data/rocket-physics-lab-run-09.json",
+    "longitudOjivaMm": 60,
+    "temperaturaC": 31,
+    "margenEstaticoCalibres": 1.78
   }
 }
