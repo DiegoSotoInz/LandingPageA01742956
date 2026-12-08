@@ -88,10 +88,10 @@
 
   function initCharts() {
     const charts = {
-      posicion: { src: 'Posición-s-t (1).png', title: 'Posición s(t)', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de posición incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
-      velocidad: { src: 'Velocidad-v-t (1).png', title: 'Velocidad v(t)', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de velocidad incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
-      aceleracion: { src: 'Aceleración-dv-dt (1).png', title: 'Aceleración dv/dt', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de aceleración incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
-      fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF (1).png', title: 'Fuerzas y ΣF', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curvas de empuje, peso, arrastre y fuerza neta incluidas como evidencia de simulación; no son mediciones del vuelo.' }
+      posicion: { src: 'Posición-s-t.png', title: 'Posición s(t)', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de posición incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
+      velocidad: { src: 'Velocidad-v-t.png', title: 'Velocidad v(t)', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de velocidad incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
+      aceleracion: { src: 'Aceleración-dv-dt.png', title: 'Aceleración dv/dt', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de aceleración incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
+      fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF.png', title: 'Fuerzas y ΣF', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curvas de empuje, peso, arrastre y fuerza neta incluidas como evidencia de simulación; no son mediciones del vuelo.' }
     };
     const img = $('#active-chart-img'), title = $('#active-chart-title'), tag = $('#active-chart-tag'), caption = $('#active-chart-caption');
     const openLightbox = key => {
