@@ -172,68 +172,6 @@
     showPhoto(0);
   }
 
-  /** Convierte las listas largas de proceso en un explorador con detalle y menú lateral. */
-  function initProcessExplorers() {
-    const sections = ['#desarrollo', '#fabricacion', '#campana', '#resultados', '#aprendizajes', '#documentacion'];
-    sections.forEach(sectionSelector => {
-      $$(`${sectionSelector} .process-list`).forEach((list, listIndex) => {
-        const items = Array.from(list.children).filter(item => item.matches('.process-item'));
-        if (items.length < 2 || list.dataset.explorerReady === 'true') return;
-
-        const records = items.map((item, index) => {
-          const heading = $('.process-content h3', item);
-          const tag = $('.process-tag', item);
-          const step = $('.process-step', item);
-          const content = $('.process-content', item);
-          return {
-            title: heading?.textContent.trim() || `Apartado ${index + 1}`,
-            tag: tag?.textContent.trim() || 'DETALLE',
-            step: step?.textContent.trim() || String(index + 1).padStart(2, '0'),
-            html: content?.innerHTML || item.innerHTML
-          };
-        });
-
-        const explorer = document.createElement('div');
-        explorer.className = 'process-explorer';
-        explorer.innerHTML = `
-          <div class="process-explorer-detail" aria-live="polite">
-            <span class="process-explorer-kicker"></span>
-            <div class="process-explorer-content"></div>
-          </div>
-          <nav class="process-explorer-menu" aria-label="Elegir apartado"></nav>`;
-        const menu = $('.process-explorer-menu', explorer);
-        const detail = $('.process-explorer-detail', explorer);
-        const content = $('.process-explorer-content', explorer);
-
-        records.forEach((record, index) => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'process-explorer-option';
-          button.setAttribute('aria-pressed', String(index === 0));
-          button.innerHTML = `<span class="process-explorer-option-number">${record.step}</span><span class="process-explorer-option-label"><strong>${record.title}</strong><small>${record.tag}</small></span><span class="process-explorer-chevron" aria-hidden="true">›</span>`;
-          button.addEventListener('click', () => showRecord(index));
-          menu.appendChild(button);
-        });
-
-        function showRecord(index) {
-          const record = records[index];
-          $('.process-explorer-kicker', detail).textContent = `${record.step} / ${record.tag}`;
-          content.innerHTML = record.html;
-          $$('.process-explorer-option', menu).forEach((button, buttonIndex) => {
-            const active = buttonIndex === index;
-            button.classList.toggle('is-active', active);
-            button.setAttribute('aria-pressed', String(active));
-          });
-        }
-
-        list.before(explorer);
-        list.hidden = true;
-        list.dataset.explorerReady = 'true';
-        showRecord(0);
-      });
-    });
-  }
-
   function initNavigation() {
     const toggle = $('#nav-toggle'), nav = $('#main-nav');
     if (toggle && nav) {
@@ -286,6 +224,5 @@
     initTeamGallery();
     initCharts();
     renderSubsystems();
-    initProcessExplorers();
   });
 })();
