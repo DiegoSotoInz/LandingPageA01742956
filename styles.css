@@ -54,7 +54,7 @@
 /* Integrantes: panel desplegable al pulsar el nombre. */
 #equipo .team-portraits {
   position: relative;
-  padding-bottom: clamp(190px, 32vw, 370px);
+  padding-bottom: 0;
 }
 
 #equipo .portrait-details {
@@ -131,7 +131,7 @@
   }
 
   #equipo .team-portraits {
-    padding-bottom: clamp(170px, 48vw, 260px);
+    padding-bottom: 0;
   }
 
   #equipo .team-portraits::before,
