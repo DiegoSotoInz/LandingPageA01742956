@@ -251,3 +251,22 @@
   #equipo .visual-identity-card img { max-height: 260px; }
   #galeria-cohete .final-rocket-photo img { height: 280px; }
 }
+
+
+/* Resumen IMRaD integrado en documentación técnica. */
+#documentacion .imrad-summary { margin: 2.5rem 0 3rem; padding: clamp(1.25rem, 3vw, 2.25rem); border: 1px solid rgba(18, 55, 83, .18); border-left: 3px solid #3c88bd; border-radius: 8px; background: linear-gradient(135deg, rgba(224, 237, 247, .72), rgba(255,255,255,.92)); }
+#documentacion .imrad-summary-heading { max-width: 850px; margin-bottom: 1.5rem; }
+#documentacion .imrad-summary-heading .section-title { margin: .45rem 0 .8rem; }
+#documentacion .imrad-summary-heading > p { color: var(--ink-dark); line-height: 1.7; }
+#documentacion .imrad-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+#documentacion .imrad-summary-block { padding: 1.1rem; border: 1px solid rgba(18,55,83,.13); border-radius: 6px; background: rgba(255,255,255,.72); }
+#documentacion .imrad-summary-block p { margin: .55rem 0 0; color: var(--ink-dark); line-height: 1.7; font-size: .94rem; }
+#documentacion .imrad-summary-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: 1.25rem; }
+#documentacion .imrad-summary-metrics > div { padding: 1rem .75rem; border-radius: 6px; background: #0c1b2b; color: #fff; text-align: center; }
+#documentacion .imrad-summary-metrics strong { display: block; font: 700 clamp(1.25rem, 2.6vw, 1.8rem)/1.2 "IBM Plex Mono", monospace; }
+#documentacion .imrad-summary-metrics span { display: block; margin-top: .4rem; color: #c5d5e3; font-size: .78rem; line-height: 1.4; }
+#documentacion .imrad-summary-note { margin: 1.2rem 0 0; color: #405467; font-size: .9rem; line-height: 1.7; }
+@media (max-width: 760px) {
+  #documentacion .imrad-summary-grid { grid-template-columns: 1fr; }
+  #documentacion .imrad-summary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
