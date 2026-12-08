@@ -417,3 +417,34 @@
 @media(max-width:900px) { #analisis-vuelo .rpl-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:680px) { #analisis-vuelo .experimental-evidence-grid { grid-template-columns:1fr; } #analisis-vuelo .rpl-file-link { align-items:flex-start; flex-direction:column; } }
 @media(max-width:480px) { #analisis-vuelo .rpl-gallery { grid-template-columns:1fr; } }
+
+
+/* Comparación de apogeo: predicciones y medición experimental */
+.apogee-comparison {
+  margin: 2rem 0 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(18, 37, 57, .16);
+  background: #f7f9fb;
+}
+.apogee-comparison-heading { max-width: 760px; margin-bottom: 1.5rem; }
+.apogee-comparison-heading h3 { margin: .45rem 0 .55rem; font-size: clamp(1.35rem, 2.5vw, 1.9rem); }
+.apogee-comparison-heading p, .apogee-reading, .apogee-method-note { line-height: 1.65; }
+.apogee-chart { display: grid; gap: 1.1rem; }
+.apogee-row { display: grid; grid-template-columns: minmax(145px, 190px) minmax(80px, 1fr) 82px; align-items: center; gap: .9rem; }
+.apogee-label strong, .apogee-label span { display: block; }
+.apogee-label strong { font-size: .92rem; }
+.apogee-label span { margin-top: .2rem; color: #657487; font-size: .75rem; }
+.apogee-track { height: 15px; overflow: hidden; background: #e1e7ed; border-radius: 2px; }
+.apogee-bar { display: block; width: var(--bar-width); height: 100%; background: #526b82; border-radius: 2px; }
+.apogee-row--measured .apogee-bar { background: #b27b36; }
+.apogee-value { font: 600 .9rem/1.2 "IBM Plex Mono", monospace; text-align: right; white-space: nowrap; }
+.apogee-axis { display: flex; justify-content: space-between; margin: -.35rem 90px 0 calc(190px + .9rem); color: #657487; font: .7rem "IBM Plex Mono", monospace; }
+.apogee-reading { margin: 1.5rem 0 .35rem; }
+.apogee-method-note { margin: 0; color: #657487; font-size: .78rem; }
+@media (max-width: 620px) {
+  .apogee-row { grid-template-columns: minmax(0, 1fr) 76px; gap: .45rem .7rem; }
+  .apogee-label { grid-column: 1 / -1; }
+  .apogee-track { grid-column: 1; }
+  .apogee-value { grid-column: 2; grid-row: 2; }
+  .apogee-axis { margin-left: 0; margin-right: 85px; }
+}
