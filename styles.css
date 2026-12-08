@@ -270,3 +270,18 @@
   #documentacion .imrad-summary-grid { grid-template-columns: 1fr; }
   #documentacion .imrad-summary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Registro visual G1–G6: galería editorial alineada con la identidad HAIL MARY. */
+#galeria-registro .field-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,2.2vw,1.6rem); }
+#galeria-registro .field-gallery-item { min-width:0; margin:0; padding:.7rem; border:1px solid rgba(143,200,255,.2); border-radius:7px; background:rgba(5,12,22,.72); }
+#galeria-registro .field-gallery-media { display:block; width:100%; aspect-ratio:4/3; overflow:hidden; border-radius:4px; background:#030811; }
+#galeria-registro .field-gallery-media img,
+#galeria-registro .field-gallery-media video { display:block; width:100%; height:100%; object-fit:contain; }
+#galeria-registro .field-gallery-item:not(.field-gallery-item--video) .field-gallery-media img { object-fit:cover; transition:transform .35s ease; }
+#galeria-registro .field-gallery-item:not(.field-gallery-item--video) .field-gallery-media:hover img { transform:scale(1.035); }
+#galeria-registro .field-gallery-item figcaption { display:flex; flex-direction:column; gap:.3rem; padding:.8rem .2rem .25rem; }
+#galeria-registro .field-gallery-item figcaption span { color:#8fc8ff; font:600 .68rem/1.4 "IBM Plex Mono",monospace; letter-spacing:.09em; }
+#galeria-registro .field-gallery-item figcaption strong { color:#eaf2fb; font-size:.95rem; font-weight:600; }
+@media(max-width:900px) { #galeria-registro .field-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px) { #galeria-registro .field-gallery { grid-template-columns:1fr; } #galeria-registro .field-gallery-media { aspect-ratio:16/10; } }
