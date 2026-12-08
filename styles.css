@@ -467,7 +467,10 @@
   border-radius:4px;
   background:#10283d;
   color:#f4f8fc;
-  font-family:inherit;\n  font-size:.85rem;\n  font-weight:600;\n  line-height:1.2;
+  font-family:inherit;
+  font-size:.85rem;
+  font-weight:600;
+  line-height:1.2;
   cursor:pointer;
 }
 .chart-lightbox-controls button:hover,
