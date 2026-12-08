@@ -56,7 +56,7 @@
       ["LARGO TOTAL", `${model.geometria.largoTotalCm} <small>cm</small>`, "Ojiva, cuerpo y componentes seleccionados"],
       ["MASA AL DESPEGUE", `${model.identificacion.masaAlDespegueG} <small>g</small>`, `Estabilidad: ${model.identificacion.estadoEstabilidad}`],
       ["PROPULSIÓN", `Estes ${model.motor.modelo}`, `${model.motor.impulsoNs} N·s · masa quemada ${model.motor.masaQuemadaG} g`],
-      ["SITIO DE LANZAMIENTO", model.lanzamiento.sitio, `${model.lanzamiento.altitudMsnm} m s.n.m. · ${model.lanzamiento.temperaturaC} °C`]
+      ["LANZAMIENTO REAL", model.lanzamiento.sitio, new Date(model.lanzamiento.fechaHoraLocal).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Mazatlan" })]
     ];
     stripItems.forEach((item, index) => {
       const value = stripValues[index];
@@ -107,7 +107,6 @@
           ['Altímetro', `Estes ${model.sensores.altimetro.masaG} g a ${model.sensores.altimetro.distanciaDesdeTaponCm} cm del tapón`],
           ['Recuperación', `Paracaídas ${model.recuperacion.forma.toLowerCase()} Ø ${model.recuperacion.diametroMm} mm · ${model.recuperacion.masaG} g · Cd ${model.recuperacion.cd} · líneas ${model.recuperacion.lineasMm} mm · despliegue por ${model.recuperacion.despliegue.toLowerCase()}`],
           ['Masas adicionales', `Total ${model.masasAdicionales.totalG} g · papel retardante ${model.masasAdicionales.M1.masaG} g · cinta ${model.masasAdicionales.cinta.masaG} g · Masa X ${model.masasAdicionales.masaX.masaG} g`],
-          ['Lanzamiento', `${model.lanzamiento.sitio} · ${model.lanzamiento.altitudMsnm} m s.n.m. · ${model.lanzamiento.temperaturaC} °C · guía ${model.lanzamiento.largoGuiaM} m · Cd fijo ${model.lanzamiento.cdFijo} · ${model.lanzamiento.coordenadas.latitud}, ${model.lanzamiento.coordenadas.longitud}`],
           ['Lanzamiento real', `${model.lanzamiento.sitio} · ${new Date(model.lanzamiento.fechaHoraLocal).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Mazatlan" })}`]
         ];
         dl.innerHTML = rows.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join('');
