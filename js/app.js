@@ -56,7 +56,7 @@
   }
 
   const subsystemDescriptions = {
-    nose: ["Ojiva", "Ojiva ojival de PLA AERO; 9 cm de longitud con manga, 2.8 cm de diámetro y masa de 3.9 g."],
+    nose: ["Ojiva", "Ojiva ojival de PLA AERO; 60 mm (6 cm) de longitud según la configuración RPL, 28 mm de diámetro y masa de 3.9 g."],
     body: ["Fuselaje", "Cuerpo de Opalina de 120 g; 21.6 cm de largo, 2.8 cm de diámetro exterior, 3.2 vueltas y masa de tubo de 13.7 g."],
     fins: ["Aletas", "Cuatro aletas de PLA, masa total de 2.6 g. Dimensiones registradas: A 6 cm, B 2 cm, C 2 cm y D 4 cm."],
     motor: ["Motor y soporte", "Motor Estes A10-3T de 8 g; impulso reportado de 2 N·s y masa consumida de 5 g. Porta motor de PLA AERO de 3.1 g."],
