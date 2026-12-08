@@ -56,7 +56,7 @@
   }
 
   const subsystemDescriptions = {
-    nose: ["Ojiva", "Ojiva ojival de PLA AERO; 60 mm (6 cm) de longitud según la configuración RPL, 28 mm de diámetro y masa de 3.9 g."],
+    nose: ["Ojiva", "Ojiva ojival de PLA AERO; 60 mm (6 cm) de longitud, 28 mm de diámetro y masa de 3.9 g."],
     body: ["Fuselaje", "Cuerpo de Opalina de 120 g; 21.6 cm de largo, 2.8 cm de diámetro exterior, 3.2 vueltas y masa de tubo de 13.7 g."],
     fins: ["Aletas", "Cuatro aletas de PLA, masa total de 2.6 g. Dimensiones registradas: A 6 cm, B 2 cm, C 2 cm y D 4 cm."],
     motor: ["Motor y soporte", "Motor Estes A10-3T de 8 g; impulso reportado de 2 N·s y masa consumida de 5 g. Porta motor de PLA AERO de 3.1 g."],
@@ -88,10 +88,10 @@
 
   function initCharts() {
     const charts = {
-      posicion: { src: 'assets/graphs/position-time.png', title: 'Posición s(t)', caption: 'Curva de posición incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
-      velocidad: { src: 'assets/graphs/velocity-time.png', title: 'Velocidad v(t)', caption: 'Curva de velocidad incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
-      aceleracion: { src: 'assets/graphs/acceleration-time.png', title: 'Aceleración dv/dt', caption: 'Curva de aceleración calculada por el modelo; no equivale a una medición del altímetro.' },
-      fuerzas: { src: 'assets/graphs/forces-time.png', title: 'Fuerzas y ΣF', caption: 'Curvas de empuje, peso, arrastre y fuerza neta del modelo; no son mediciones del vuelo.' }
+      posicion: { src: 'assets/graphs/position-time.png', title: 'Posición s(t)', caption: 'Posición vertical estimada durante la simulación.' },
+      velocidad: { src: 'assets/graphs/velocity-time.png', title: 'Velocidad v(t)', caption: 'Velocidad vertical estimada durante la simulación.' },
+      aceleracion: { src: 'assets/graphs/acceleration-time.png', title: 'Aceleración dv/dt', caption: 'Aceleración vertical estimada durante la simulación.' },
+      fuerzas: { src: 'assets/graphs/forces-time.png', title: 'Fuerzas y ΣF', caption: 'Fuerzas de empuje, peso, arrastre y fuerza neta estimadas durante la simulación.' }
     };
     const keys = Object.keys(charts);
     const box = $('#chart-lightbox');
