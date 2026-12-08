@@ -1,104 +1,79 @@
-# HAIL MARY — Landing Page de Misión
+# HAIL MARY — Portafolio de misión
 
-Sitio del proyecto **HAIL MARY — Equipo 03, Grupo 502**, en colaboración con **Rocket Tec Sinaloa 2026**.
+Portafolio digital del **Equipo 03 · Grupo 502** del Tecnológico de Monterrey, Campus Sinaloa, para **Rocket Tec Sinaloa 2026**.
 
-## Componentes
+El sitio documenta el diseño, modelación, experimentación y campaña de lanzamiento del cohete **Hail Mary 1**, separando los resultados simulados de las mediciones reales.
 
-- Cuenta regresiva T− al 2 de diciembre de 2026, 07:00 (hora local de Culiacán, UTC−7).
-- Reloj de Culiacán con zona horaria `America/Mazatlan`.
-- Identidad visual de HAIL MARY y Rocket Tec.
-- Hero con fotografía del astronauta.
-- Plano del cohete, balance de masas y fichas de subsistemas.
-- Cuatro gráficas de vuelo con selector y ampliación; las gráficas completas del modelo seleccionado están pendientes.
-- Metodología, equipo y sección de colaboración.
-- Diseño adaptable a escritorio, tablet y móvil.
+## Estado de la misión
 
-## Configuración activa: Simulación Cohete Equipo 03
+- **Ventana:** GAMMA-502-03.
+- **Fecha y hora registradas:** 4 de diciembre de 2026, 11:32 (hora de Sinaloa).
+- **Motor:** Estes A10-3T.
+- **Masa real registrada:** 47.1 g.
+- **Altura medida por altímetro Estes:** 59 m.
+- **Resultado registrado:** el cohete encendió y salió de la base; trayectoria principalmente vertical; eyección y despliegue del paracaídas; descenso controlado y recuperación completa.
+- **Condiciones ambientales registradas:** 47.4 °C y 70 % de humedad relativa.
 
-Solo se integra la configuración seleccionada proporcionada para el cohete:
+## Resultados: predicción y experimento
 
-- **Estabilidad:** Estable (2 calibres); masa al despegue 45.2 g; largo total 31.2 cm; CM 17.1 cm con motor y 16 cm con motor consumido; CP 22.7 cm desde la punta.
-- **Ojiva:** PLA AERO, forma ojival, 9 cm con manga, diámetro 2.8 cm y masa 3.9 g.
-- **Cuerpo:** Opalina 120 g, 21.6 cm de largo, diámetro exterior 2.8 cm, hoja carta 21.6 × 27.9 cm con el lado de 27.9 cm enrollado, 3.2 vueltas y masa del tubo 13.7 g.
-- **Porta motor:** PLA AERO, 3.1 g.
-- **Motor:** Estes A10-3T, 8 g, impulso reportado de 2 N·s y masa consumida de 5 g.
-- **Aletas:** cuatro de PLA, masa total 2.6 g; A 6 cm, B 2 cm, C 2 cm y D 4 cm.
-- **Altímetro:** Estes, 9.2 g, a 6.25 cm desde el tapón.
-- **Recuperación:** paracaídas octagonal de 282 mm, masa 2.3 g, Cd 0.75, líneas de 380 mm y despliegue por eyección.
-- **Masas adicionales:** 2.4 g en total: papel retardante (M1) 1 g a 19.89 cm desde la base, cinta 0.5 g a 15.59 cm y Masa X 0.9 g a 16.19 cm.
-- **Vuelo estimado:** apogeo 86.3 m a 4.2 s; velocidad máxima 38.2 m/s (138 km/h); aceleración máxima 32.2 g; descenso 3.8 m/s y aterrizaje a los 27 s.
-- **Lanzamiento:** Starbase Sinaloa, 31 m s.n.m., 31 °C, guía de 0.9 m, Cd fijo 0 y coordenadas 24.803482, −107.421864.
+| Fuente | Apogeo | Naturaleza del dato |
+|---|---:|---|
+| MATLAB | 60.12 m | Predicción |
+| Rocket Physics Lab | 73.4 m | Predicción |
+| Altímetro Estes | 59 m | Medición experimental |
 
-La simulación reporta una longitud total de 31.2 cm, aunque los campos de ojiva (9 cm) y cuerpo (21.6 cm) suman 30.6 cm; se conserva el total informado y se deja esta diferencia de 0.6 cm señalada para revisión. La fuente estructurada de estos datos es [`data/modelo-teorico.json`](data/modelo-teorico.json). No se conservan aquí valores de opciones alternativas ni se completan campos sin datos aportados.
+Errores relativos respecto a los 59 m medidos:
 
-## Pendientes
+- **MATLAB:** aproximadamente 1.9 %.
+- **Rocket Physics Lab:** aproximadamente 24.4 %.
 
-- `TODO: COMPLETAR` — subir las gráficas completas de posición, velocidad, aceleración y fuerzas para la configuración seleccionada.
-- `TODO: COMPLETAR` — incorporar el texto definitivo de la misión.
-- **Nota de consistencia geométrica:** la longitud total reportada (31.2 cm) difiere 0.6 cm de la suma de ojiva (9 cm) + cuerpo (21.6 cm). El balance de masas sí coincide al incluir todos los componentes: 45.2 g.
+La masa configurada en RPL fue de 45 g; la masa real registrada fue de 47.1 g. La gráfica de posición de MATLAB se interpreta como una predicción; no se dispone de la serie numérica original para reconstruirla.
 
-## Estructura real del repositorio
+## Estructura y recursos
 
-Los recursos de la página están en la raíz y el modelo activo también está disponible en `data/modelo-teorico.json`.
+- `index.html`: contenido y estructura de las secciones.
+- `styles.css`: estilos locales y ajustes visuales sobre la hoja base existente.
+- `app.js`: reloj de Culiacán, contador T+, navegación, galería de fotografías y controles de gráficas.
+- `rocket-blueprint.js`: plano técnico y presentación del modelo.
+- `data/modelo-teorico.json`: configuración teórica disponible.
+- `data/bitacora-lanzamiento-gamma-502-03.json`: bitácora de la misión GAMMA-502-03.
+- `Prueba-estatica-motor-run9.svg`: curva del ensayo estático PASCO Run 9.
+- `despegue-camara-lenta-web.mp4`: video optimizado del despegue.
+- `vuelo-completo-web.mp4`: video optimizado del vuelo completo.
+- `pruebaparacaidas2(1).mp4`: video disponible de prueba del paracaídas.
+- `imrad.pdf`: reporte original; no se enlaza públicamente hasta revisar y retirar datos personales y confirmar que la copia esté autorizada para publicación.
 
-```text
-/
-├── index.html
-├── styles.css
-├── app.js
-├── rocket-blueprint.js
-├── README.md
-├── data/
-│   └── modelo-teorico.json
-├── hail_mary_logo.png
-├── rocket_tec_logo.png
-├── astronauta.jpg
-├── equipo-grupal.jpg
-├── diego-soto.jpg
-├── diego-martinez.jpg
-├── camila-espinoza.jpg
-├── andrea-sotelo.jpg
-├── edgar-covarrubias.jpg
-├── Posición-s-t (1).png
-├── Velocidad-v-t (1).png
-├── Aceleración-dv-dt (1).png
-├── Fuerzas-y-suma-de-fuerzas-ΣF (1).png
-└── Simulación-Cohete-Equipo-03.rpl.json (archivo legado; no es fuente de la configuración activa)
-```
+## Evidencias visuales disponibles
 
-## Archivos principales
+La página utiliza las fotografías grupales, retratos autorizados, imagen del cohete y altímetro que están en la raíz del repositorio. La galería del equipo permite alternar entre las fotografías antes y después del lanzamiento.
 
-- `index.html`: estructura de las secciones.
-- `styles.css`: diseño editorial y adaptable.
-- `app.js`: reloj, cuenta regresiva, navegación, gráficas e interacciones existentes.
-- `rocket-blueprint.js`: lee el modelo activo, actualiza datos visibles y genera el plano interno.
-- `data/modelo-teorico.json`: configuración seleccionada del Cohete Equipo 03 y pendientes explícitos.
+No se agregan imágenes de ejemplo para sustituir evidencias ausentes. En particular, el repositorio aún requiere evidencias visuales específicas del proceso CAD en SolidWorks/RPL, impresión 3D y ensamble si se desea cubrir esos apartados con imágenes.
 
-## Cuenta regresiva
+## Recursos institucionales
 
-La fecha objetivo sigue configurada como `2026-12-02T07:00:00-07:00`; el reloj usa la zona IANA `America/Mazatlan`, hora local de Culiacán.
+- [Rocket Physics Lab Sinaloa](https://echucuan.github.io/rpl/)
+- [Sitio oficial de Rocket Tec Sinaloa 2026](https://echucuan.github.io/rocketTecSinaloa2026/)
 
 ## Ejecución local
 
-Desde la carpeta del repositorio:
+Desde la carpeta raíz del repositorio:
 
 ```bash
 python -m http.server 8000
 ```
 
-Abre `http://localhost:8000/`. Es necesario servir el sitio por HTTP para permitir la lectura del JSON con `fetch()`.
+Abre [http://localhost:8000/](http://localhost:8000/). Servir el sitio por HTTP permite que el JavaScript lea los archivos JSON mediante `fetch()`.
 
 ## GitHub Pages
 
 En **Settings → Pages**, selecciona **Deploy from a branch**, rama `main` y carpeta `/(root)`.
 
-## Comprobación
+## Comprobación antes de publicar
 
-- [ ] El reloj y la cuenta regresiva conservan la fecha objetivo configurada.
-- [ ] El plano muestra la arquitectura y estabilidad con los datos activos.
-- [ ] Las cifras de vuelo y especificaciones corresponden al modelo activo.
-- [ ] El selector y ampliación de gráficas mantienen sus interacciones; falta cargar las gráficas completas.
-- [ ] Las imágenes, logotipos, menú móvil y secciones restantes se muestran correctamente.
-- [ ] La consola del navegador no muestra errores de carga del JSON ni errores JavaScript.
+- [ ] Revisar el sitio en escritorio y móvil.
+- [ ] Confirmar que todos los recursos multimedia carguen desde GitHub Pages.
+- [ ] Revisar el informe IMRaD y generar una copia pública sin matrículas ni datos personales antes de enlazarlo.
+- [ ] Incorporar, si están disponibles y autorizadas, evidencias de SolidWorks/RPL, impresión 3D y ensamble.
+- [ ] Confirmar que las fotografías oficiales de antes y después cumplen los requisitos de vestimenta y equipo de seguridad del entregable.
+- [ ] Verificar los créditos y permisos de publicación de las fotografías y videos.
 
-**Importante:** GitHub Pages distingue mayúsculas, minúsculas, acentos, espacios y extensiones.
