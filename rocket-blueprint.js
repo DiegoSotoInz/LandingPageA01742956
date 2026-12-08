@@ -108,7 +108,7 @@
           ['Recuperación', `Paracaídas ${model.recuperacion.forma.toLowerCase()} Ø ${model.recuperacion.diametroMm} mm · ${model.recuperacion.masaG} g · Cd ${model.recuperacion.cd} · líneas ${model.recuperacion.lineasMm} mm · despliegue por ${model.recuperacion.despliegue.toLowerCase()}`],
           ['Masas adicionales', `Total ${model.masasAdicionales.totalG} g · papel retardante ${model.masasAdicionales.M1.masaG} g · cinta ${model.masasAdicionales.cinta.masaG} g · Masa X ${model.masasAdicionales.masaX.masaG} g`],
           ['Lanzamiento', `${model.lanzamiento.sitio} · ${model.lanzamiento.altitudMsnm} m s.n.m. · ${model.lanzamiento.temperaturaC} °C · guía ${model.lanzamiento.largoGuiaM} m · Cd fijo ${model.lanzamiento.cdFijo} · ${model.lanzamiento.coordenadas.latitud}, ${model.lanzamiento.coordenadas.longitud}`],
-          ['Vuelo estimado', `Apogeo ${model.vueloEstimado.apogeoM} m a ${model.vueloEstimado.tiempoApogeoS} s · velocidad máxima ${model.vueloEstimado.velocidadMaximaMps} m/s (${model.vueloEstimado.velocidadMaximaKmh} km/h) · aceleración máxima ${model.vueloEstimado.aceleracionMaximaG} g · descenso ${model.vueloEstimado.velocidadDescensoMps} m/s · aterrizaje ${model.vueloEstimado.tiempoAterrizajeS} s`]
+          ['Lanzamiento real', `${model.lanzamiento.sitio} · ${new Date(model.lanzamiento.fechaHoraLocal).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Mazatlan" })}`]
         ];
         dl.innerHTML = rows.map(([term, value]) => `<div><dt>${term}</dt><dd>${value}</dd></div>`).join('');
       }
