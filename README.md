@@ -12,7 +12,7 @@ El sitio documenta el diseño, modelación, experimentación y campaña de lanza
 - **Masa real registrada:** 47.1 g.
 - **Altura medida por altímetro Estes:** 59 m.
 - **Resultado registrado:** el cohete encendió y salió de la base; trayectoria principalmente vertical; eyección y despliegue del paracaídas; descenso controlado y recuperación completa.
-- **Condiciones ambientales registradas:** 47.4 °C y 70 % de humedad relativa.
+- **Condiciones ambientales registradas:** 47.4 °C y 23 % de humedad relativa.
 
 ## Resultados: predicción y experimento
 
@@ -27,7 +27,7 @@ Errores relativos respecto a los 59 m medidos:
 - **MATLAB:** aproximadamente 1.9 %.
 - **Rocket Physics Lab:** aproximadamente 24.4 %.
 
-La masa configurada en RPL fue de 45 g (valor reportado en la simulación); la masa real registrada fue de 47.1 g. Las curvas temporales sin metadatos suficientes no se utilizan para establecer resultados numéricos.
+La masa configurada en RPL fue de 45.2 g (valor reportado en la simulación); la masa real registrada fue de 47.1 g. Las curvas temporales sin metadatos suficientes no se utilizan para establecer resultados numéricos.
 
 ## Resumen del informe IMRaD
 
