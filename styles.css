@@ -384,3 +384,36 @@
  #fabricacion .cad-file-download { align-items:flex-start; flex-direction:column; }
 }
 @media(max-width:480px) { #fabricacion .cad-evidence-gallery { grid-template-columns:1fr; } }
+
+/* Separación explícita entre evidencia de simulación y pruebas experimentales. */
+#analisis-vuelo .analysis-subsection { margin:2.4rem 0 3rem; padding:clamp(1.1rem,2.5vw,2rem); border:1px solid rgba(18,55,83,.15); border-radius:8px; background:rgba(255,255,255,.72); }
+#analisis-vuelo .analysis-subsection-heading { max-width:900px; margin-bottom:1.5rem; }
+#analisis-vuelo .analysis-subsection-heading h3 { margin:.45rem 0 .65rem; color:var(--ink-dark); font-size:clamp(1.35rem,2.5vw,1.85rem); }
+#analisis-vuelo .analysis-subsection-heading p { color:#405467; line-height:1.7; }
+#analisis-vuelo .rpl-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+#analisis-vuelo .rpl-gallery figure { min-width:0; margin:0; padding:.6rem; border:1px solid rgba(18,55,83,.14); border-radius:6px; background:#fff; }
+#analisis-vuelo .rpl-gallery a { display:block; overflow:hidden; aspect-ratio:16/9; background:#eef2f6; }
+#analisis-vuelo .rpl-gallery img { display:block; width:100%; height:100%; object-fit:contain; }
+#analisis-vuelo .rpl-gallery figcaption { display:flex; flex-direction:column; gap:.25rem; padding:.7rem .15rem .1rem; color:#405467; font-size:.84rem; line-height:1.45; }
+#analisis-vuelo .rpl-gallery figcaption span { color:#3678a8; font:600 .66rem/1.4 "IBM Plex Mono",monospace; letter-spacing:.08em; }
+#analisis-vuelo .rpl-gallery figcaption strong { color:#14283b; font-weight:650; }
+#analisis-vuelo .rpl-file-link { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.2rem; padding:1rem; border-top:1px solid rgba(18,55,83,.14); }
+#analisis-vuelo .rpl-file-link p { margin:0; color:#405467; font-size:.9rem; }
+#analisis-vuelo .model-graph-note { margin-top:1.5rem; padding:1.2rem 1.3rem; border-left:4px solid #b57b25; border-radius:5px; background:#fff8e9; color:#35495b; }
+#analisis-vuelo .model-graph-note h3 { margin:.4rem 0 .65rem; color:#293d50; font-size:1.15rem; }
+#analisis-vuelo .model-graph-note p, #analisis-vuelo .model-graph-note li { font-size:.9rem; line-height:1.65; }
+#analisis-vuelo .model-graph-note ul { margin:.7rem 0; padding-left:1.2rem; }
+#analisis-vuelo .simulation-limit-note { margin:1rem 0 0; color:#53687a; font-size:.88rem; line-height:1.6; }
+#analisis-vuelo .experimental-evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
+#analisis-vuelo .experiment-evidence-card { min-width:0; padding:1rem; border:1px solid rgba(18,55,83,.14); border-radius:7px; background:#fff; }
+#analisis-vuelo .experiment-evidence-card h4 { margin:.55rem 0; color:#14283b; font-size:1.15rem; }
+#analisis-vuelo .experiment-evidence-card p { color:#405467; font-size:.9rem; line-height:1.65; }
+#analisis-vuelo .experiment-evidence-card > a:not(.btn) { display:block; overflow:hidden; border-radius:4px; background:#f2f5f8; }
+#analisis-vuelo .experiment-evidence-card > a:not(.btn) img { display:block; width:100%; height:auto; }
+#analisis-vuelo .parachute-test-video { display:block; width:100%; aspect-ratio:16/9; background:#05080d; border-radius:4px; }
+#analisis-vuelo .evidence-caption { margin:.75rem 0; color:#53687a; font-size:.82rem; }
+#documentacion .imrad-download { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; margin:1.2rem 0 2rem; }
+#documentacion .imrad-download p { margin:0; color:#405467; font-size:.88rem; }
+@media(max-width:900px) { #analisis-vuelo .rpl-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:680px) { #analisis-vuelo .experimental-evidence-grid { grid-template-columns:1fr; } #analisis-vuelo .rpl-file-link { align-items:flex-start; flex-direction:column; } }
+@media(max-width:480px) { #analisis-vuelo .rpl-gallery { grid-template-columns:1fr; } }
