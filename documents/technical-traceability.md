@@ -44,16 +44,18 @@ La presencia de un archivo demuestra que existe un registro digital; no demuestr
 | Temperatura de simulación | 31 °C | Configuración RPL |
 | Temperatura ambiental registrada | 47.4 °C | `launch-log.json`; registro experimental |
 | Humedad relativa registrada | 23 % | `launch-log.json`; registro experimental |
-| Margen de estabilidad declarado | 1.78 calibres | Valor atribuido a RPL en el modelo; requiere cotejo con la captura/exportación original |
+| Margen de estabilidad al despegue | 1.78 calibres | Captura RPL 11; calculado con CP 226.7 mm, CM 176.9 mm y diámetro 28.0 mm |
 | Apogeo RPL | 73.4 m | Resultado reportado en bitácora/IMRaD; predicción, no medición |
 | Apogeo MATLAB | 60.12 m | Resultado reportado en IMRaD; predicción |
 | Apogeo del altímetro | 59 m | `launch-log.json`; medición experimental |
 
-### Verificación pendiente del margen estático
+### Conciliación del margen estático con RPL
 
-El JSON publica CM con motor = 17.1 cm, CM con motor quemado = 16.0 cm, CP = 22.7 cm y diámetro = 2.8 cm. Con la fórmula geométrica usual `(CP − CM) / diámetro`, esos valores implican 2.00 calibres con motor y aproximadamente 2.39 calibres con motor quemado. No coinciden con los 1.78 calibres declarados como resultado RPL.
+La captura `assets/images/rocket-physics-lab/rpl-screen-11.png` muestra explícitamente la ecuación de RPL: `(226.7 − 176.9) / 28.0 = 1.78`. La captura anterior, `rpl-screen-10.png`, muestra CM = 17.7 cm con motor, CM = 16.8 cm con motor quemado y CP = 22.7 cm desde la punta. Por tanto, el valor más preciso del CM al despegue es 176.9 mm = 17.69 cm; la captura redondea a 17.7 cm.
 
-Por tanto, no se debe afirmar que todos esos campos ya son internamente consistentes. Antes de corregirlos se requiere identificar qué definición de CM/CP, estado de motor y referencia geométrica muestra RPL en la captura o exportación correspondiente. Hasta entonces, 1.78 debe mostrarse como **valor reportado por RPL, pendiente de conciliación con los datos geométricos del JSON**.
+Se corrigió `data/rocket-model.json` para que CM con motor sea 17.69 cm y CM con motor quemado sea 16.8 cm. Con CP = 22.67 cm (226.7 mm) y diámetro = 2.8 cm, el margen al despegue es aproximadamente 1.78 calibres. El margen con motor quemado que muestra RPL es 2.09 calibres; se juzga la estabilidad con el menor de ambos valores.
+
+**Estado:** conciliado con las capturas RPL 10 y 11. El modelo web conserva 1.78 calibres como margen mínimo reportado por RPL.
 
 ### Diferencia de masa
 
@@ -79,9 +81,11 @@ Los errores relativos frente a 59 m son aproximadamente 1.9 % para MATLAB y 24.4
 
 ## 6. Gráficas temporales
 
-Los archivos `position-time.png`, `velocity-time.png`, `acceleration-time.png` y `forces-time.png` se conservan en `assets/graphs/`. La página los identifica como curvas de modelo/simulación y advierte que no se dispone de las series originales ni de metadatos suficientes para verificar de forma independiente herramienta, versión, parámetros y fecha de exportación.
+Los archivos `position-time.png`, `velocity-time.png`, `acceleration-time.png` y `forces-time.png` se conservan en `assets/graphs/`. Se inspeccionaron los cuatro PNG: muestran títulos y ejes (posición en m, velocidad en m/s, aceleración en m/s² y fuerzas en N), tiempo en segundos y fases de vuelo, pero no contienen metadatos PNG de autoría/software ni identifican versión, parámetros, fecha de exportación o serie numérica fuente. Tampoco hay scripts de MATLAB, CSV de trayectoria o archivos de proyecto asociados en el repositorio. Por ello **no es posible atribuir con certeza estas cuatro imágenes a MATLAB o RPL**, aunque la página las agrupe en el análisis de simulación.
 
-Hasta recuperar esos metadatos o los datos fuente, estas imágenes deben presentarse como **gráficas de referencia no validadas cuantitativamente**. No extraer puntos ni máximos aproximados de las imágenes para incorporarlos a tablas de resultados.
+Además de la falta de procedencia, las curvas presentan una inconsistencia visual que impide tratarlas como un conjunto físico validado: la posición disminuye durante el descenso hasta regresar a cero, mientras que la velocidad dibujada permanece prácticamente en cero durante buena parte de ese mismo intervalo; la aceleración también permanece cerca de cero. Si la posición cambia de manera apreciable, su derivada (velocidad) no puede ser cero en ese mismo tramo. La curva de fuerzas tampoco permite confirmar esa trayectoria sin datos fuente y una leyenda numérica legible para cada serie. Esto no demuestra que el modelo original sea incorrecto; demuestra que las imágenes disponibles no bastan para validar que las cuatro curvas correspondan a una misma corrida y sean mutuamente consistentes.
+
+Hasta recuperar las series originales y los metadatos, estas imágenes deben presentarse como **gráficas ilustrativas de procedencia y consistencia no verificadas**. No extraer puntos ni máximos aproximados de las imágenes para incorporarlos a tablas de resultados. Mantenerlas separadas de los resultados cuantitativos de MATLAB/RPL y de las mediciones experimentales.
 
 La gráfica `static-motor-test-run-09.svg` debe distinguirse de las cuatro curvas de trayectoria: corresponde a la caracterización estática PASCO Run 9 y debe citar la ventana de integración y el origen de los datos.
 
@@ -113,9 +117,9 @@ También describe una trayectoria principalmente vertical, eyección y despliegu
 
 ## 9. Pendientes para cerrar la trazabilidad
 
-1. Conciliar el margen de estabilidad de 1.78 calibres con CM, CP y diámetro mostrados en el JSON y las capturas RPL.
+1. Mantener la conciliación de estabilidad ya realizada y verificar que futuras modificaciones del JSON no vuelvan a desalinear CM, CP y diámetro con las capturas RPL.
 2. Documentar por qué la masa configurada (45.2 g) difiere de la masa registrada en el lanzamiento (47.1 g), si existe un desglose medido.
-3. Incorporar metadatos o series fuente de las cuatro gráficas temporales: software/versión, configuración, unidades, método y fecha de exportación.
+3. Recuperar las series fuente o el proyecto original de las cuatro gráficas temporales y documentar software/versión, configuración, unidades, método y fecha de exportación; además, revisar la consistencia matemática entre posición, velocidad y aceleración.
 4. Identificar con precisión qué capturas RPL respaldan cada resultado numérico y a qué corrida corresponden.
 5. Si se desea afirmar que se realizó Flow Simulation, añadir evidencia de configuración, malla, condiciones de frontera y resultados; de lo contrario, mantener la aclaración de que no está documentada.
 6. Añadir, solo si existen y están autorizadas, fotografías reales del proceso de impresión y ensamblaje. No sustituirlas por imágenes ilustrativas.
