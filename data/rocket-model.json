@@ -31,8 +31,8 @@
     }
   },
   "estabilidad": {
-    "cmConMotorCm": 17.1,
-    "cmMotorQuemadoCm": 16,
+    "cmConMotorCm": 17.69,
+    "cmMotorQuemadoCm": 16.8,
     "cpDesdePuntaCm": 22.7,
     "calibres": 1.78
   },
@@ -99,6 +99,11 @@
     "archivoCorrida": "data/rocket-physics-lab-run-09.json",
     "longitudOjivaMm": 60,
     "temperaturaC": 31,
-    "margenEstaticoCalibres": 1.78
+    "margenEstaticoCalibres": 1.78,
+    "centroMasaConMotorMm": 176.9,
+    "centroMasaMotorQuemadoCm": 16.8,
+    "centroPresionMm": 226.7,
+    "diametroCuerpoMm": 28,
+    "fuenteEstabilidad": "assets/images/rocket-physics-lab/rpl-screen-10.png y rpl-screen-11.png"
   }
 }
