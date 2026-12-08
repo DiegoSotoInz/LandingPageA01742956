@@ -186,12 +186,12 @@
         toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
         nav.classList.toggle('is-open', open);
       });
-      $('a', nav).forEach(link => link.addEventListener('click', closeMenu));
+      $$('a', nav).forEach(link => link.addEventListener('click', closeMenu));
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape') closeMenu();
       });
     }
-    const links = $('.main-nav a');
+    const links = $$('.main-nav a');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
