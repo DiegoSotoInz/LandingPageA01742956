@@ -235,6 +235,26 @@
 
         <section id="documentacion" class="section section--light"><div class="container">
             <header class="section-header section-header--split reveal"><div><span class="section-index">09 / DOCUMENTACIÓN TÉCNICA</span><h2 class="section-title">Fuentes y archivos del proyecto</h2></div><p class="section-intro">Consulta los registros que respaldan los datos presentados. Las cifras de vuelo real se toman de la bitácora; las predicciones se identifican por herramienta para evitar mezclar modelos distintos.</p></header>
+            <section class="imrad-summary reveal" aria-labelledby="imrad-summary-title">
+                <div class="imrad-summary-heading">
+                    <span class="section-index">SÍNTESIS DEL INFORME CIENTÍFICO</span>
+                    <h3 class="section-title" id="imrad-summary-title">Resumen del informe IMRaD</h3>
+                    <p>El estudio evaluó qué tan cerca podían estimar dos modelos la altura máxima de HAIL MARY 1 y contrastó sus predicciones con el lanzamiento experimental realizado en el Campus Sinaloa.</p>
+                </div>
+                <div class="imrad-summary-grid">
+                    <article class="imrad-summary-block"><span class="mono-kicker">OBJETIVO</span><p>Comparar un modelo analítico desarrollado en MATLAB con Rocket Physics Lab (RPL), utilizando la caracterización del motor y los parámetros físicos del cohete, para estimar el apogeo y revisar el desempeño del sistema de recuperación.</p></article>
+                    <article class="imrad-summary-block"><span class="mono-kicker">METODOLOGÍA</span><p>Se construyó un prototipo de 31.2 cm de longitud y 2.8 cm de diámetro, propulsado por un motor Estes A10-3T. Se caracterizó el motor con el ensayo estático PASCO Run 9 (1,480 muestras; fuerza máxima de 13.17 N; impulso aproximado de 2.04 N·s), se modeló la trayectoria en MATLAB y RPL y se realizaron alrededor de 20 pruebas de caída de una ojiva de 18.2 g. La altura exacta de esas caídas no se registró.</p></article>
+                    <article class="imrad-summary-block"><span class="mono-kicker">RESULTADOS</span><p>El lanzamiento del 4 de diciembre de 2026 alcanzó un apogeo medido de 59 m. MATLAB estimó 60.12 m (error relativo de 1.9 %) y RPL 73.4 m (error de 24.4 %). El cohete ascendió de forma principalmente vertical, el paracaídas se desplegó y el prototipo fue recuperado completo.</p></article>
+                    <article class="imrad-summary-block"><span class="mono-kicker">ANÁLISIS Y CONCLUSIÓN</span><p>La hipótesis de concordancia menor al 10 % entre herramientas no se cumplió: la diferencia entre predicciones fue de 18.1 % tomando RPL como referencia. El informe relaciona parte de la discrepancia con la masa configurada en los modelos y con sus supuestos numéricos y atmosféricos. MATLAB se acercó más al dato experimental, pero la comparación se limita a un solo vuelo y a una única medición directa de apogeo. El sistema de recuperación funcionó, aunque se observaron oscilaciones del paracaídas y un ligero enredo de líneas.</p></article>
+                </div>
+                <div class="imrad-summary-metrics" aria-label="Resultados principales del informe">
+                    <div><strong>59 m</strong><span>Apogeo medido</span></div>
+                    <div><strong>60.12 m</strong><span>Predicción MATLAB</span></div>
+                    <div><strong>73.4 m</strong><span>Predicción RPL</span></div>
+                    <div><strong>47.1 g</strong><span>Masa real en bitácora</span></div>
+                </div>
+                <p class="imrad-summary-note">Alcances y trabajo futuro: no se midieron la velocidad ni el tiempo total del vuelo real; tampoco se validó el coeficiente de arrastre del paracaídas por falta de una altura de caída precisa. El informe recomienda corregir la masa de entrada en RPL, integrar la curva completa de empuje, unificar los supuestos de descenso, instrumentar el viento y repetir lanzamientos.</p>
+            </section>
             <div class="process-list reveal">
                 <article class="process-item"><span class="process-step">01</span><div class="process-content"><h3>Bitácora de lanzamiento</h3><p>Registro GAMMA-502-03: fecha y hora, masa real, condiciones ambientales, lectura del altímetro, despliegue y recuperación.</p><a class="btn btn-ghost" href="data/bitacora-lanzamiento-gamma-502-03.json" download>Consultar bitácora (JSON)</a></div><span class="process-tag">REGISTRO DE CAMPO</span></article>
                 <article class="process-item"><span class="process-step">02</span><div class="process-content"><h3>Configuración teórica en JSON</h3><p>Archivo de configuración geométrica y de subsistemas. Sus predicciones se consideran una versión de modelo distinta de los resultados finales comparados en el informe; no se presentan como mediciones del vuelo.</p><a class="btn btn-ghost" href="data/modelo-teorico.json" download>Consultar modelo teórico (JSON)</a></div><span class="process-tag">MODELO</span></article>
