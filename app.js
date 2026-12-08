@@ -88,62 +88,66 @@
 
   function initCharts() {
     const charts = {
-      posicion: { src: 'Posición-s-t.png', title: 'Posición s(t)', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de posición incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
-      velocidad: { src: 'Velocidad-v-t.png', title: 'Velocidad v(t)', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de velocidad incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
-      aceleracion: { src: 'Aceleración-dv-dt.png', title: 'Aceleración dv/dt', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curva de aceleración incluida como evidencia de simulación. El PNG no identifica por sí mismo la herramienta ni la versión del modelo.' },
-      fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF.png', title: 'Fuerzas y ΣF', tag: 'SALIDA DE MODELO · NO TELEMETRÍA', caption: 'Curvas de empuje, peso, arrastre y fuerza neta incluidas como evidencia de simulación; no son mediciones del vuelo.' }
+      posicion: { src: 'Posición-s-t.png', title: 'Posición s(t)', caption: 'Curva de posición incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
+      velocidad: { src: 'Velocidad-v-t.png', title: 'Velocidad v(t)', caption: 'Curva de velocidad incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
+      aceleracion: { src: 'Aceleración-dv-dt.png', title: 'Aceleración dv/dt', caption: 'Curva de aceleración calculada por el modelo; no equivale a una medición del altímetro.' },
+      fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF.png', title: 'Fuerzas y ΣF', caption: 'Curvas de empuje, peso, arrastre y fuerza neta del modelo; no son mediciones del vuelo.' }
     };
-    const img = $('#active-chart-img'), title = $('#active-chart-title'), tag = $('#active-chart-tag'), caption = $('#active-chart-caption');
-    const openLightbox = key => {
+    const keys = Object.keys(charts);
+    const box = $('#chart-lightbox');
+    const lightImg = $('#lightbox-img');
+    const title = $('#lightbox-title');
+    const caption = $('#lightbox-caption');
+    let activeKey = 'posicion';
+    let returnFocus = null;
+
+    const showChart = key => {
+      if (!charts[key] || !box || !lightImg) return;
+      activeKey = key;
       const item = charts[key];
-      if (!item) return;
-      const box = $('#chart-lightbox'), lightImg = $('#lightbox-img');
-      if (!box || !lightImg) return;
       lightImg.src = encodeURI(item.src);
       lightImg.alt = item.title;
-      $('#lightbox-title').textContent = item.title;
-      $('#lightbox-caption').textContent = item.caption;
+      if (title) title.textContent = item.title;
+      if (caption) caption.textContent = item.caption;
+      $$('[data-zoom-chart]').forEach(link => {
+        link.setAttribute('aria-current', String(link.dataset.zoomChart === key));
+      });
+    };
+    const open = key => {
+      if (!box) return;
+      returnFocus = document.activeElement;
+      showChart(key);
       box.hidden = false;
       document.body.classList.add('lightbox-open');
       $('[data-close-lightbox]', box)?.focus();
     };
-    const selectChart = key => {
-      const item = charts[key];
-      if (!item) return;
-      if (img) { img.src = encodeURI(item.src); img.alt = item.title; }
-      if (title) title.textContent = item.title;
-      if (tag) tag.textContent = item.tag;
-      if (caption) caption.textContent = item.caption;
-      $$('.chart-tab').forEach(button => {
-        const active = button.dataset.chartId === key;
-        button.classList.toggle('is-active', active);
-        button.setAttribute('aria-selected', String(active));
-      });
-      $('#open-lightbox-btn')?.setAttribute('data-current-chart', key);
-    };
-    $$('.chart-tab').forEach(button => button.addEventListener('click', () => selectChart(button.dataset.chartId)));
-    $$('[data-chart-view]').forEach(button => button.addEventListener('click', () => {
-      const grid = button.dataset.chartView === 'grid';
-      $('#charts-focused')?.toggleAttribute('hidden', grid);
-      $('#charts-grid')?.toggleAttribute('hidden', !grid);
-      $$('[data-chart-view]').forEach(item => {
-        const active = item === button;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-pressed', String(active));
-      });
-    }));
-    $('#open-lightbox-btn')?.addEventListener('click', () => openLightbox($('#open-lightbox-btn').dataset.currentChart || 'posicion'));
-    $$('[data-zoom-chart]').forEach(button => button.addEventListener('click', () => openLightbox(button.dataset.zoomChart)));
     const close = () => {
-      const box = $('#chart-lightbox');
-      if (box) box.hidden = true;
+      if (!box || box.hidden) return;
+      box.hidden = true;
       document.body.classList.remove('lightbox-open');
+      if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
     };
-    $$('[data-close-lightbox]').forEach(element => element.addEventListener('click', close));
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !$('#chart-lightbox')?.hidden) close();
+    const move = direction => {
+      const index = keys.indexOf(activeKey);
+      showChart(keys[(index + direction + keys.length) % keys.length]);
+    };
+
+    $$('[data-zoom-chart]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        open(link.dataset.zoomChart);
+      });
+      link.setAttribute('aria-label', `Ampliar gráfica: ${charts[link.dataset.zoomChart]?.title || 'gráfica'}`);
     });
-    selectChart('posicion');
+    $$('[data-close-lightbox]').forEach(element => element.addEventListener('click', close));
+    $('[data-lightbox-prev]')?.addEventListener('click', () => move(-1));
+    $('[data-lightbox-next]')?.addEventListener('click', () => move(1));
+    document.addEventListener('keydown', event => {
+      if (!box || box.hidden) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
+    });
   }
 
 
