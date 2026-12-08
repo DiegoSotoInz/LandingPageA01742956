@@ -7,7 +7,7 @@
 
   const CONFIG = {
     launch: "2026-12-04T11:32:00-07:00",
-    model: "./data/modelo-teorico.json",
+    model: "../data/rocket-model.json",
     zone: "America/Mazatlan"
   };
 
@@ -88,10 +88,10 @@
 
   function initCharts() {
     const charts = {
-      posicion: { src: 'Posición-s-t.png', title: 'Posición s(t)', caption: 'Curva de posición incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
-      velocidad: { src: 'Velocidad-v-t.png', title: 'Velocidad v(t)', caption: 'Curva de velocidad incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
-      aceleracion: { src: 'Aceleración-dv-dt.png', title: 'Aceleración dv/dt', caption: 'Curva de aceleración calculada por el modelo; no equivale a una medición del altímetro.' },
-      fuerzas: { src: 'Fuerzas-y-suma-de-fuerzas-ΣF.png', title: 'Fuerzas y ΣF', caption: 'Curvas de empuje, peso, arrastre y fuerza neta del modelo; no son mediciones del vuelo.' }
+      posicion: { src: '../assets/graphs/position-time.png', title: 'Posición s(t)', caption: 'Curva de posición incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
+      velocidad: { src: '../assets/graphs/velocity-time.png', title: 'Velocidad v(t)', caption: 'Curva de velocidad incluida como evidencia de simulación. No es telemetría del lanzamiento.' },
+      aceleracion: { src: '../assets/graphs/acceleration-time.png', title: 'Aceleración dv/dt', caption: 'Curva de aceleración calculada por el modelo; no equivale a una medición del altímetro.' },
+      fuerzas: { src: '../assets/graphs/forces-time.png', title: 'Fuerzas y ΣF', caption: 'Curvas de empuje, peso, arrastre y fuerza neta del modelo; no son mediciones del vuelo.' }
     };
     const keys = Object.keys(charts);
     const box = $('#chart-lightbox');
@@ -158,8 +158,8 @@
     if (!gallery || !image || !label) return;
 
     const photos = [
-      { src: 'equipo-grupal.jpg', alt: 'Equipo HAIL MARY antes del lanzamiento', label: 'Antes del lanzamiento' },
-      { src: 'equipo-grupal2.png', alt: 'Equipo HAIL MARY después del lanzamiento', label: 'Después del lanzamiento' }
+      { src: '../assets/images/team/group-before-launch.jpg', alt: 'Equipo HAIL MARY antes del lanzamiento', label: 'Antes del lanzamiento' },
+      { src: '../assets/images/team/group-after-launch.png', alt: 'Equipo HAIL MARY después del lanzamiento', label: 'Después del lanzamiento' }
     ];
     let activeIndex = 0;
 

@@ -20,7 +20,7 @@
   width: 120px;
   height: 54px;
   margin-left: 18px;
-  background: url("tecnologico-monterrey.png") center / 130px 130px no-repeat;
+  background: url("../assets/images/institutions/tec-monterrey-logo.png") center / 130px 130px no-repeat;
 }
 
 /* Las evidencias de la ruta de ingeniería permanecen visibles y conservan su proporción. */

@@ -38,12 +38,12 @@
     "autorizacion_foto": "Confirmada para fotos y videos de la entrega en Teams"
   },
   "foto": null,
-  "logo": "logo-equipo.png",
+  "logo": "assets/images/hail-mary-logo.png",
   "evidencias": {
-    "foto_antes": "foto-grupal-antes.jpg",
-    "foto_despues": "foto-grupal-despues.jpg",
-    "video_lento": "despegue-camara-lenta.mov",
-    "video_completo": "vuelo-completo-web.mp4",
-    "foto_altimetro": "foto-altimetro.jpg"
+    "foto_antes": "assets/images/team/group-before-launch.jpg",
+    "foto_despues": "assets/images/team/group-after-launch.png",
+    "video_lento": "assets/videos/launch-slow-motion.mp4",
+    "video_completo": "assets/videos/full-flight.mp4",
+    "foto_altimetro": "assets/images/launch/altimeter-reading.jpeg"
   }
 }

@@ -39,27 +39,55 @@ La masa configurada en RPL fue de 45.2 g (valor reportado en la simulación); la
 
 **Discusión y conclusión.** La hipótesis de que ambas herramientas diferirían menos de 10 % no se cumplió: la diferencia entre sus predicciones fue de 18.1 % tomando RPL como referencia. El informe relaciona la discrepancia con la masa utilizada en la configuración de RPL y con diferencias en los supuestos de integración y atmósfera. Aunque MATLAB presentó mayor concordancia, la conclusión debe tomarse con cautela porque se realizó un solo lanzamiento y la única medición directa de vuelo disponible para comparar fue el apogeo. El sistema de recuperación funcionó, aunque se observaron oscilaciones del paracaídas y un ligero enredo de líneas. Se recomienda corregir las masas de entrada, integrar la curva completa de empuje, mejorar las mediciones de las pruebas de paracaídas, registrar el viento y repetir lanzamientos.
 
-## Estructura y recursos
+## Estructura del repositorio
 
-- `index.html`: contenido y estructura de las secciones.
-- `styles.css`: estilos locales y ajustes visuales sobre la hoja base existente.
-- `app.js`: reloj de Culiacán, contador T+, navegación, galería de fotografías y controles de gráficas.
-- `rocket-blueprint.js`: plano técnico y presentación del modelo.
-- `data/bitacora-lanzamiento-gamma-502-03.json`: bitácora de la misión GAMMA-502-03.
-- `Prueba-estatica-motor-run9.svg`: curva del ensayo estático PASCO Run 9.
-- `PrimerParacaidas.SLDPRT`: modelo CAD nativo de SolidWorks del primer paracaídas; requiere SolidWorks para inspección y no se incrusta directamente en navegador.
-- `Simulación-Cohete-Equipo-03.rpl.json`: configuración de simulación para cargar en Rocket Physics Lab.
-- `coehtefinal.jpeg`, `cohetefinal2.jpeg`, `cohetefinal3.jpeg`, `coehetefinal4.jpeg`: fotografías del cohete final.
-- `despegue-camara-lenta-web.mp4`: video optimizado del despegue.
-- `vuelo-completo-web.mp4`: video optimizado del vuelo completo.
-- `pruebaparacaidas2(1).mp4`: video disponible de prueba del paracaídas.
-- `imrad.pdf`: informe IMRaD completo; el equipo confirmó que todos sus integrantes autorizan su publicación, incluidos los datos personales que contiene.
+```text
+/
+├── index.html
+├── README.md
+├── css/site.css
+├── js/
+│   ├── js/js/app.js
+│   └── js/js/rocket-blueprint.js
+├── assets/
+│   ├── graphs/
+│   ├── images/
+│   │   ├── hero/
+│   │   ├── institutions/
+│   │   ├── launch/
+│   │   ├── partners/
+│   │   ├── project-gallery/
+│   │   ├── rocket/
+│   │   ├── rocket-physics-lab/
+│   │   ├── solidworks/
+│   │   └── team/
+│   ├── models/
+│   └── videos/
+├── data/
+└── documents/
+```
+
+- `index.html`: entrada de GitHub Pages.
+- `css/site.css`: hoja de estilos local.
+- `js/js/js/app.js`: reloj, contador T+, navegación, galerías y controles de gráficas.
+- `js/js/js/rocket-blueprint.js`: plano técnico interactivo del vehículo.
+- `data/rocket-model.json`: modelo teórico del cohete.
+- `data/rocket-physics-lab-run-09.json`: configuración RPL con datos de prueba estática.
+- `data/rocket-physics-lab-config.json`: segunda configuración RPL conservada como referencia.
+- `data/launch-log.json`: bitácora de la misión.
+- `assets/graphs/`: gráficas de posición, velocidad, aceleración, fuerzas y prueba estática.
+- `assets/images/`: fotografías, identidad visual, capturas de simulación, CAD y material institucional.
+- `assets/videos/`: videos de lanzamiento, vuelo, prueba de paracaídas y registros del proyecto.
+- `assets/models/first-parachute.SLDPRT`: pieza CAD nativa de SolidWorks.
+- `documents/imrad-report.pdf`: informe IMRaD autorizado para consulta pública.
+
+Los nombres de archivos usan minúsculas y guiones. `index.html` y `README.md` permanecen en la raíz por convención de GitHub Pages y documentación.
 
 ## Evidencias visuales disponibles
 
 La página utiliza las fotografías grupales, retratos autorizados, imagen del cohete y altímetro que están en la raíz del repositorio. La galería del equipo permite alternar entre las fotografías antes y después del lanzamiento.
 
-La página incluye una sección de modelo CAD con descarga de `PrimerParacaidas.SLDPRT`, además de acceso a Rocket Physics Lab y a su configuración JSON. El archivo SLDPRT es una pieza CAD, no un resultado de Flow Simulation ni una animación web. No se agregan imágenes de ejemplo para sustituir evidencias ausentes; aún serían útiles capturas verificables de resultados de Flow Simulation y una secuencia fotográfica de impresión 3D y ensamble.
+La página incluye una sección de modelo CAD con descarga de `assets/models/first-parachute.SLDPRT`, además de acceso a Rocket Physics Lab y a su configuración JSON. El archivo SLDPRT es una pieza CAD, no un resultado de Flow Simulation ni una animación web. No se agregan imágenes de ejemplo para sustituir evidencias ausentes; aún serían útiles capturas verificables de resultados de Flow Simulation y una secuencia fotográfica de impresión 3D y ensamble.
 
 ## Recursos institucionales
 
