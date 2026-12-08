@@ -1,0 +1,96 @@
+{
+  "identificacion": {
+    "vehiculo": "Hail Mary 1",
+    "estadoEstabilidad": "Estable (2 calibres)",
+    "masaAlDespegueG": 45.2
+  },
+  "geometria": {
+    "largoTotalCm": 31.2,
+    "ojiva": {
+      "material": "PLA AERO",
+      "forma": "Ojival",
+      "largoConMangaCm": 9,
+      "diametroCm": 2.8,
+      "masaG": 3.9
+    },
+    "cuerpo": {
+      "material": "Opalina 120 g",
+      "largoCm": 21.6,
+      "diametroExteriorCm": 2.8,
+      "hojaCartaCm": {
+        "ancho": 21.6,
+        "largo": 27.9,
+        "ladoEnrollado": 27.9
+      },
+      "vueltas": 3.2,
+      "masaTuboG": 13.7
+    },
+    "portaMotor": {
+      "material": "PLA AERO",
+      "masaG": 3.1
+    }
+  },
+  "estabilidad": {
+    "cmConMotorCm": 17.1,
+    "cmMotorQuemadoCm": 16,
+    "cpDesdePuntaCm": 22.7,
+    "calibres": 2
+  },
+  "aletas": {
+    "material": "PLA",
+    "cantidad": 4,
+    "masaTotalG": 2.6,
+    "dimensionesCm": {
+      "A": 6,
+      "B": 2,
+      "C": 2,
+      "D": 4
+    }
+  },
+  "motor": {
+    "fabricante": "Estes",
+    "modelo": "A10-3T",
+    "masaG": 8,
+    "impulsoNs": 2,
+    "masaQuemadaG": 5
+  },
+  "sensores": {
+    "altimetro": {
+      "incluido": true,
+      "marca": "Estes",
+      "masaG": 9.2,
+      "distanciaDesdeTaponCm": 6.25
+    }
+  },
+  "masasAdicionales": {
+    "totalG": 2.4,
+    "M1": {
+      "nombre": "Papel retardante",
+      "masaG": 1,
+      "distanciaDesdeBaseCm": 19.89
+    },
+    "cinta": {
+      "nombre": "Cinta",
+      "masaG": 0.5,
+      "distanciaDesdeBaseCm": 15.59
+    },
+    "masaX": {
+      "nombre": "Masa X",
+      "masaG": 0.9,
+      "distanciaDesdeBaseCm": 16.19
+    }
+  },
+  "recuperacion": {
+    "masaG": 2.3,
+    "diametroMm": 282,
+    "cd": 0.75,
+    "lineasMm": 380,
+    "forma": "Octagonal",
+    "despliegue": "Eyección"
+  },
+  "lanzamiento": {
+    "sitio": "Campus Sinaloa",
+    "fechaHoraLocal": "2026-12-04T11:32:00-07:00",
+    "zonaHoraria": "America/Mazatlan"
+  }
+}
