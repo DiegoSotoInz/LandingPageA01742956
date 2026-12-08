@@ -27,7 +27,7 @@ Errores relativos respecto a los 59 m medidos:
 - **MATLAB:** aproximadamente 1.9 %.
 - **Rocket Physics Lab:** aproximadamente 24.4 %.
 
-La masa configurada en RPL fue de 45 g; la masa real registrada fue de 47.1 g. La gráfica de posición de MATLAB se interpreta como una predicción; no se dispone de la serie numérica original para reconstruirla.
+La masa configurada en RPL fue de 45 g (valor reportado en la simulación); la masa real registrada fue de 47.1 g. Las curvas temporales sin metadatos suficientes no se utilizan para establecer resultados numéricos.
 
 ## Resumen del informe IMRaD
 
@@ -45,7 +45,6 @@ La masa configurada en RPL fue de 45 g; la masa real registrada fue de 47.1 g. L
 - `styles.css`: estilos locales y ajustes visuales sobre la hoja base existente.
 - `app.js`: reloj de Culiacán, contador T+, navegación, galería de fotografías y controles de gráficas.
 - `rocket-blueprint.js`: plano técnico y presentación del modelo.
-- `data/modelo-teorico.json`: configuración teórica disponible.
 - `data/bitacora-lanzamiento-gamma-502-03.json`: bitácora de la misión GAMMA-502-03.
 - `Prueba-estatica-motor-run9.svg`: curva del ensayo estático PASCO Run 9.
 - `PrimerParacaidas.SLDPRT`: modelo CAD nativo de SolidWorks del primer paracaídas; requiere SolidWorks para inspección y no se incrusta directamente en navegador.
@@ -65,7 +64,6 @@ La página incluye una sección de modelo CAD con descarga de `PrimerParacaidas.
 ## Recursos institucionales
 
 - [Rocket Physics Lab Sinaloa](https://echucuan.github.io/rpl/)
-- [Sitio oficial de Rocket Tec Sinaloa 2026](https://echucuan.github.io/rocketTecSinaloa2026/)
 - [Sitio oficial de Rocket Tec Sinaloa 2026](https://echucuan.github.io/rocketTecSinaloa2026/)
 
 ## Ejecución local
